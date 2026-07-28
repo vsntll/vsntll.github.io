@@ -5,3 +5,4 @@ dist/
 npm-debug.log*
 .vscode/*
 !.vscode/extensions.json
+resources/
