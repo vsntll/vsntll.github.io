@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import resume from '../data/resume.js';
 
 function dateRange(project) {
@@ -8,7 +9,7 @@ function dateRange(project) {
 
 function FeaturedProject({ project, index }) {
   return (
-    <article className="project-feature">
+    <Link to={`/projects/${project.id}`} className="project-feature">
       <div className="project-feature__figure">
         <div className="project-feature__figure-glow" />
         <div className="project-feature__figure-tag mono">FIG.{String(index).padStart(2, '0')}</div>
@@ -27,14 +28,15 @@ function FeaturedProject({ project, index }) {
             </span>
           ))}
         </div>
+        <span className="project-link-hint mono">VIEW PROJECT →</span>
       </div>
-    </article>
+    </Link>
   );
 }
 
 function ProjectRow({ project, index }) {
   return (
-    <div className="project-row">
+    <Link to={`/projects/${project.id}`} className="project-row">
       <div className="project-row__index">
         <div className="project-row__number mono">{String(index).padStart(2, '0')}</div>
         <div className="project-row__date mono">{dateRange(project)}</div>
@@ -43,8 +45,9 @@ function ProjectRow({ project, index }) {
         <h3 className="project-row__title">{project.title}</h3>
         <p className="project-row__summary">{project.summary}</p>
         <div className="project-row__stack mono">{project.stack.join(' · ')}</div>
+        <span className="project-link-hint mono">VIEW PROJECT →</span>
       </div>
-    </div>
+    </Link>
   );
 }
 
