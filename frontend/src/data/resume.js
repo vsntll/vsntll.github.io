@@ -6,11 +6,14 @@
  * contact info, etc.) edit the values below and save; no other file needs
  * to change.
  *
- * `scripts/import-resume.mjs` can regenerate the `education`, `skills`,
- * `experience`, and `projects` sections from a new resume PDF — see the
- * README for usage. Always review its output before trusting it; the
- * `profile`, `hero`, `now`, and `about` sections are hand-written voice/
- * copy and are not touched by the importer.
+ * `npm run import-resume` can draft the `education`, `skills`,
+ * `experience`, and `projects` content from a new resume PDF into
+ * scripts/imported-resume.json — see the README for usage. It never
+ * writes to this file directly (PDF text extraction can't reliably
+ * split e.g. "Nittany Motorsports State College, PA" into company vs.
+ * location, so that draft needs a human to finish it); the `profile`,
+ * `hero`, `now`, and `about` sections are hand-written voice/copy and
+ * aren't covered by the importer at all.
  */
 
 const resume = {
