@@ -224,6 +224,37 @@ const resume = {
         'with an unmodified ROS2 agent, verified under 35% induced ' +
         'packet loss, then closed the loop in Gazebo with a YOLOv8 ' +
         'detector and diff-drive controller.',
+      // Full detail shown on the project's own page (/projects/:id).
+      bullets: [
+        'Built a preemptive, priority-based RTOS kernel in C from first ' +
+          'principles — task/stack representation, context switching ' +
+          '(POSIX ucontext.h), a timer-driven preemptive scheduler ' +
+          '(setitimer/SIGALRM), and blocking synchronization primitives ' +
+          '(mutex with priority inheritance, semaphore, message queue) to ' +
+          'resolve priority inversion; hardened with a 7-suite regression ' +
+          'harness, stack-canary guards, and AddressSanitizer/UBSan ' +
+          'validation.',
+        'Ported the context-switch core to real Cortex-M4 assembly ' +
+          '(PendSV Handler/SysTick, booted under QEMU/Renode) and ' +
+          'implemented the Micro XRCE-DDS client protocol from scratch ' +
+          '(serial framing, CDR serialization, session/entity layer) to ' +
+          'interoperate with a real, unmodified ROS2 agent — verified ' +
+          'live pub/sub, services, actions, and QoS-reliable delivery ' +
+          'under 35% induced packet loss.',
+        'Extended the stack with an HMAC-SHA256-authenticated secure ' +
+          'transport, multi-node scaling (3 concurrent QEMU boards under ' +
+          'one agent, zero cross-node leakage), and an automated ' +
+          'fault-injection suite (link-kill, packet corruption, crash ' +
+          'recovery); benchmarked live against official micro-ROS (p50 ' +
+          '6.5ms vs. 0.91ms) to isolate QEMU emulation overhead from ' +
+          'protocol performance.',
+        'Closed the loop in Gazebo: RTOS-published Twist commands drove ' +
+          "a simulated vehicle's diff-drive controller via an unmodified " +
+          'ros_gz_bridge, while a pretrained YOLOv8 detector published ' +
+          'live vision_msgs/Detection2DArray from a simulated camera ' +
+          'feed — CDR output verified byte-exact against real rclpy ' +
+          'serialization.',
+      ],
       featured: true,
     },
     {
@@ -239,6 +270,23 @@ const resume = {
         'telemetry. Wrote host-side diagnostic tools and an automated ' +
         'Robot Framework suite exercising every shell command against ' +
         'freshly rebuilt firmware.',
+      bullets: [
+        'Built bare-metal C firmware for an ARM Cortex-M4 gateway device ' +
+          'inside the Renode simulator, bringing up a UART command ' +
+          'shell, a simulated SPI NOR flash interface (JEDEC RDID ' +
+          'identification handshake), and a second UART reporting ' +
+          'telemetry on a fixed interval and on demand.',
+        'Designed and implemented a custom checksummed packet-framing ' +
+          'protocol over UART for telemetry, and wrote host-side ' +
+          'firmware diagnostic and validation tools (TCP bridge, client, ' +
+          "and log parser) to relay and decode the device's telemetry " +
+          'stream, mirroring a serial-to-Ethernet bridge architecture.',
+        'Authored an automated Robot Framework test suite (renode-test) ' +
+          'exercising all shell commands end-to-end against freshly ' +
+          'rebuilt firmware, plus a one-shot smoke-test script covering ' +
+          'the full build/flash/test pipeline; documented the wire ' +
+          'protocol and system architecture.',
+      ],
     },
     {
       id: 'plc-training-cell',
