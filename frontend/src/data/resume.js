@@ -41,11 +41,14 @@ const resume = {
     // and cycles through this list (see components/RotatingTitle.jsx).
     // The a/an article is computed automatically from each title's first
     // letter, so just list titles — no need to write the article in.
+    // Keep each title short (~16 chars) — the box reserves space for one
+    // line only, and a long title wrapping to two lines would reflow
+    // the page on every rotation.
     titles: [
-      'Embedded Systems Engineer',
-      'Firmware Developer',
+      'Embedded Engineer',
+      'Firmware Engineer',
       'PCB Designer',
-      'Systems Programmer',
+      'Systems Engineer',
       'RTOS Developer',
     ],
     subhead:
