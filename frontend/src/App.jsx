@@ -2,6 +2,7 @@ import './styles/sections.css';
 import CrtBoot from './components/CrtBoot.jsx';
 import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
+import Projects from './components/Projects.jsx';
 
 function App() {
   return (
@@ -9,6 +10,7 @@ function App() {
       <CrtBoot />
       <Nav />
       <Hero />
+      <Projects />
       {/* More sections are added incrementally in follow-up commits. */}
     </div>
   );
