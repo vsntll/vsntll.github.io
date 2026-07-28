@@ -306,8 +306,8 @@
 }
 
 .project-feature__summary {
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.7;
   color: var(--dim);
   margin: 0 0 18px;
   font-weight: 400;
@@ -363,8 +363,8 @@
 }
 
 .project-row__summary {
-  font-size: 14.5px;
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.7;
   color: var(--dim);
   margin: 0 0 14px;
   font-weight: 400;
@@ -446,8 +446,8 @@
 }
 
 .exp-row__bullets li {
-  font-size: 14.5px;
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.7;
   color: var(--dim);
   font-weight: 400;
   padding-left: 20px;
@@ -487,8 +487,10 @@
   align-items: center;
   gap: 9px;
   font-size: 11px;
-  color: var(--accent);
-  border: 1px solid var(--accent-soft);
+  /* Warm accent-2 here on purpose — this badge is the one "come talk to
+     me" callout on the page, worth a bit of color variety. */
+  color: var(--accent-2);
+  border: 1px solid var(--accent-2-soft);
   padding: 6px 12px;
   border-radius: 20px;
   margin-bottom: 22px;
@@ -498,8 +500,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent-glow);
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2-glow);
   animation: blink 1.6s infinite;
 }
 

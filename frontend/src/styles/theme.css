@@ -8,12 +8,21 @@
   --accent: #9fb4c7;
   --accent-soft: rgba(159, 180, 199, 0.14);
   --accent-glow: rgba(159, 180, 199, 0.5);
+  /* Warm secondary accent — used sparingly for color variety (Now
+     section, Contact glow) so the whole site isn't monochrome blue. */
+  --accent-2: #e0b579;
+  --accent-2-soft: rgba(224, 181, 121, 0.16);
+  --accent-2-glow: rgba(224, 181, 121, 0.45);
   --hair: rgba(159, 180, 199, 0.12);
   --ink: #e9ecef;
-  --dim: #9aa1ab;
+  /* Lightened from #9aa1ab — body copy (project/experience descriptions)
+     at the old value read as low-contrast against the dark background. */
+  --dim: #b7bfc8;
   --faint: #5a616b;
   --bg: #060709;
-  --bg-deep: #050507;
+  /* Slightly blue-black instead of true black, so the page reads as a
+     tinted surface rather than flat void. */
+  --bg-deep: #060810;
   --panel: #0b0d11;
 
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -39,9 +48,15 @@ body {
      you scroll past the hero. Uses --hair, so it re-colors along with
      everything else when the LED channel switcher is clicked. */
   background-color: var(--bg-deep);
+  /* Two ambient color blooms (cool blue top-center, warm amber lower
+     right) plus the dot grid — fixed, so they read as ambient room
+     light behind the content rather than scrolling with any one
+     section. */
   background-image: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 45%),
+    radial-gradient(circle at 88% 60%, var(--accent-2-soft), transparent 38%),
     linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
   background-size:
+    100% 100%,
     100% 100%,
     40px 40px,
     40px 40px;
