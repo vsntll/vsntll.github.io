@@ -242,7 +242,8 @@
 .project-feature:hover .project-link-hint,
 .project-feature:focus-visible .project-link-hint,
 .project-row:hover .project-link-hint,
-.project-row:focus-visible .project-link-hint {
+.project-row:focus-visible .project-link-hint,
+.project-row--expanded .project-link-hint {
   opacity: 1;
   transform: translateX(0);
 }
@@ -349,6 +350,14 @@
   transition: color 0.2s ease;
 }
 
+.project-row {
+  transition: padding 0.35s ease;
+}
+
+.project-row--expanded {
+  padding: 40px 0;
+}
+
 .project-row__summary {
   font-size: 14.5px;
   line-height: 1.6;
@@ -356,12 +365,31 @@
   margin: 0 0 14px;
   font-weight: 400;
   max-width: 70ch;
+  /* Compact by default — full text revealed on scroll-into-view. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.project-row--expanded .project-row__summary {
+  -webkit-line-clamp: unset;
+  overflow: visible;
 }
 
 .project-row__stack {
   font-size: 10.5px;
   color: var(--faint);
   letter-spacing: 0.04em;
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+  transition: opacity 0.4s ease 0.1s;
+}
+
+.project-row--expanded .project-row__stack {
+  opacity: 1;
+  height: auto;
 }
 
 @media (max-width: 760px) {

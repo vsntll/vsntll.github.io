@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import resume from '../data/resume.js';
+import { useInView } from '../hooks/useInView.js';
 
 function dateRange(project) {
   return project.start === project.end
@@ -34,9 +35,15 @@ function FeaturedProject({ project, index }) {
   );
 }
 
+// Rows start compact (clamped summary, stack hidden) and open up to a
+// broader view — full summary, stack line, "view project" hint — once
+// scrolled far enough into the viewport. See hooks/useInView.js.
 function ProjectRow({ project, index }) {
+  const [ref, inView] = useInView({ threshold: 0.4 });
+  const className = inView ? 'project-row project-row--expanded' : 'project-row';
+
   return (
-    <Link to={`/projects/${project.id}`} className="project-row">
+    <Link to={`/projects/${project.id}`} className={className} ref={ref}>
       <div className="project-row__index">
         <div className="project-row__number mono">{String(index).padStart(2, '0')}</div>
         <div className="project-row__date mono">{dateRange(project)}</div>
