@@ -8,7 +8,6 @@ function CrtBoot() {
     <div className="crt-boot" aria-hidden="true">
       <div className="crt-boot__shutter crt-boot__shutter--top" />
       <div className="crt-boot__shutter crt-boot__shutter--bottom" />
-      <div className="crt-boot__line" />
       <div className="crt-boot__flash" />
     </div>
   );

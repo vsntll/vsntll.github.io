@@ -257,16 +257,31 @@ canvas {
   animation: crtShBot var(--crt-boot-duration) cubic-bezier(0.66, 0, 0.34, 1) forwards;
 }
 
-.crt-boot__line {
+/*
+  The glowing line is a pseudo-element glued to each shutter's inner
+  edge (rather than a separately-positioned element) so it physically
+  moves with the shutter as it retracts, instead of sitting still while
+  the black panels slide away around it.
+*/
+.crt-boot__shutter--top::after,
+.crt-boot__shutter--bottom::after {
+  content: '';
   position: absolute;
-  top: 50%;
   left: 0;
   right: 0;
   height: 3px;
-  transform: translateY(-50%);
   background: #e6eef4;
   box-shadow: 0 0 18px 4px var(--accent-glow), 0 0 46px 10px var(--accent-glow);
-  animation: crtLine var(--crt-boot-duration) ease-out forwards;
+  opacity: 0;
+  animation: crtLineGlow var(--crt-boot-duration) ease-out forwards;
+}
+
+.crt-boot__shutter--top::after {
+  bottom: -1.5px;
+}
+
+.crt-boot__shutter--bottom::after {
+  top: -1.5px;
 }
 
 .crt-boot__flash {
@@ -312,16 +327,17 @@ canvas {
 /* Line grows in on the still-black screen, then stays lit through the
    shutters retracting — it fades out together with the rest of
    .crt-boot (see crtBootFade) rather than disappearing beforehand. */
-@keyframes crtLine {
+/* Fades in on the still-black screen, then stays lit — it's part of
+   the shutter now, so it moves with it for the rest of the timeline
+   for free (see .crt-boot__shutter--top/bottom::after above). */
+@keyframes crtLineGlow {
   0%,
   10% {
     opacity: 0;
-    transform: translateY(-50%) scaleX(0);
   }
   32%,
   100% {
     opacity: 1;
-    transform: translateY(-50%) scaleX(1);
   }
 }
 
