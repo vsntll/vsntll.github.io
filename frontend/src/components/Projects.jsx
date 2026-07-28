@@ -39,7 +39,7 @@ function FeaturedProject({ project, index }) {
 // broader view — full summary, stack line, "view project" hint — once
 // scrolled far enough into the viewport. See hooks/useInView.js.
 function ProjectRow({ project, index }) {
-  const [ref, inView] = useInView({ threshold: 0.4 });
+  const [ref, inView] = useInView();
   const className = inView ? 'project-row project-row--expanded' : 'project-row';
 
   return (
