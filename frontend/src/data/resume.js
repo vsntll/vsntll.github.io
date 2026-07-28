@@ -302,6 +302,27 @@ const resume = {
         'computer-vision pipeline on a Raspberry Pi (RevPi) controller ' +
         'that exchanges results with the PLC over Modbus TCP for ' +
         'automated sorting.',
+      bullets: [
+        'Developed industrial embedded control system firmware on ESP32 ' +
+          'in C++ under FreeRTOS for real-time sensor/actuator I/O in an ' +
+          'industrial sensor platform; designed and modeled the 24V ' +
+          'power stage in SPICE/MATLAB to validate multi-stage DC–DC ' +
+          'conversion and opto-isolated I/O prior to fabrication; ' +
+          'selected regulator and isolation ICs based on manufacturer ' +
+          'datasheets and application notes; built the supporting ' +
+          'production-ready PCBA in KiCad & Altium with JST-XH ' +
+          'connectorization, and authored IEC 61131-3 function blocks in ' +
+          'CODESYS for real-time control.',
+        'Deployed the Python computer-vision pipeline on a Raspberry ' +
+          'Pi-based (RevPi) Embedded Linux controller, integrating USB ' +
+          'camera input and a Random Forest color classifier to detect ' +
+          'puck colors and exchange results with the CODESYS Function ' +
+          'Block PLC program over Modbus TCP, enabling automated DC ' +
+          'motor/servo-based sorting on the conveyor.',
+        'Executed system-level integration testing across firmware, ' +
+          'PLC, and computer-vision layers, validating end-to-end data ' +
+          'flow and actuator response against functional requirements.',
+      ],
     },
     {
       id: 'image-compression',
@@ -315,6 +336,20 @@ const resume = {
         'quantization, and PSNR/SSIM fidelity analysis across the Kodak ' +
         'and CLIC datasets. Built a hybrid CPU/GPU pipeline with CUDA ' +
         'acceleration and GPU work-stealing for fractal encoding.',
+      bullets: [
+        'Implemented and benchmarked wavelet-based (multi-resolution ' +
+          'frequency decomposition) and fractal (iterative ' +
+          'block-matching) image compression codecs, applying signal ' +
+          'processing techniques including spatial-frequency ' +
+          'transforms, quantization, and PSNR/SSIM fidelity analysis ' +
+          'across Kodak and CLIC datasets; generated structured data ' +
+          'logs and post-processing scripts to analyze codec ' +
+          'performance metrics across all test images.',
+        'Engineered a hybrid CPU/GPU parallel pipeline with CUDA ' +
+          'acceleration (CuPy), dynamic task scheduling, and GPU ' +
+          'work-stealing for fractal encoding; reduced total processing ' +
+          'time significantly across 24+ high-resolution images.',
+      ],
     },
     {
       id: 'scheduled-processor',
@@ -327,6 +362,13 @@ const resume = {
         'space across SimpleScalar benchmarks, analyzing pipeline widths, ' +
         'scheduling, and memory hierarchies to identify Pareto-optimal ' +
         'designs.',
+      bullets: [
+        'C++ framework exploring 18D CPU microarchitecture space across ' +
+          'SimpleScalar benchmarks; analyzed pipeline widths, ' +
+          'scheduling, memory hierarchies.',
+        'Identified Pareto-optimal designs developing timing/throughput ' +
+          'intuition relevant to FPGA/digital logic.',
+      ],
     },
     {
       id: 'memory-allocator',
@@ -339,6 +381,17 @@ const resume = {
         'coalescing, and explicit free-list management. Built a heap ' +
         'consistency checker validating pointer alignment and ' +
         'header/footer invariants, profiled with Valgrind and GDB.',
+      bullets: [
+        'Implemented malloc/free/realloc in C with 16-byte alignment, ' +
+          'block coalescing, and explicit free-list management; ' +
+          'benchmarked allocator strategies for throughput and heap ' +
+          'utilization against trace-driven workloads.',
+        'Built a heap consistency checker validating pointer alignment, ' +
+          'header/footer invariants, and block overlap — analogous to ' +
+          'embedded firmware memory diagnostics in resource-constrained ' +
+          'environments — profiled allocator performance using Valgrind ' +
+          'and GDB to identify memory leaks and runtime regressions.',
+      ],
     },
     {
       id: 'riscv-pipeline',
@@ -352,6 +405,16 @@ const resume = {
         'fetch/decode/execute/memory/write-back stages and basic pipeline ' +
         'hazard handling, with supporting testbenches for simulation and ' +
         'verification.',
+      bullets: [
+        'Designed and implemented a Harvard-style, RISC-like 5-stage ' +
+          'pipelined processor in Verilog with separate instruction/data ' +
+          'memories and supporting testbenches and scripts for ' +
+          'simulation and verification.',
+        'Implemented and experimented with instruction fetch/decode, ' +
+          'execute, memory, and write-back stages, including basic ' +
+          'pipeline hazard handling, to build intuition for FPGA/ASIC ' +
+          'microarchitecture.',
+      ],
     },
   ],
 
