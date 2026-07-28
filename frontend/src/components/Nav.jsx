@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import resume from '../data/resume.js';
 import ChannelLed from './ChannelLed.jsx';
 
@@ -6,19 +7,23 @@ function Nav() {
 
   return (
     <nav className="nav">
-      <a href="#top" className="nav__brand mono">
+      <Link to={{ pathname: '/', hash: '#top' }} className="nav__brand mono">
         <ChannelLed />
         {profile.name.toUpperCase()}
-      </a>
+      </Link>
       <div className="nav__links mono">
         {nav.map((item) => (
-          <a key={item.href} href={item.href} className="nav__link">
+          <Link
+            key={item.href}
+            to={{ pathname: '/', hash: item.href }}
+            className="nav__link"
+          >
             {item.label.toUpperCase()}
-          </a>
+          </Link>
         ))}
-        <a href="#contact" className="nav__link nav__link--contact">
+        <Link to={{ pathname: '/', hash: '#contact' }} className="nav__link nav__link--contact">
           CONTACT
-        </a>
+        </Link>
       </div>
     </nav>
   );

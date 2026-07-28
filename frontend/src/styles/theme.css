@@ -321,13 +321,16 @@ canvas {
   }
 }
 
+/* Kept subtle on purpose — this used to peak at 0.9 opacity, which is a
+   full-screen flashbang against a dark theme. A soft glow reads as "CRT
+   tube warming up" without being painful to look at. */
 @keyframes crtFlash {
   0%,
   46% {
     opacity: 0;
   }
   54% {
-    opacity: 0.9;
+    opacity: 0.2;
   }
   64%,
   100% {
