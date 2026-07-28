@@ -157,13 +157,23 @@ canvas {
   animation: rise 0.8s both;
 }
 
-/* One-shot CRT power-on boot flash, see components/CrtBoot.jsx */
+/*
+  One-shot CRT power-on boot flash, see components/CrtBoot.jsx. All four
+  layers share one 3.6s timeline (--crt-boot-duration) so their phases
+  line up: (1) hold on solid black, (2) a thin line grows on that black
+  background, (3) it flashes, (4) the black shutters retract to reveal
+  the page. Change --crt-boot-duration to retime the whole sequence.
+*/
+:root {
+  --crt-boot-duration: 3.6s;
+}
+
 .crt-boot {
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  animation: crtBootFade 1.9s forwards;
+  animation: crtBootFade var(--crt-boot-duration) forwards;
 }
 
 .crt-boot__shutter {
@@ -176,12 +186,12 @@ canvas {
 
 .crt-boot__shutter--top {
   top: 0;
-  animation: crtShTop 1.5s cubic-bezier(0.66, 0, 0.34, 1) forwards;
+  animation: crtShTop var(--crt-boot-duration) cubic-bezier(0.66, 0, 0.34, 1) forwards;
 }
 
 .crt-boot__shutter--bottom {
   bottom: 0;
-  animation: crtShBot 1.5s cubic-bezier(0.66, 0, 0.34, 1) forwards;
+  animation: crtShBot var(--crt-boot-duration) cubic-bezier(0.66, 0, 0.34, 1) forwards;
 }
 
 .crt-boot__line {
@@ -193,19 +203,19 @@ canvas {
   transform: translateY(-50%);
   background: #e6eef4;
   box-shadow: 0 0 18px 4px var(--accent-glow), 0 0 46px 10px var(--accent-glow);
-  animation: crtLine 1.6s ease-out forwards;
+  animation: crtLine var(--crt-boot-duration) ease-out forwards;
 }
 
 .crt-boot__flash {
   position: absolute;
   inset: 0;
   background: #cfe0ea;
-  animation: crtFlash 1.7s forwards;
+  animation: crtFlash var(--crt-boot-duration) forwards;
 }
 
 @keyframes crtBootFade {
   0%,
-  85% {
+  97% {
     opacity: 1;
   }
   100% {
@@ -214,36 +224,45 @@ canvas {
   }
 }
 
+/* Shutters stay put (screen fully black) through the line+flash phases,
+   then retract over the last third of the timeline. */
 @keyframes crtShTop {
-  0% {
+  0%,
+  62% {
     transform: translateY(0);
   }
-  40%,
   100% {
     transform: translateY(-100%);
   }
 }
 
 @keyframes crtShBot {
-  0% {
+  0%,
+  62% {
     transform: translateY(0);
   }
-  40%,
   100% {
     transform: translateY(100%);
   }
 }
 
+/* Line grows in on the still-black screen, holds while it glows, then
+   fades just before the shutters start retracting. */
 @keyframes crtLine {
-  0% {
+  0%,
+  10% {
     opacity: 0;
     transform: translateY(-50%) scaleX(0);
   }
-  35% {
+  32% {
     opacity: 1;
     transform: translateY(-50%) scaleX(1);
   }
-  70%,
+  50% {
+    opacity: 1;
+    transform: translateY(-50%) scaleX(1);
+  }
+  62%,
   100% {
     opacity: 0;
     transform: translateY(-50%) scaleX(1);
@@ -252,13 +271,13 @@ canvas {
 
 @keyframes crtFlash {
   0%,
-  38% {
+  46% {
     opacity: 0;
   }
-  46% {
+  54% {
     opacity: 0.9;
   }
-  60%,
+  64%,
   100% {
     opacity: 0;
   }
