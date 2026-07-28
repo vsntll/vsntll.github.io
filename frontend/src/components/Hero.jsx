@@ -1,8 +1,10 @@
 import resume from '../data/resume.js';
 import SignalCanvas from './SignalCanvas.jsx';
+import RotatingTitle from './RotatingTitle.jsx';
 
 function Hero() {
-  const { hero } = resume;
+  const { hero, profile } = resume;
+  const firstName = profile.name.split(' ')[0];
 
   return (
     <header className="hero">
@@ -13,9 +15,8 @@ function Hero() {
       <div className="hero__content container rise">
         <div className="eyebrow">{hero.eyebrow}</div>
         <h1 className="hero__headline">
-          {hero.headline.lead}
-          <em>{hero.headline.emphasis}</em>
-          {hero.headline.trail}
+          {"Hi, I'm "}
+          {firstName} — <RotatingTitle titles={hero.titles} />.
         </h1>
         <p className="hero__subhead">{hero.subhead}</p>
         <div className="hero__actions">

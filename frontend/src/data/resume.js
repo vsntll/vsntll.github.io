@@ -37,12 +37,17 @@ const resume = {
 
   hero: {
     eyebrow: 'Embedded Systems · Firmware · PCB Design',
-    // `emphasis` renders italicized in the accent color between lead/trail.
-    headline: {
-      lead: 'Embedded systems engineer building firmware, PCBs & ',
-      emphasis: 'low-level software',
-      trail: ' for real-world hardware.',
-    },
+    // Headline reads "Hi, I'm {profile.name's first word} — a(n) {title}."
+    // and cycles through this list (see components/RotatingTitle.jsx).
+    // The a/an article is computed automatically from each title's first
+    // letter, so just list titles — no need to write the article in.
+    titles: [
+      'Embedded Systems Engineer',
+      'Firmware Developer',
+      'PCB Designer',
+      'Systems Programmer',
+      'RTOS Developer',
+    ],
     subhead:
       'Computer Engineering graduate from Penn State (May 2026). I work ' +
       'end-to-end across ESP32 / FreeRTOS firmware, mixed-signal PCB ' +
