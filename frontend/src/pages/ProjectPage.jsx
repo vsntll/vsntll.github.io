@@ -35,7 +35,17 @@ function ProjectPage() {
     };
   }, [project, profile.name]);
 
+  // Projects with their own standalone page (see resume.js) are linked
+  // to directly from Projects.jsx, but this route should still resolve
+  // sensibly for anyone who lands on it straight (bookmark, typed URL).
+  useEffect(() => {
+    if (project?.externalUrl) {
+      window.location.replace(project.externalUrl);
+    }
+  }, [project]);
+
   if (!project) return <NotFound />;
+  if (project.externalUrl) return null;
 
   return (
     <div id="top">

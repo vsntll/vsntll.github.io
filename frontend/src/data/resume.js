@@ -217,6 +217,11 @@ const resume = {
       start: 'Feb 2026',
       end: 'Jul 2026',
       stack: ['C', 'ARM Cortex-M4 Assembly', 'ROS2/DDS', 'QEMU/Renode', 'Gazebo'],
+      // This project has its own full case-study page (static HTML,
+      // preserved as-is in public/projects/) instead of the generic
+      // ProjectPage template. Projects.jsx links straight there; if
+      // someone lands on the SPA route directly, ProjectPage redirects.
+      externalUrl: '/projects/rtos-kernel.html',
       summary:
         'Built a preemptive, priority-based RTOS kernel in C from first ' +
         'principles — task/stack representation, context switching, ' +

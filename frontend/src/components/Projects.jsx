@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import resume from '../data/resume.js';
 import { useScrollProximity } from '../hooks/useScrollProximity.js';
@@ -8,9 +9,29 @@ function dateRange(project) {
     : `${project.start.toUpperCase()} – ${project.end.toUpperCase()}`;
 }
 
+// Most projects route to the generic /projects/:id detail page. A
+// project can instead set `externalUrl` (see resume.js) to link to its
+// own standalone page — e.g. the RTOS Kernel project's full case study
+// under public/projects/. Same click target either way, just a plain
+// full-navigation <a> instead of a client-side <Link> when external.
+const ProjectLink = forwardRef(function ProjectLink({ project, className, children }, ref) {
+  if (project.externalUrl) {
+    return (
+      <a href={project.externalUrl} className={className} ref={ref}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link to={`/projects/${project.id}`} className={className} ref={ref}>
+      {children}
+    </Link>
+  );
+});
+
 function FeaturedProject({ project, index }) {
   return (
-    <Link to={`/projects/${project.id}`} className="project-feature">
+    <ProjectLink project={project} className="project-feature">
       <div className="project-feature__figure">
         <div className="project-feature__figure-glow" />
         <div className="project-feature__figure-tag mono">FIG.{String(index).padStart(2, '0')}</div>
@@ -31,7 +52,7 @@ function FeaturedProject({ project, index }) {
         </div>
         <span className="project-link-hint mono">VIEW PROJECT →</span>
       </div>
-    </Link>
+    </ProjectLink>
   );
 }
 
@@ -43,7 +64,7 @@ function ProjectRow({ project, index }) {
   const ref = useScrollProximity();
 
   return (
-    <Link to={`/projects/${project.id}`} className="project-row" ref={ref}>
+    <ProjectLink project={project} className="project-row" ref={ref}>
       <div className="project-row__index">
         <div className="project-row__number mono">{String(index).padStart(2, '0')}</div>
         <div className="project-row__date mono">{dateRange(project)}</div>
@@ -54,7 +75,7 @@ function ProjectRow({ project, index }) {
         <div className="project-row__stack mono">{project.stack.join(' · ')}</div>
         <span className="project-link-hint mono">VIEW PROJECT →</span>
       </div>
-    </Link>
+    </ProjectLink>
   );
 }
 
