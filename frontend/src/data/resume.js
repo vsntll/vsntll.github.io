@@ -199,8 +199,105 @@ const resume = {
 
   // `featured: true` on the first project renders it as the large card at
   // the top of the Projects section; the rest render as compact rows.
-  // Filled in by a follow-up commit.
-  projects: [],
+  projects: [
+    {
+      id: 'rtos-kernel',
+      title: 'RTOS Kernel From Scratch',
+      start: 'Feb 2026',
+      end: 'Jul 2026',
+      stack: ['C', 'ARM Cortex-M4 Assembly', 'ROS2/DDS', 'QEMU/Renode', 'Gazebo'],
+      summary:
+        'Built a preemptive, priority-based RTOS kernel in C from first ' +
+        'principles — task/stack representation, context switching, ' +
+        'a timer-driven preemptive scheduler, and blocking ' +
+        'synchronization primitives with priority inheritance. Ported the ' +
+        'context-switch core to real Cortex-M4 assembly and implemented ' +
+        'the Micro XRCE-DDS client protocol from scratch to interoperate ' +
+        'with an unmodified ROS2 agent, verified under 35% induced ' +
+        'packet loss, then closed the loop in Gazebo with a YOLOv8 ' +
+        'detector and diff-drive controller.',
+      featured: true,
+    },
+    {
+      id: 'telemetry-gateway',
+      title: 'Embedded Telemetry Gateway',
+      start: 'Jun 2026',
+      end: 'Jun 2026',
+      stack: ['C', 'Renode', 'ARM Cortex-M4', 'Robot Framework'],
+      summary:
+        'Bare-metal C firmware for an ARM Cortex-M4 gateway in the Renode ' +
+        'simulator — a UART command shell, a simulated SPI NOR flash ' +
+        'interface, and a custom checksummed packet-framing protocol for ' +
+        'telemetry. Wrote host-side diagnostic tools and an automated ' +
+        'Robot Framework suite exercising every shell command against ' +
+        'freshly rebuilt firmware.',
+    },
+    {
+      id: 'plc-training-cell',
+      title: 'Open-Source PLC Training Cell',
+      start: 'Jan 2026',
+      end: 'Apr 2026',
+      stack: ['ESP32', 'FreeRTOS', 'CODESYS', 'Modbus TCP', 'KiCad', 'Altium', 'RevPi'],
+      summary:
+        'Industrial control system on ESP32 in C++ under FreeRTOS, with a ' +
+        'SPICE/MATLAB-modeled 24V power stage and a production PCBA built ' +
+        'in KiCad & Altium. Authored IEC 61131-3 function blocks in ' +
+        'CODESYS for real-time control, and deployed a Python ' +
+        'computer-vision pipeline on a Raspberry Pi (RevPi) controller ' +
+        'that exchanges results with the PLC over Modbus TCP for ' +
+        'automated sorting.',
+    },
+    {
+      id: 'image-compression',
+      title: 'Image Compression Analysis Pipeline',
+      start: 'Nov 2025',
+      end: 'Dec 2025',
+      stack: ['Python', 'CUDA', 'CuPy'],
+      summary:
+        'Implemented and benchmarked wavelet-based and fractal image ' +
+        'compression codecs, applying spatial-frequency transforms, ' +
+        'quantization, and PSNR/SSIM fidelity analysis across the Kodak ' +
+        'and CLIC datasets. Built a hybrid CPU/GPU pipeline with CUDA ' +
+        'acceleration and GPU work-stealing for fractal encoding.',
+    },
+    {
+      id: 'scheduled-processor',
+      title: 'Dynamically Scheduled Processor',
+      start: 'Apr 2025',
+      end: 'May 2025',
+      stack: ['C++', 'Shell', 'SimpleScalar'],
+      summary:
+        'A C++ framework exploring an 18-dimensional CPU microarchitecture ' +
+        'space across SimpleScalar benchmarks, analyzing pipeline widths, ' +
+        'scheduling, and memory hierarchies to identify Pareto-optimal ' +
+        'designs.',
+    },
+    {
+      id: 'memory-allocator',
+      title: 'Dynamic Memory Allocator',
+      start: 'Feb 2025',
+      end: 'Mar 2025',
+      stack: ['Embedded C', 'Perl', 'Valgrind', 'GDB'],
+      summary:
+        'malloc / free / realloc in C with 16-byte alignment, block ' +
+        'coalescing, and explicit free-list management. Built a heap ' +
+        'consistency checker validating pointer alignment and ' +
+        'header/footer invariants, profiled with Valgrind and GDB.',
+    },
+    {
+      id: 'riscv-pipeline',
+      title: '5-Stage Pipelined RISC-V Processor',
+      start: 'Oct 2024',
+      end: 'Dec 2024',
+      stack: ['Verilog'],
+      summary:
+        'A Harvard-style, RISC-like 5-stage pipelined processor in ' +
+        'Verilog with separate instruction/data memories, implementing ' +
+        'fetch/decode/execute/memory/write-back stages and basic pipeline ' +
+        'hazard handling, with supporting testbenches for simulation and ' +
+        'verification.',
+    },
+  ],
 
   contact: {
     headline: {
