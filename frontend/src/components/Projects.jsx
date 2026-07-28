@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import resume from '../data/resume.js';
-import { useInView } from '../hooks/useInView.js';
+import { useScrollProximity } from '../hooks/useScrollProximity.js';
 
 function dateRange(project) {
   return project.start === project.end
@@ -35,15 +35,15 @@ function FeaturedProject({ project, index }) {
   );
 }
 
-// Rows start compact (clamped summary, stack hidden) and open up to a
-// broader view — full summary, stack line, "view project" hint — once
-// scrolled far enough into the viewport. See hooks/useInView.js.
+// Rows continuously scale/brighten based on how close they are to the
+// vertical center of the viewport — largest and clearest right as they
+// cross the middle of the screen, smaller and dimmer near the edges.
+// See hooks/useScrollProximity.js.
 function ProjectRow({ project, index }) {
-  const [ref, inView] = useInView();
-  const className = inView ? 'project-row project-row--expanded' : 'project-row';
+  const ref = useScrollProximity();
 
   return (
-    <Link to={`/projects/${project.id}`} className={className} ref={ref}>
+    <Link to={`/projects/${project.id}`} className="project-row" ref={ref}>
       <div className="project-row__index">
         <div className="project-row__number mono">{String(index).padStart(2, '0')}</div>
         <div className="project-row__date mono">{dateRange(project)}</div>
