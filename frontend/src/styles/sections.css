@@ -99,7 +99,6 @@
   letter-spacing: -0.01em;
   margin: 26px 0 0;
   max-width: 20ch;
-  text-wrap: balance;
 }
 
 .hero__headline em {
@@ -107,19 +106,28 @@
   color: var(--accent);
 }
 
-.hero__role {
-  display: inline-block;
-  animation: roleFade 0.5s ease both;
+/* Reserves room for the tallest rotating title (2 lines) so cycling
+   through resume.hero.titles never reflows the rest of the page —
+   only the text inside this box changes height, not the page below. */
+.hero__role-wrap {
+  display: block;
+  min-height: 2.35em;
 }
 
-@keyframes roleFade {
+.hero__role {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: roleSpinIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes roleSpinIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: perspective(500px) rotateY(-100deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: perspective(500px) rotateY(0deg);
   }
 }
 

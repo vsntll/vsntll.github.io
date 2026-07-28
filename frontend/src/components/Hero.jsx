@@ -16,7 +16,11 @@ function Hero() {
         <div className="eyebrow">{hero.eyebrow}</div>
         <h1 className="hero__headline">
           {"Hi, I'm "}
-          {firstName} — <RotatingTitle titles={hero.titles} />.
+          {firstName} —
+          <br />
+          <span className="hero__role-wrap">
+            <RotatingTitle titles={hero.titles} />.
+          </span>
         </h1>
         <p className="hero__subhead">{hero.subhead}</p>
         <div className="hero__actions">
