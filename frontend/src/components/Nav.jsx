@@ -1,16 +1,13 @@
 import resume from '../data/resume.js';
+import ChannelLed from './ChannelLed.jsx';
 
 function Nav() {
   const { profile, nav } = resume;
-  const initials = profile.name
-    .split(' ')
-    .map((part) => part[0])
-    .join('');
 
   return (
     <nav className="nav">
       <a href="#top" className="nav__brand mono">
-        <span className="led" title={initials} />
+        <ChannelLed />
         {profile.name.toUpperCase()}
       </a>
       <div className="nav__links mono">
