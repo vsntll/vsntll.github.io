@@ -5,6 +5,9 @@ import Hero from './components/Hero.jsx';
 import Projects from './components/Projects.jsx';
 import Experience from './components/Experience.jsx';
 import Now from './components/Now.jsx';
+import About from './components/About.jsx';
+import Contact from './components/Contact.jsx';
+import Footer from './components/Footer.jsx';
 
 function App() {
   return (
@@ -15,7 +18,9 @@ function App() {
       <Projects />
       <Experience />
       <Now />
-      {/* More sections are added incrementally in follow-up commits. */}
+      <About />
+      <Contact />
+      <Footer />
     </div>
   );
 }
