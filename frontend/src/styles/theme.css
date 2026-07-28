@@ -34,7 +34,18 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg-deep);
+  /* Faint fixed perfboard-style dot grid + a soft glow near the top, so
+     the page reads as a textured surface rather than flat black once
+     you scroll past the hero. Uses --hair, so it re-colors along with
+     everything else when the LED channel switcher is clicked. */
+  background-color: var(--bg-deep);
+  background-image: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 45%),
+    linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    40px 40px,
+    40px 40px;
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-sans);
   font-weight: 400;
@@ -298,25 +309,18 @@ canvas {
   }
 }
 
-/* Line grows in on the still-black screen, holds while it glows, then
-   fades just before the shutters start retracting. */
+/* Line grows in on the still-black screen, then stays lit through the
+   shutters retracting — it fades out together with the rest of
+   .crt-boot (see crtBootFade) rather than disappearing beforehand. */
 @keyframes crtLine {
   0%,
   10% {
     opacity: 0;
     transform: translateY(-50%) scaleX(0);
   }
-  32% {
-    opacity: 1;
-    transform: translateY(-50%) scaleX(1);
-  }
-  50% {
-    opacity: 1;
-    transform: translateY(-50%) scaleX(1);
-  }
-  62%,
+  32%,
   100% {
-    opacity: 0;
+    opacity: 1;
     transform: translateY(-50%) scaleX(1);
   }
 }

@@ -7,7 +7,9 @@ import ProjectPage from './pages/ProjectPage.jsx';
 
 function App() {
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-deep)' }}>
+    // No background here — body owns it (theme.css), so the fixed
+    // dot-grid texture shows through instead of being painted over.
+    <div style={{ minHeight: '100vh' }}>
       <EasterEggs />
       <Nav />
       <Routes>
