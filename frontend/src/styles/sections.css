@@ -563,6 +563,21 @@
   color: var(--ink);
 }
 
+/* "Read more" links on Home's About/Now teasers, pointing to the full
+   /about and /now pages. */
+.teaser-link {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.teaser-link:hover {
+  text-decoration: underline;
+}
+
 .about-skills {
   display: flex;
   flex-direction: column;
