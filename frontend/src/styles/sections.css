@@ -16,6 +16,12 @@
   backdrop-filter: blur(8px);
 }
 
+.nav__identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .nav__brand {
   display: flex;
   align-items: center;
@@ -24,6 +30,20 @@
   letter-spacing: 0.05em;
   color: var(--ink);
   text-decoration: none;
+}
+
+.nav__school {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+  border-left: 1px solid var(--hair);
+  padding-left: 14px;
+}
+
+@media (max-width: 640px) {
+  .nav__school {
+    display: none;
+  }
 }
 
 .nav__links {

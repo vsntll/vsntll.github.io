@@ -14,10 +14,13 @@ function Nav() {
 
   return (
     <nav className="nav">
-      <Link to="/" className="nav__brand mono">
-        <ChannelLed />
-        {profile.name.toUpperCase()}
-      </Link>
+      <div className="nav__identity">
+        <Link to="/" className="nav__brand mono">
+          <ChannelLed />
+          {profile.name.toUpperCase()}
+        </Link>
+        <span className="nav__school mono">{profile.school}</span>
+      </div>
       <div className="nav__links mono">
         {nav.map((item) => (
           <NavLink key={item.href} to={item.href} className={navLinkClassName(item)}>

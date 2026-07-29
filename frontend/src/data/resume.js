@@ -20,6 +20,7 @@ const resume = {
   profile: {
     name: 'Avie Vasantlal',
     role: 'Embedded Systems Engineer',
+    school: "Penn State '26",
     location: 'Suffield, CT',
     openToRelocation: true,
     email: 'avasantlal@gmail.com',
