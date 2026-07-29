@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dynamic Memory Allocator</title>
+<meta name="description" content="A from-scratch reimplementation of malloc, free, realloc, and calloc in C — a 14-class segregated free list, best-fit search, boundary-tag coalescing, and 16-byte alignment, validated against 25 real allocation traces." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030502'/%3E%3Crect x='6' y='14' width='6' height='6' fill='%234ade80'/%3E%3Crect x='14' y='8' width='6' height='6' fill='%234ade80'/%3E%3Crect x='22' y='18' width='4' height='4' fill='%234ade80'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/projects/case-study.css" />
+</head>
+<body>
+
+<a class="portfolio-return" href="/">&larr; AVIE VASANTLAL — PORTFOLIO</a>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark"></span>dynamic-memory-allocator</a>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div class="label">C · SEGREGATED FREE LISTS · NO STDLIB ALLOCATOR</div>
+    <h1>malloc, from <span>first principles</span>.</h1>
+    <p class="dek">
+      A from-scratch reimplementation of <code>malloc</code>, <code>free</code>,
+      <code>realloc</code>, and <code>calloc</code> in C, running against a simulated
+      heap interface with no reliance on the standard library allocator — built to
+      learn pointer arithmetic, fragmentation, and heap-consistency debugging the
+      hard way, not just read about them.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/vsntll/Dynamic-Memory-Allocator">View source &rarr;</a>
+      <a class="btn" href="#architecture">Architecture &darr;</a>
+      <a class="btn" href="#validation">Validation &darr;</a>
+    </div>
+  </header>
+
+  <section class="no-rule" id="architecture">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>Segregated free lists</h2>
+    </div>
+    <p class="lede">
+      14 size classes, from &le;32 bytes up to &gt;131,072 bytes, selected by
+      <code>get_list_index(size_t size)</code>. Every block is 16-byte aligned
+      (<code>#define ALIGNMENT 16</code>), with header/footer boundary tags encoding
+      size and the allocated bit via <code>PACK(size, alloc)</code>.
+    </p>
+    <pre class="mono" style="margin-top:20px;">typedef struct free_block_t {
+   size_t header;
+   struct free_block_t *next;
+   struct free_block_t *prevBestFit;
+} free_block_t;</pre>
+    <p style="margin-top:20px;">
+      Fit strategy is <strong>best-fit within segregated classes</strong>: on
+      <code>malloc</code>, search classes 0&ndash;11 starting from the size's own
+      class index; on <code>free</code>, coalesce with adjacent free blocks
+      immediately (<code>coalesce</code>); when nothing fits, grow the heap via
+      <code>extend_heap</code>.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>Core functions</h2>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Function</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="fn"><code>mm_init()</code></td><td>Initializes the segregated list array and the heap's prologue/epilogue blocks.</td></tr>
+          <tr><td class="fn"><code>malloc(size)</code></td><td>Finds a fit via <code>find_fit</code>, splits and places via <code>place</code>, or extends the heap.</td></tr>
+          <tr><td class="fn"><code>free(ptr)</code></td><td>Marks the block free and immediately coalesces with free neighbors.</td></tr>
+          <tr><td class="fn"><code>realloc(ptr, size)</code></td><td>Grows/shrinks in place where possible, falling back to allocate + copy + free.</td></tr>
+          <tr><td class="fn"><code>calloc(n, size)</code></td><td>Allocates and zeroes <code>n &times; size</code> bytes.</td></tr>
+          <tr><td class="fn"><code>find_fit(size)</code></td><td>Best-fit search across the segregated class array.</td></tr>
+          <tr><td class="fn"><code>coalesce(ptr)</code></td><td>Merges adjacent free blocks using boundary tags.</td></tr>
+          <tr><td class="fn"><code>extend_heap(words)</code></td><td>Grows the heap when no existing free block fits.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="validation">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>Validation</h2>
+    </div>
+    <p class="lede">
+      <code>mdriver.c</code> replays 25 real allocation traces against the
+      allocator, cross-checked with a reference driver (<code>mdriver-ref</code>)
+      for correctness and scored on space utilization and throughput.
+    </p>
+    <div class="grid-2" style="margin-top:8px;">
+      <div>
+        <div class="col-head">Trace categories (25 total)</div>
+        <ul>
+          <li>BDD workloads — <code>bdd-aa32</code>, <code>bdd-aa4</code>, <code>bdd-ma4</code>, <code>bdd-nq7</code></li>
+          <li>Bit-manipulation — <code>cbit-abs</code>, <code>cbit-parity</code>, <code>cbit-satadd</code>, <code>cbit-xyz</code></li>
+          <li>N-gram text processing — <code>ngram-fox1</code>, <code>ngram-gulliver1/2</code>, <code>ngram-moby1</code>, <code>ngram-shake1</code></li>
+          <li>Synthetic array/string/struct/realloc patterns — 13 <code>syn-*</code> traces</li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-head">Debugging</div>
+        <p style="font-size: 0.92rem; max-width: none;">
+          GDB integration and custom heap-validation tooling — <code>global_check.sh</code>
+          and <code>macro-check.pl</code> — support the debugging process, per the
+          project README.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/vsntll/Dynamic-Memory-Allocator">GitHub</a>
+      <a href="https://github.com/vsntll/Dynamic-Memory-Allocator/blob/master/README.md">Full README</a>
+    </div>
+    <div>dynamic-memory-allocator · C · 14-class segregated free list, best-fit search, boundary-tag coalescing, 25-trace validation suite</div>
+  </div>
+</footer>
+
+<script>
+  console.log('%c dynamic-memory-allocator ', 'background:#4ade80;color:#06070a;font-family:monospace;padding:3px 8px;border-radius:0;');
+  console.log('%csource: https://github.com/vsntll/Dynamic-Memory-Allocator', 'color:#9db8a2;font-family:monospace;');
+</script>
+
+</body>
+</html>

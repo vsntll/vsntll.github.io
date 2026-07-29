@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dynamically Scheduled Processor</title>
+<meta name="description" content="A C++ design-space-exploration framework on top of SimpleScalar — searches an 18-dimensional CPU microarchitecture space (pipeline width, RUU/LSQ size, cache hierarchy, branch predictor) for configurations minimizing ED2P, EDP, ED2AP, and EDAP." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030502'/%3E%3Crect x='6' y='14' width='6' height='6' fill='%234ade80'/%3E%3Crect x='14' y='8' width='6' height='6' fill='%234ade80'/%3E%3Crect x='22' y='18' width='4' height='4' fill='%234ade80'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/projects/case-study.css" />
+</head>
+<body>
+
+<a class="portfolio-return" href="/">&larr; AVIE VASANTLAL — PORTFOLIO</a>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark"></span>dynamically-scheduled-processor</a>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div class="label">C++ · SIMPLESCALAR · DESIGN-SPACE EXPLORATION</div>
+    <h1>Searching 18 dimensions for a <span>Pareto-optimal</span> CPU.</h1>
+    <p class="dek">
+      A design-space-exploration framework built on SimpleScalar, an academic CPU
+      architecture simulator. It searches an 18-dimensional microarchitecture
+      parameter space — fetch width, RUU/LSQ size, cache hierarchy, branch
+      predictor — up to 1000 evaluations per objective, looking for configurations
+      that minimize four composite energy/delay/area objectives (ED2P, EDP, ED2AP,
+      EDAP) across a fixed 5-benchmark suite.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/vsntll/Dynamically-Scheduled-Processor">View source &rarr;</a>
+      <a class="btn" href="#space">Design space &darr;</a>
+      <a class="btn" href="#area">Area model &darr;</a>
+    </div>
+  </header>
+
+  <section class="no-rule">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>How it works</h2>
+    </div>
+    <p class="lede">Config in, simulated numbers out — the actual deliverable is the proposal engine and the legality checker around it, not the simulator itself.</p>
+    <div class="diagram" style="margin-top:20px;">proposal engine <span class="dim">(YOURCODEHERE.cpp)</span>
+  &rarr; emits an 18-parameter candidate config
+  &rarr; validateConfiguration() <span class="dim">checks cross-parameter legality</span>
+  &rarr; worker.sh <span class="dim">maps the 18 integers to real SimpleScalar CLI flags</span>
+  &rarr; results parsed from .simout files &rarr; GLOB_extracted_values
+  &rarr; per-benchmark metrics normalized to baseline, combined via geometric mean</div>
+    <p style="margin-top:20px;">
+      Three real source files at the repo root: <code>431project.cpp</code> /
+      <code>431project.h</code> (framework driver, evaluation harness, globals) and
+      <code>YOURCODEHERE.cpp</code> — the config validator and heuristic proposal
+      engine, and the part actually written for this project; the rest was
+      scaffolding.
+    </p>
+  </section>
+
+  <section id="space">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>The 18-dimensional space</h2>
+    </div>
+    <p class="lede">Every candidate config is an 18-integer string across these real parameter names, from <code>431project.h</code>:</p>
+    <div class="table-scroll" style="margin-top:20px;">
+      <table>
+        <thead><tr><th>#</th><th>Parameter</th><th>#</th><th>Parameter</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="fn"><code>width</code></td><td>10</td><td class="fn"><code>il1assoc</code></td></tr>
+          <tr><td>2</td><td class="fn"><code>fetchspeed</code></td><td>11</td><td class="fn"><code>ul2sets</code></td></tr>
+          <tr><td>3</td><td class="fn"><code>scheduling</code></td><td>12</td><td class="fn"><code>ul2blocksize</code></td></tr>
+          <tr><td>4</td><td class="fn"><code>RUUsize</code></td><td>13</td><td class="fn"><code>ul2assoc</code></td></tr>
+          <tr><td>5</td><td class="fn"><code>LSQsize</code></td><td>14</td><td class="fn"><code>tlbsets</code></td></tr>
+          <tr><td>6</td><td class="fn"><code>Memports</code></td><td>15</td><td class="fn"><code>dl1lat</code></td></tr>
+          <tr><td>7</td><td class="fn"><code>dl1sets</code></td><td>16</td><td class="fn"><code>il1lat</code></td></tr>
+          <tr><td>8</td><td class="fn"><code>dl1assoc</code></td><td>17</td><td class="fn"><code>ul2lat</code></td></tr>
+          <tr><td>9</td><td class="fn"><code>il1sets</code></td><td>18</td><td class="fn"><code>bpred</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:28px;">Legality constraints</h3>
+    <p>Not every 18-tuple is a valid CPU — <code>validateConfiguration()</code> rejects candidates that violate real cross-parameter relationships:</p>
+    <div class="grid-2" style="margin-top:8px;">
+      <div>
+        <div class="col-head">Cache size &rarr; latency</div>
+        <ul>
+          <li>8KB &rarr; 1 cycle</li>
+          <li>16KB &rarr; 2 cycles</li>
+          <li>32KB &rarr; 3 cycles</li>
+          <li>64KB &rarr; 4 cycles</li>
+          <li>+1 cycle for 2-way, +2 for 4-way associativity</li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-head">Queue &amp; TLB caps</div>
+        <ul>
+          <li><code>ruu:size</code> &le; 128, must be a power of two</li>
+          <li><code>lsq:size</code> &le; 32</li>
+          <li><code>tlb:lat</code> = 30 (fixed)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="area">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>Area model</h2>
+    </div>
+    <p class="lede">Chip area is estimated from fetch width and cache capacity, not simulated directly:</p>
+    <div class="stat-row">
+      <div class="stat"><div class="sv">width&sup2;/2</div><div class="sl">static base (mm&sup2;)</div></div>
+      <div class="stat"><div class="sv">4 + width&sup2;/3</div><div class="sl">dynamic base (mm&sup2;)</div></div>
+      <div class="stat"><div class="sv">1mm&sup2; / 32KB</div><div class="sl">cache area</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">04</span>
+      <h2>Running it</h2>
+    </div>
+    <pre class="mono">g++ -O3 431project.cpp 431projectUtils.cpp YOURCODEHERE.cpp -lm -o DSE
+
+make RUN_ED2P    <span class="dim"># -> ./DSE e</span>
+make RUN_EDP     <span class="dim"># -> ./DSE p</span>
+make RUN_EDAP    <span class="dim"># -> ./DSE D</span>
+make RUN_ED2AP   <span class="dim"># -> ./DSE d</span></pre>
+    <p style="margin-top:20px;">Baseline config every search starts from:</p>
+    <pre class="mono">0 0 0 0 0 0 5 0 5 0 2 2 2 3 0 0 3 0</pre>
+    <p style="margin-top:20px;">
+      The best config found for the ED2P objective, from <code>logs/minED2P.best</code>
+      — real search output, not illustrative:
+    </p>
+    <pre class="mono">3 1 1 5 3 1 1 0 0 2 3 3 0 3 1 4 0 0</pre>
+    <p style="margin-top:12px; font-size: 0.9rem;">
+      (The log rows pair each config with a run of normalized metric floats that
+      aren't individually labeled in the output — real numbers, but not narrated
+      here as "the IPC was X" without a confirmed column mapping.)
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/vsntll/Dynamically-Scheduled-Processor">GitHub</a>
+      <a href="https://github.com/vsntll/Dynamically-Scheduled-Processor/blob/master/README.md">Full README</a>
+    </div>
+    <div>dynamically-scheduled-processor · C++ · SimpleScalar · 18-dimensional design-space exploration, ED2P/EDP/ED2AP/EDAP objectives</div>
+  </div>
+</footer>
+
+<script>
+  console.log('%c dynamically-scheduled-processor ', 'background:#4ade80;color:#06070a;font-family:monospace;padding:3px 8px;border-radius:0;');
+  console.log('%csource: https://github.com/vsntll/Dynamically-Scheduled-Processor', 'color:#9db8a2;font-family:monospace;');
+</script>
+
+</body>
+</html>
