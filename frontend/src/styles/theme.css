@@ -319,11 +319,11 @@ canvas {
 }
 
 /*
-  One-shot CRT power-on boot flash, see components/CrtBoot.jsx. All four
-  layers share one 3.6s timeline (--crt-boot-duration) so their phases
-  line up: (1) hold on solid black, (2) a thin line grows on that black
-  background, (3) it flashes, (4) the black shutters retract to reveal
-  the page. Change --crt-boot-duration to retime the whole sequence.
+  One-shot CRT power-on boot sequence, see components/CrtBoot.jsx. Both
+  shutter layers share one 3.6s timeline (--crt-boot-duration) so their
+  phases line up: (1) hold on solid black, (2) a thin line grows on
+  that black background, (3) the black shutters retract to reveal the
+  page. Change --crt-boot-duration to retime the whole sequence.
 */
 :root {
   --crt-boot-duration: 3.6s;
@@ -382,13 +382,6 @@ canvas {
   top: -1.5px;
 }
 
-.crt-boot__flash {
-  position: absolute;
-  inset: 0;
-  background: #ffffff;
-  animation: crtFlash var(--crt-boot-duration) forwards;
-}
-
 @keyframes crtBootFade {
   0%,
   97% {
@@ -436,23 +429,6 @@ canvas {
   32%,
   100% {
     opacity: 1;
-  }
-}
-
-/* Kept subtle on purpose — this used to peak at 0.9 opacity, which is a
-   full-screen flashbang against a dark theme. A soft glow reads as "CRT
-   tube warming up" without being painful to look at. */
-@keyframes crtFlash {
-  0%,
-  46% {
-    opacity: 0;
-  }
-  54% {
-    opacity: 0.2;
-  }
-  64%,
-  100% {
-    opacity: 0;
   }
 }
 
