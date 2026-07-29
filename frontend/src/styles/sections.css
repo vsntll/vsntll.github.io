@@ -362,28 +362,6 @@
   }
 }
 
-/* Home page spotlight for the one `featured: true` project — same card,
-   just roomier, with a summary paragraph the compact grid cards skip. */
-.project-card--featured {
-  max-width: 640px;
-  padding: 32px;
-}
-
-.project-card--featured .project-card__glyph {
-  font-size: 34px;
-}
-
-.project-card--featured .project-card__title {
-  font-size: 24px;
-}
-
-.project-card__summary {
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: var(--dim);
-  margin: 0 0 16px;
-}
-
 /* --- Experience ---------------------------------------------------------- */
 
 .exp__kicker {

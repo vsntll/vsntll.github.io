@@ -8,8 +8,7 @@ import { GLYPHS, dateRange } from '../data/projectMeta.js';
 // own standalone page — e.g. the RTOS Kernel project's full case study
 // under public/projects/. Same click target either way, just a plain
 // full-navigation <a> instead of a client-side <Link> when external.
-// Exported for reuse by FeaturedProject.jsx.
-export const ProjectLink = forwardRef(function ProjectLink({ project, className, children }, ref) {
+const ProjectLink = forwardRef(function ProjectLink({ project, className, children }, ref) {
   if (project.externalUrl) {
     return (
       <a href={project.externalUrl} className={className} ref={ref}>

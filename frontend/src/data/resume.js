@@ -32,6 +32,7 @@ const resume = {
     { label: 'Experience', href: '/experience' },
     { label: 'Projects', href: '/projects' },
     { label: 'Now', href: '/now' },
+    { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ],
 
@@ -208,8 +209,6 @@ const resume = {
     },
   ],
 
-  // `featured: true` on the first project renders it as the large card at
-  // the top of the Projects section; the rest render as compact rows.
   projects: [
     {
       id: 'rtos-kernel',
@@ -264,7 +263,6 @@ const resume = {
           'feed — CDR output verified byte-exact against real rclpy ' +
           'serialization.',
       ],
-      featured: true,
     },
     {
       id: 'telemetry-gateway',

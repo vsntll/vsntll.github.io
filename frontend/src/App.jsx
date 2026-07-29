@@ -7,6 +7,7 @@ import Home from './pages/Home.jsx';
 import ExperiencePage from './pages/ExperiencePage.jsx';
 import ProjectsPage from './pages/ProjectsPage.jsx';
 import NowPage from './pages/NowPage.jsx';
+import AboutPage from './pages/AboutPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import ProjectPage from './pages/ProjectPage.jsx';
 import { useScrollToTop } from './hooks/useScrollToTop.js';
@@ -28,6 +29,7 @@ function App() {
         <Route path="/experience" element={<ExperiencePage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/now" element={<NowPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/projects/:slug" element={<ProjectPage />} />
       </Routes>
