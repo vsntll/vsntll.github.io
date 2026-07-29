@@ -1,13 +1,14 @@
 import { useState } from 'react';
 
-// Oscilloscope-probe-style color presets. Each click swaps the whole
-// site's accent color by writing these onto :root's CSS custom
-// properties — an easter egg for anyone who clicks the blinking LED.
+// CRT-phosphor-style color presets. Each click swaps the whole site's
+// accent color by writing these onto :root's CSS custom properties — an
+// easter egg for anyone who clicks the blinking LED. CH1 matches the
+// default green set in theme.css.
 const CHANNELS = [
-  { name: 'CH1', accent: '#9fb4c7', soft: 'rgba(159, 180, 199, 0.14)', glow: 'rgba(159, 180, 199, 0.5)', hair: 'rgba(159, 180, 199, 0.12)' },
-  { name: 'CH2', accent: '#e0b579', soft: 'rgba(224, 181, 121, 0.14)', glow: 'rgba(224, 181, 121, 0.5)', hair: 'rgba(224, 181, 121, 0.12)' },
-  { name: 'CH3', accent: '#8fcf9a', soft: 'rgba(143, 207, 154, 0.14)', glow: 'rgba(143, 207, 154, 0.5)', hair: 'rgba(143, 207, 154, 0.12)' },
-  { name: 'CH4', accent: '#cf93d6', soft: 'rgba(207, 147, 214, 0.14)', glow: 'rgba(207, 147, 214, 0.5)', hair: 'rgba(207, 147, 214, 0.12)' },
+  { name: 'CH1', accent: '#33ff66', soft: 'rgba(51, 255, 102, 0.14)', glow: 'rgba(51, 255, 102, 0.5)', hair: 'rgba(51, 255, 102, 0.14)' },
+  { name: 'CH2', accent: '#ffb627', soft: 'rgba(255, 182, 39, 0.14)', glow: 'rgba(255, 182, 39, 0.5)', hair: 'rgba(255, 182, 39, 0.14)' },
+  { name: 'CH3', accent: '#40e0ff', soft: 'rgba(64, 224, 255, 0.14)', glow: 'rgba(64, 224, 255, 0.5)', hair: 'rgba(64, 224, 255, 0.14)' },
+  { name: 'CH4', accent: '#f2f6f0', soft: 'rgba(242, 246, 240, 0.14)', glow: 'rgba(242, 246, 240, 0.5)', hair: 'rgba(242, 246, 240, 0.14)' },
 ];
 
 function applyChannel(channel) {

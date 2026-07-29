@@ -1,6 +1,7 @@
 import resume from '../data/resume.js';
 import SignalCanvas from './SignalCanvas.jsx';
 import RotatingTitle from './RotatingTitle.jsx';
+import TitleBarDots from './TitleBarDots.jsx';
 
 function Hero() {
   const { hero, profile } = resume;
@@ -8,6 +9,7 @@ function Hero() {
 
   return (
     <header className="hero">
+      <span className="corner-tag mono">~/hero</span>
       <SignalCanvas variant="field" style={{ position: 'absolute', inset: 0 }} />
       <div className="hero__grid-lines" />
       <div className="hero__vignette" />
@@ -19,7 +21,8 @@ function Hero() {
           {firstName} —
           <br />
           <span className="hero__role-wrap">
-            <RotatingTitle titles={hero.titles} />.
+            <RotatingTitle titles={hero.titles} />
+            <span className="cursor">.</span>
           </span>
         </h1>
         <p className="hero__subhead">{hero.subhead}</p>
@@ -37,6 +40,7 @@ function Hero() {
       <div className="hero__scope container rise">
         <div className="hero__scope-panel">
           <div className="hero__scope-header mono">
+            <TitleBarDots />
             <span className="hero__scope-live">● CH1 — LIVE SIGNAL</span>
             <span>20mV/div · 1ms/div</span>
             <span>TRIG ▸ AUTO</span>

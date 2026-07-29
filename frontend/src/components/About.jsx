@@ -14,6 +14,7 @@ function About() {
 
   return (
     <section id="about" className="section section--tinted">
+      <span className="corner-tag mono">~/about</span>
       <div className="container">
         <h2 className="section-kicker about__kicker">04 — ABOUT</h2>
 

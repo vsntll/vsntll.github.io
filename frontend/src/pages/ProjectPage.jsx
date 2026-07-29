@@ -50,11 +50,12 @@ function ProjectPage() {
   return (
     <div id="top">
       <header className="project-hero">
+        <span className="corner-tag mono">~/projects/{project.id}</span>
         <SignalCanvas variant="field" style={{ position: 'absolute', inset: 0 }} opacity={0.5} />
         <div className="project-hero__vignette" />
         <div className="container project-hero__content">
           <Link to={{ pathname: '/', hash: '#projects' }} className="project-hero__back mono">
-            ← Back to projects
+            $ ← Back to projects
           </Link>
           <div className="project-hero__meta mono">
             PROJECT {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')} ·{' '}
