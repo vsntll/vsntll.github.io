@@ -32,6 +32,12 @@
     --accent-2: #e8c34d;
     --accent-2-soft: rgba(232, 195, 77, 0.16);
     --accent-3: #ff5f6b;
+    /* Scoped to the FIG. 1 schedule-trace diagram only (.seg/.legend) —
+       a cool green/cyan/violet trio for running/ready/blocked, instead
+       of reusing the page-wide accent-2/accent-3 (amber/red), which are
+       still used elsewhere (labels, tabs, etc.) and shouldn't change. */
+    --trace-ready: #67e8f9;
+    --trace-blocked: #c4b5fd;
     --line: rgba(74, 222, 128, 0.14);
     --line-strong: rgba(74, 222, 128, 0.32);
     --shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
@@ -251,13 +257,13 @@
   /* Three states, three genuinely distinct colors -- not shade/pattern
      variants of the same hue, so the trace reads at a glance rather than
      requiring the legend: RUNNING (accent, solid) = using the CPU right
-     now; READY (accent-2, solid) = runnable but not scheduled; BLOCKED
-     (accent-3, solid) = waiting on something external (mutex/queue/sleep),
-     not just "not running". */
+     now; READY (trace-ready, solid) = runnable but not scheduled; BLOCKED
+     (trace-blocked, solid) = waiting on something external (mutex/queue/
+     sleep), not just "not running". */
   .seg { border-radius: 0; position: relative; }
   .seg.running { background: var(--accent); }
-  .seg.ready { background: var(--accent-2); opacity: 0.55; }
-  .seg.blocked { background: var(--accent-3); opacity: 0.55; }
+  .seg.ready { background: var(--trace-ready); opacity: 0.55; }
+  .seg.blocked { background: var(--trace-blocked); opacity: 0.55; }
   .axis { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin: 6px 0 0 70px; }
   .axis span { font-family: "IBM Plex Mono", monospace; font-size: 0.62rem; color: var(--ink-faint); text-align: center; }
   .tickmark {
@@ -265,7 +271,7 @@
     top: 30px;
     bottom: 6px;
     width: 1px;
-    background: var(--accent-2);
+    background: var(--ink);
     opacity: 0.55;
   }
   .tickmark::after {
@@ -275,7 +281,7 @@
     left: 4px;
     font-family: "IBM Plex Mono", monospace;
     font-size: 0.62rem;
-    color: var(--accent-2);
+    color: var(--ink);
     white-space: nowrap;
   }
   .playhead {
@@ -301,8 +307,8 @@
   .legend .sw { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { width: 12px; height: 12px; display: inline-block; border-radius: 0; }
   .legend i.running { background: var(--accent); }
-  .legend i.ready { background: var(--accent-2); opacity: 0.55; }
-  .legend i.blocked { background: var(--accent-3); opacity: 0.55; }
+  .legend i.ready { background: var(--trace-ready); opacity: 0.55; }
+  .legend i.blocked { background: var(--trace-blocked); opacity: 0.55; }
 
   /* ---------- overview (pipeline + cards) ---------- */
   .pipeline { margin: 32px 0 8px; }
