@@ -271,6 +271,7 @@ const resume = {
       end: 'Jun 2026',
       stack: ['C', 'Renode', 'ARM Cortex-M4', 'Robot Framework'],
       tags: ['firmware', 'uart', 'telemetry'],
+      externalUrl: '/projects/telemetry-gateway.html',
       summary:
         'Bare-metal C firmware for an ARM Cortex-M4 gateway in the Renode ' +
         'simulator — a UART command shell, a simulated SPI NOR flash ' +
@@ -303,6 +304,7 @@ const resume = {
       end: 'Apr 2026',
       stack: ['ESP32', 'FreeRTOS', 'CODESYS', 'Modbus TCP', 'KiCad', 'Altium', 'RevPi'],
       tags: ['industrial', 'plc', 'iec-61131'],
+      externalUrl: '/projects/plc-training-cell.html',
       summary:
         'Industrial control system on ESP32 in C++ under FreeRTOS, with a ' +
         'SPICE/MATLAB-modeled 24V power stage and a production PCBA built ' +
@@ -340,6 +342,7 @@ const resume = {
       end: 'Dec 2025',
       stack: ['Python', 'CUDA', 'CuPy'],
       tags: ['compression', 'gpu', 'signal-processing'],
+      externalUrl: '/projects/image-compression.html',
       summary:
         'Implemented and benchmarked wavelet-based and fractal image ' +
         'compression codecs, applying spatial-frequency transforms, ' +
@@ -368,6 +371,7 @@ const resume = {
       end: 'May 2025',
       stack: ['C++', 'Shell', 'SimpleScalar'],
       tags: ['cpu-architecture', 'scheduling', 'simulation'],
+      externalUrl: '/projects/scheduled-processor.html',
       summary:
         'A C++ framework exploring an 18-dimensional CPU microarchitecture ' +
         'space across SimpleScalar benchmarks, analyzing pipeline widths, ' +
@@ -388,6 +392,7 @@ const resume = {
       end: 'Mar 2025',
       stack: ['Embedded C', 'Perl', 'Valgrind', 'GDB'],
       tags: ['memory', 'systems', 'c'],
+      externalUrl: '/projects/memory-allocator.html',
       summary:
         'malloc / free / realloc in C with 16-byte alignment, block ' +
         'coalescing, and explicit free-list management. Built a heap ' +
@@ -412,6 +417,7 @@ const resume = {
       end: 'Dec 2024',
       stack: ['Verilog'],
       tags: ['risc-v', 'verilog', 'pipeline'],
+      externalUrl: '/projects/riscv-pipeline.html',
       summary:
         'A Harvard-style, RISC-like 5-stage pipelined processor in ' +
         'Verilog with separate instruction/data memories, implementing ' +

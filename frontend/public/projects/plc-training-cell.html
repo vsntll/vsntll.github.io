@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Open-Source PLC Training Cell</title>
+<meta name="description" content="An open-source, low-cost tabletop PLC training cell — ESP32 firmware under FreeRTOS, a SPICE/MATLAB-modeled 24V power stage on a production PCBA, IEC 61131-3 CODESYS function blocks, and a Python computer-vision pipeline exchanging results with the PLC over Modbus TCP." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030502'/%3E%3Crect x='6' y='14' width='6' height='6' fill='%234ade80'/%3E%3Crect x='14' y='8' width='6' height='6' fill='%234ade80'/%3E%3Crect x='22' y='18' width='4' height='4' fill='%234ade80'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/projects/case-study.css" />
+</head>
+<body>
+
+<a class="portfolio-return" href="/">&larr; AVIE VASANTLAL — PORTFOLIO</a>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark"></span>plc-training-cell</a>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div class="label">ESP32 / FREERTOS · CODESYS · MODBUS TCP · TEAM PROJECT</div>
+    <h1>A low-cost, <span>open-source</span> PLC trainer.</h1>
+    <p class="dek">
+      An industrial control system on ESP32 in C++ under FreeRTOS, with a
+      SPICE/MATLAB-modeled 24V power stage and a production PCBA built in KiCad
+      &amp; Altium. IEC 61131-3 function blocks in CODESYS handle real-time
+      control, driven by a Python computer-vision pipeline on a Raspberry Pi
+      (RevPi) controller that exchanges results with the PLC over Modbus TCP for
+      automated sorting — a Penn State IME capstone-sponsored team build.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/varnikaa12/PSU-IME-1">View source &rarr;</a>
+      <a class="btn" href="#vision">Vision + Modbus &darr;</a>
+      <a class="btn" href="#power">Power stage &darr;</a>
+    </div>
+  </header>
+
+  <section class="no-rule">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>System overview</h2>
+    </div>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="oc-icon"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        <div class="oc-body">
+          <h3>Firmware</h3>
+          <p>ESP32 in C++ under FreeRTOS, handling real-time sensor/actuator I/O for the sorting cell.</p>
+        </div>
+      </div>
+      <div class="overview-card">
+        <div class="oc-icon ros"><span class="track"><span class="dot"></span></span></div>
+        <div class="oc-body">
+          <h3>PLC logic</h3>
+          <p>IEC 61131-3 function blocks in CODESYS for real-time control, talking to the vision system over Modbus TCP.</p>
+        </div>
+      </div>
+      <div class="overview-card">
+        <div class="oc-icon"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        <div class="oc-body">
+          <h3>Vision</h3>
+          <p>A Python computer-vision pipeline on a Raspberry Pi (RevPi) controller, classifying puck colors for automated sorting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>Computer vision &amp; Modbus</h2>
+    </div>
+    <p class="lede">
+      A Random Forest classifier over BGR + HSV pixel features tells sorted
+      pucks apart by color — including look-alikes (red vs. brown) that a raw
+      RGB threshold misses under lighting variance — and reports the result to
+      the PLC over Modbus TCP register 0.
+    </p>
+    <div class="table-scroll" style="margin-top:20px;">
+      <table>
+        <caption class="label">Modbus register 0 — color code</caption>
+        <thead><tr><th>Code</th><th>Color</th><th>Code</th><th>Color</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Red</td><td>6</td><td>Violet</td></tr>
+          <tr><td>2</td><td>Green</td><td>7</td><td>Black</td></tr>
+          <tr><td>3</td><td>Blue</td><td>8</td><td>White</td></tr>
+          <tr><td>4</td><td>Yellow</td><td>9</td><td>Grey</td></tr>
+          <tr><td>5</td><td>Orange</td><td>10</td><td>Brown</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px; font-size: 0.88rem;">
+      <code>color_recognition.py</code> runs as the Modbus server (PC-side);
+      <code>color_recognition_revpi.py</code> is the RevPi-side Modbus client
+      talking to the CODESYS function block program.
+    </p>
+  </section>
+
+  <section id="power">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>Power stage &amp; PCB</h2>
+    </div>
+    <p class="lede">
+      A production PCBA carries the field I/O between the RevPi and the
+      hardware: a 24V&rarr;9V buck stage feeding a 5V analog rail, protected
+      digital inputs, and low-side MOSFET driver outputs with flyback
+      protection for solenoids and actuators.
+    </p>
+    <div class="grid-2" style="margin-top:8px;">
+      <div>
+        <div class="col-head">Power path</div>
+        <ul>
+          <li>J1 24V in &rarr; fuse &rarr; reverse-polarity protection</li>
+          <li>24V &rarr; 9V buck stage</li>
+          <li>9V &rarr; 5V_AUX LDO for analog / color-sensor signal buffer</li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-head">Field I/O</div>
+        <ul>
+          <li>6 protected digital inputs into the PLC</li>
+          <li>5 low-side MOSFET driver channels with flyback diodes</li>
+          <li>Buffered analog channel for the color sensor</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">04</span>
+      <h2>Integration testing</h2>
+    </div>
+    <p class="lede">
+      System-level integration testing across the firmware, PLC, and
+      computer-vision layers, validating end-to-end data flow and actuator
+      response against functional requirements.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/varnikaa12/PSU-IME-1">GitHub</a>
+    </div>
+    <div>plc-training-cell · ESP32/FreeRTOS · CODESYS · Modbus TCP · KiCad/Altium · RevPi — Penn State IME capstone-sponsored team project</div>
+  </div>
+</footer>
+
+<script>
+  console.log('%c plc-training-cell ', 'background:#4ade80;color:#06070a;font-family:monospace;padding:3px 8px;border-radius:0;');
+  console.log('%csource: https://github.com/varnikaa12/PSU-IME-1', 'color:#9db8a2;font-family:monospace;');
+</script>
+
+</body>
+</html>

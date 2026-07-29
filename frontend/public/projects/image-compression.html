@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Image Compression Analysis Pipeline</title>
+<meta name="description" content="A Python pipeline comparing wavelet-transform vs. fractal (self-similarity) image compression across the Kodak, USC-SIPI, and CLIC datasets — with a CUDA/CuPy-accelerated, work-stealing hybrid CPU/GPU scheduler for the fractal encoder." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030502'/%3E%3Crect x='6' y='14' width='6' height='6' fill='%234ade80'/%3E%3Crect x='14' y='8' width='6' height='6' fill='%234ade80'/%3E%3Crect x='22' y='18' width='4' height='4' fill='%234ade80'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/projects/case-study.css" />
+</head>
+<body>
+
+<a class="portfolio-return" href="/">&larr; AVIE VASANTLAL — PORTFOLIO</a>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark"></span>image-compression-analysis</a>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div class="label">PYTHON · CUDA / CUPY · WAVELET VS. FRACTAL</div>
+    <h1>Two codecs, <span>head to head</span>.</h1>
+    <p class="dek">
+      A benchmarking pipeline comparing two classical image codecs — wavelet
+      transform vs. fractal (self-similarity / block-matching) encoding — across
+      the Kodak, USC-SIPI, and CLIC datasets. The fractal encoder is
+      CUDA-accelerated via CuPy with a hybrid CPU/GPU work-stealing scheduler;
+      wavelet stays CPU-only. Every run outputs reconstructed images plus
+      PSNR/SSIM/bitrate metrics and comparison plots.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/vsntll/Project-Compression">View source &rarr;</a>
+      <a class="btn" href="#scheduler">Scheduler &darr;</a>
+      <a class="btn" href="#bench">Benchmark &darr;</a>
+    </div>
+  </header>
+
+  <section class="no-rule">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>Two codecs</h2>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="col-head">Wavelet (CPU)</div>
+        <p style="font-size: 0.92rem; max-width: none;"><code>src/wavelet_codec.py</code> — multi-resolution decomposition + quantization.</p>
+        <pre class="mono" style="margin-top:10px;">wavelet = 'haar'
+level = 3
+quant_step = 10</pre>
+      </div>
+      <div>
+        <div class="col-head">Fractal (CPU + CUDA)</div>
+        <p style="font-size: 0.92rem; max-width: none;"><code>fractal_codec.py</code> / <code>fractal_codec_cuda.py</code> — iterative self-similarity block matching.</p>
+        <pre class="mono" style="margin-top:10px;">range_size = 8
+domain_size = 16
+iterations = 10</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="scheduler">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>Hybrid GPU/CPU scheduler</h2>
+    </div>
+    <p class="lede">
+      <code>fractal_structured_test.py</code> is the advanced pipeline: a
+      <code>ProcessPoolExecutor</code>-based scheduler that splits each image
+      into 4 chunks, submits GPU workers first, then CPU workers — and lets
+      idle GPU workers <strong>steal</strong> queued CPU tasks by cancelling
+      and resubmitting them once GPU-eligible work runs dry.
+    </p>
+    <div class="diagram" style="margin-top:20px;">image &rarr; split into 4 chunks
+  &rarr; submit to GPU workers <span class="dim">(min(4, max_workers-1))</span>
+  &rarr; submit remainder to CPU workers
+  &rarr; idle GPU worker: <span class="warm">cancel() a queued CPU task, steal it</span>
+  &rarr; reassemble_and_calculate_metrics()
+
+distortion threshold: 0.001 (GPU) · 0.005 (CPU)</div>
+    <p style="margin-top:16px; font-size: 0.88rem;">Three nested <code>tqdm</code> progress bars track dataset &rarr; image &rarr; worker.</p>
+  </section>
+
+  <section id="bench">
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>Benchmark</h2>
+    </div>
+    <p class="lede">
+      Real output from <code>results/compression_results.csv</code> — the one
+      image with committed benchmark numbers (<code>kodim05</code>, 768&times;512,
+      "fast" preset, level 25). The README's estimate of 3&ndash;25 minutes for a
+      full 24-image Kodak run is a stated estimate, not a measured result — this
+      is the single measured data point in the repo.
+    </p>
+    <div class="table-scroll" style="margin-top:20px;">
+      <table>
+        <thead><tr><th>Codec</th><th>PSNR</th><th>SSIM</th><th>Bitrate</th><th>Compress time</th></tr></thead>
+        <tbody>
+          <tr><td class="fn"><code>wavelet</code></td><td>30.45 dB</td><td>0.9641</td><td>3.4165 bpp</td><td>~0.07&ndash;0.20s</td></tr>
+          <tr><td class="fn"><code>fractal</code></td><td>20.77 dB</td><td>0.4888</td><td>6.5289 bpp</td><td>~52&ndash;88s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px; font-size: 0.85rem;">System: Windows 11, 20 CPU cores.</p>
+    <div class="callout">PSNR = 10 &times; log&#8321;&#8320;(MAX&sup2; / MSE)</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/vsntll/Project-Compression">GitHub</a>
+      <a href="https://github.com/vsntll/Project-Compression/blob/main/README.md">Full README</a>
+    </div>
+    <div>image-compression-analysis · Python · CuPy/CUDA · wavelet vs. fractal codecs, hybrid GPU/CPU work-stealing scheduler, PSNR/SSIM/bitrate metrics</div>
+  </div>
+</footer>
+
+<script>
+  console.log('%c image-compression-analysis ', 'background:#4ade80;color:#06070a;font-family:monospace;padding:3px 8px;border-radius:0;');
+  console.log('%csource: https://github.com/vsntll/Project-Compression', 'color:#9db8a2;font-family:monospace;');
+</script>
+
+</body>
+</html>
