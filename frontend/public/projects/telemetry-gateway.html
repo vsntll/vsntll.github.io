@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Embedded Telemetry Gateway</title>
+<meta name="description" content="Bare-metal C firmware for an ARM Cortex-M4 gateway running in the Renode simulator — a hand-rolled UART shell, a simulated SPI NOR flash interface, and a custom checksummed packet-framing protocol for telemetry, with host-side C tools and an 8-case Robot Framework test suite." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030502'/%3E%3Crect x='6' y='14' width='6' height='6' fill='%234ade80'/%3E%3Crect x='14' y='8' width='6' height='6' fill='%234ade80'/%3E%3Crect x='22' y='18' width='4' height='4' fill='%234ade80'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/projects/case-study.css" />
+</head>
+<body>
+
+<a class="portfolio-return" href="/">&larr; AVIE VASANTLAL — PORTFOLIO</a>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark"></span>embedded-telemetry-gateway</a>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div class="label">C · BARE-METAL CORTEX-M4 · RENODE SIMULATOR</div>
+    <h1>A gateway that speaks <span>real protocols</span>, not stubs.</h1>
+    <p class="dek">
+      Bare-metal C firmware for an ARM Cortex-M4 gateway, running entirely inside the
+      Renode simulator — no physical hardware. It boots, brings up a UART command
+      shell, talks to a simulated SPI NOR flash chip over a hand-rolled JEDEC RDID
+      handshake, and reports telemetry over a second UART in a custom checksummed
+      packet format. Host-side C tools bridge that stream over TCP, the same shape
+      you'd use talking to a real device over a serial-to-Ethernet bridge.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/vsntll/Embedded-Telemetry-Gateway">View source &rarr;</a>
+      <a class="btn" href="#protocol">Protocol &darr;</a>
+      <a class="btn" href="#tests">Test suite &darr;</a>
+    </div>
+
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="oc-icon"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        <div class="oc-body">
+          <h3>USART1 — shell</h3>
+          <p>Human-facing command line, reachable only through Renode's UART analyzer window — no TCP path. 80-char line buffer, <code>strtok</code>-dispatched to five handlers.</p>
+        </div>
+      </div>
+      <div class="overview-card">
+        <div class="oc-icon ros"><span class="track"><span class="dot"></span></span></div>
+        <div class="oc-body">
+          <h3>USART2 — telemetry</h3>
+          <p>Machine-readable framed binary packets, sent automatically every 5s and on demand. Bridged to TCP :12345, relayed by <code>tcp_bridge.c</code> to :12346 for host tools.</p>
+        </div>
+      </div>
+      <div class="overview-card">
+        <div class="oc-icon"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        <div class="oc-body">
+          <h3>SPI1 — NOR flash</h3>
+          <p>Simulated Micron MT25Q on SPI1 CS0. Polled TXE/RXNE transfer, JEDEC RDID identification handshake to confirm the part before touching it.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="no-rule">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>Architecture</h2>
+    </div>
+    <p class="lede">
+      Three tiers: firmware running inside Renode, the simulated hardware platform
+      it's mapped onto, and host-side C utilities talking to it over TCP.
+    </p>
+    <div class="diagram" style="margin-top:20px;">systick_init() <span class="dim">// 1ms tick @ 72MHz</span>
+  &rarr; uart_init()        <span class="dim">// USART1, shell</span>
+  &rarr; uart2_init()       <span class="dim">// USART2, telemetry</span>
+  &rarr; spi_init()         <span class="dim">// SPI1 master, software NSS</span>
+  &rarr; telemetry_init()
+  &rarr; shell_init()
+
+main loop:
+  uart_poll() &rarr; shell_poll() &rarr; <span class="warm">telemetry_send_status()</span> <span class="dim">// every 5s, or on demand</span></div>
+
+    <div class="grid-2" style="margin-top:22px;">
+      <div>
+        <div class="col-head">Memory map (simulated)</div>
+        <ul>
+          <li><code>0x08000000</code> Flash, 2MB</li>
+          <li><code>0x20000000</code> SRAM, 256KB</li>
+          <li><code>0x40011000</code> USART1 (shell)</li>
+          <li><code>0x40004400</code> USART2 (telemetry)</li>
+          <li><code>0x40013000</code> SPI1 (Micron MT25Q, CS0)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="col-head">Modules</div>
+        <ul>
+          <li><code>ring_buffer.c</code> — 256B circular buffer, one slot always left vacant</li>
+          <li><code>packet.c</code> — byte-at-a-time FSM parser, <code>packet_parser_feed()</code> / <code>packet_serialize()</code></li>
+          <li><code>spi.c</code> — <code>spi_transfer()</code>, <code>spi_read_flash_id()</code></li>
+          <li><code>shell.c</code> — 80-char line buffer, five command handlers</li>
+          <li><code>telemetry.c</code> / <code>uart.c</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="protocol">
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>Packet protocol</h2>
+    </div>
+    <p class="lede">A custom checksummed frame format carries telemetry over USART2 — 5 to 69 bytes per frame.</p>
+
+    <div class="diagram" style="margin-top:20px;">[<span class="warm">SOF</span> 0x7E] [LEN] [TYPE] [PAYLOAD 0&ndash;64B] [CHECKSUM] [<span class="warm">EOF</span> 0x7F]
+
+checksum = 8-bit sum of LEN + TYPE + payload bytes</div>
+
+    <div class="table-scroll" style="margin-top:20px;">
+      <table>
+        <caption class="label">Message types</caption>
+        <thead>
+          <tr><th>Type</th><th>Code</th><th>Payload</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="fn"><code>PING</code></td><td>0x01</td><td>—</td></tr>
+          <tr><td class="fn"><code>STATUS</code></td><td>0x02</td><td>10B: uptime(4B) · tx(2B) · rx(2B) · err(2B), big-endian</td></tr>
+          <tr><td class="fn"><code>SPI_DATA</code></td><td>0x03</td><td>raw SPI read bytes</td></tr>
+          <tr><td class="fn"><code>ERROR</code></td><td>0x04</td><td>error code</td></tr>
+          <tr><td class="fn"><code>COMMAND</code></td><td>0x05</td><td>arbitrary payload, echoed by <code>send_frame</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      JEDEC RDID handshake: host sends <code>0x9F 00 00 00</code>, the simulated Micron
+      part replies MFR=<code>0x20</code>, MEM=<code>0xBB</code>, CAP=<code>0x18</code> —
+      confirming the part before any read/write touches it.
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">03</span>
+      <h2>Shell &amp; host tools</h2>
+    </div>
+    <p class="lede">Five shell commands, real example output from a <code>send_frame</code> round-trip:</p>
+    <pre class="mono">$ help
+help · status · read_spi · dump_stats · send_frame &lt;type&gt; &lt;data&gt;
+
+$ send_frame 5 hello
+TX: [0x7E][05][05][68 65 6C 6C 6F][CKSUM][0x7F]</pre>
+
+    <p style="margin-top:24px;">
+      Host-side: <code>tcp_bridge.c</code> relays USART2's framed stream from Renode's
+      TCP :12345 to :12346, where <code>tcp_client.c</code> and <code>log_parser.c</code>
+      connect and decode it — mirroring a serial-to-Ethernet bridge architecture.
+    </p>
+
+    <div class="grid-2" style="margin-top:8px;">
+      <div>
+        <div class="col-head">Build</div>
+        <pre class="mono" style="margin:0;">arm-none-eabi-gcc  <span class="dim"># firmware</span>
+mingw32-make        <span class="dim"># Windows build driver</span>
+gcc -lws2_32         <span class="dim"># host tools, Winsock</span></pre>
+      </div>
+      <div>
+        <div class="col-head">GDB, against real symbols</div>
+        <pre class="mono" style="margin:0;">break shell_poll
+print uptime_ms
+print tx_frames
+x/10xb &amp;rx_queue</pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="tests">
+    <div class="section-head">
+      <span class="num">04</span>
+      <h2>Test suite</h2>
+      <span class="status-pill">8/8 · &lt;10s</span>
+    </div>
+    <p class="lede">
+      <code>renode-test renode/test.robot</code> — 8 Robot Framework cases, all passing
+      in under 10 seconds. <code>scripts/smoke-test.sh</code> runs a full clean rebuild
+      of firmware and host tools first, then the suite, exiting non-zero on the first
+      failure.
+    </p>
+    <ol class="tests" style="margin-top:20px;">
+      <li class="test"><div><div class="name">Should Print Initialization Banner</div></div></li>
+      <li class="test"><div><div class="name">Should Display Shell Prompt</div></div></li>
+      <li class="test"><div><div class="name">Should Respond To Help Command</div></div></li>
+      <li class="test"><div><div class="name">Should Show Gateway Status</div></div></li>
+      <li class="test"><div><div class="name">Should Read SPI Flash ID</div></div></li>
+      <li class="test"><div><div class="name">Should Dump Statistics</div></div></li>
+      <li class="test"><div><div class="name">Should Reject Unknown Command</div></div></li>
+      <li class="test"><div><div class="name">Should Send Custom Frame</div></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">05</span>
+      <h2>Field notes</h2>
+    </div>
+    <div class="notes">
+      <div class="note">
+        <div class="tag">Renode platform.repl</div>
+        <p><code>UART.STM32_UART</code> needs ranged bus registration
+        (<code>@ sysbus &lt;0x40011000, +0x100&gt;</code>), not a bare address, and
+        <code>SPI.Micron_MT25Q</code> registers as <code>@ spi1</code> with no
+        chip-select index. Get it wrong and Renode fails with
+        <code>Error E21: Could not find any suitable constructor for this
+        registration point.</code></p>
+      </div>
+      <div class="note">
+        <div class="tag">Robot Framework prompt matching</div>
+        <p>The shell prints <code>"\r\n&gt; "</code> with no trailing newline, so
+        <code>Wait For Line On Uart</code> never matches it — that keyword only
+        matches newline-terminated lines — and silently burns the full timeout.
+        <code>Wait For Prompt On Uart</code> is the one that actually works.</p>
+      </div>
+      <div class="note">
+        <div class="tag">Silent boot</div>
+        <p>Skipping <code>systick_init()</code> produces firmware that boots but
+        never prints anything — no tick, no shell, no obvious error.</p>
+      </div>
+      <div class="note">
+        <div class="tag">UART garbage (real hardware only)</div>
+        <p>A BRR/clock mismatch produces garbled UART output on real silicon —
+        not reproducible in Renode, which doesn't model the baud-rate divider.</p>
+      </div>
+      <div class="note">
+        <div class="tag">Flash model missing</div>
+        <p><code>read_spi</code> silently returns all-zero bytes if the flash
+        model isn't declared in <code>platform.repl</code> — no error, just zeros.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/vsntll/Embedded-Telemetry-Gateway">GitHub</a>
+      <a href="https://github.com/vsntll/Embedded-Telemetry-Gateway/blob/master/README.md">Full README</a>
+      <a href="https://github.com/vsntll/Embedded-Telemetry-Gateway/blob/master/docs/protocol.md">docs/protocol.md</a>
+      <a href="https://github.com/vsntll/Embedded-Telemetry-Gateway/blob/master/docs/architecture.md">docs/architecture.md</a>
+      <a href="https://github.com/vsntll/Embedded-Telemetry-Gateway/blob/master/docs/debug-notes.md">docs/debug-notes.md</a>
+    </div>
+    <div>embedded-telemetry-gateway · C · ARM Cortex-M4 (Renode) · UART shell, SPI NOR flash, checksummed packet framing, TCP-bridged telemetry, Robot Framework test suite</div>
+  </div>
+</footer>
+
+<script>
+  console.log('%c embedded-telemetry-gateway ', 'background:#4ade80;color:#06070a;font-family:monospace;padding:3px 8px;border-radius:0;');
+  console.log('%csource: https://github.com/vsntll/Embedded-Telemetry-Gateway', 'color:#9db8a2;font-family:monospace;');
+</script>
+
+</body>
+</html>

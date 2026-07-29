@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>5-Stage Pipelined RISC-V Processor</title>
+<meta name="description" content="A Harvard-style, RISC-like 5-stage pipelined processor in Verilog with separate instruction/data memories, fetch/decode/execute/memory/write-back stages, and basic pipeline hazard handling." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030502'/%3E%3Crect x='6' y='14' width='6' height='6' fill='%234ade80'/%3E%3Crect x='14' y='8' width='6' height='6' fill='%234ade80'/%3E%3Crect x='22' y='18' width='4' height='4' fill='%234ade80'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/projects/case-study.css" />
+</head>
+<body>
+
+<a class="portfolio-return" href="/">&larr; AVIE VASANTLAL — PORTFOLIO</a>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark"></span>5-stage-pipelined-processor</a>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div class="label">VERILOG · HARVARD ARCHITECTURE · 5-STAGE PIPELINE</div>
+    <h1>A RISC-like pipeline, <span>five stages deep</span>.</h1>
+    <p class="dek">
+      A Harvard-style, RISC-like 5-stage pipelined processor in Verilog, with
+      separate instruction and data memories — fetch, decode, execute, memory,
+      and write-back stages, plus basic pipeline hazard handling, backed by
+      testbenches and scripts for simulation and verification. Built to develop
+      intuition for FPGA/ASIC microarchitecture, not as a spec-complete ISA
+      implementation.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/vsntll/Pipelined-Processor">View source &rarr;</a>
+      <a class="btn" href="#stages">Pipeline &darr;</a>
+    </div>
+  </header>
+
+  <section class="no-rule" id="stages">
+    <div class="section-head">
+      <span class="num">01</span>
+      <h2>The five stages</h2>
+    </div>
+    <div class="pipeline">
+      <div class="pipeline-track">
+        <div class="pnode"><span class="pn-label">IF</span><span class="pn-sub">fetch</span></div>
+        <div class="pline"><span class="pdot"></span></div>
+        <div class="pnode"><span class="pn-label">ID</span><span class="pn-sub">decode</span></div>
+        <div class="pline"><span class="pdot"></span></div>
+        <div class="pnode"><span class="pn-label">EX</span><span class="pn-sub">execute</span></div>
+        <div class="pline"><span class="pdot"></span></div>
+        <div class="pnode"><span class="pn-label">MEM</span><span class="pn-sub">memory</span></div>
+        <div class="pline"><span class="pdot"></span></div>
+        <div class="pnode"><span class="pn-label">WB</span><span class="pn-sub">write-back</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="num">02</span>
+      <h2>Design notes</h2>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="col-head">Memory model</div>
+        <p style="font-size: 0.92rem; max-width: none;">
+          Harvard-style organization — separate instruction and data memories,
+          rather than a single shared bus.
+        </p>
+      </div>
+      <div>
+        <div class="col-head">Hazard handling</div>
+        <p style="font-size: 0.92rem; max-width: none;">
+          Basic pipeline hazard handling across the five stages, exercised and
+          verified against a set of supporting testbenches and simulation
+          scripts.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/vsntll/Pipelined-Processor">GitHub</a>
+    </div>
+    <div>5-stage-pipelined-processor · Verilog · Harvard-style instruction/data memories, fetch/decode/execute/memory/write-back, pipeline hazard handling</div>
+  </div>
+</footer>
+
+<script>
+  console.log('%c 5-stage-pipelined-processor ', 'background:#4ade80;color:#06070a;font-family:monospace;padding:3px 8px;border-radius:0;');
+  console.log('%csource: https://github.com/vsntll/Pipelined-Processor', 'color:#9db8a2;font-family:monospace;');
+</script>
+
+</body>
+</html>
