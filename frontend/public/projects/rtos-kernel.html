@@ -5,91 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>RTOS Kernel From Scratch</title>
 <meta name="description" content="A preemptive, priority-based RTOS kernel written in C from first principles — scheduler, context switch, priority-inheriting mutex, a real Cortex-M4 port, and a Micro XRCE-DDS client layer that interoperates with a real, unmodified ROS2 agent, including services, actions, enforced QoS, a priority-aware executor, live diagnostics, and a live TUI." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312161f'/%3E%3Crect x='6' y='14' width='6' height='6' fill='%23dc9a3f'/%3E%3Crect x='14' y='8' width='6' height='6' fill='%235fada3'/%3E%3Crect x='22' y='18' width='4' height='4' fill='%23dc9a3f'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030502'/%3E%3Crect x='6' y='14' width='6' height='6' fill='%2333ff66'/%3E%3Crect x='14' y='8' width='6' height='6' fill='%2333ff66'/%3E%3Crect x='22' y='18' width='4' height='4' fill='%2333ff66'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
+  /*
+    Terminal palette, matched to the main portfolio's theme.css (classic
+    CRT green on near-black, monospace throughout, sharp corners). This
+    page used to support light/dark switching via prefers-color-scheme
+    and a manual toggle; the main site has neither, so this collapses to
+    a single fixed dark theme to match.
+  */
   :root {
-    --ground: #eef1f5;
-    --surface: #ffffff;
-    --surface-2: #e6eaf0;
-    --ink: #161b24;
-    --ink-dim: #545f70;
-    --ink-faint: #8891a0;
-    --accent: #b9722a;
-    --accent-ink: #ffffff;
-    --accent-2: #2f8f85;
-    --accent-3: #a8433f;
-    --line: #cdd4de;
-    --line-strong: #adb6c4;
-    --grid-line: rgba(90, 100, 120, 0.09);
-    --shadow: 0 1px 0 rgba(20, 24, 32, 0.04);
-    --code-bg: #1a2029;
-    --code-ink: #eae7de;
-    color-scheme: light;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #12161f;
-      --surface: #171d28;
-      --surface-2: #1c2330;
-      --ink: #eae7de;
-      --ink-dim: #a3aabb;
-      --ink-faint: #6c7686;
-      --accent: #dc9a3f;
-      --accent-ink: #14100a;
-      --accent-2: #5fada3;
-      --accent-3: #d97a72;
-      --line: #2a3142;
-      --line-strong: #3a4358;
-      --grid-line: rgba(200, 210, 230, 0.05);
-      --shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-      --code-bg: #0d1117;
-      --code-ink: #e6e2d6;
-      color-scheme: dark;
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --ground: #12161f;
-    --surface: #171d28;
-    --surface-2: #1c2330;
-    --ink: #eae7de;
-    --ink-dim: #a3aabb;
-    --ink-faint: #6c7686;
-    --accent: #dc9a3f;
-    --accent-ink: #14100a;
-    --accent-2: #5fada3;
-    --accent-3: #d97a72;
-    --line: #2a3142;
-    --line-strong: #3a4358;
-    --grid-line: rgba(200, 210, 230, 0.05);
-    --shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-    --code-bg: #0d1117;
-    --code-ink: #e6e2d6;
+    --ground: #030502;
+    --surface: #070a06;
+    --surface-2: #0d140c;
+    --ink: #dff5e4;
+    --ink-dim: #9db8a2;
+    --ink-faint: #52684f;
+    --accent: #33ff66;
+    --accent-ink: #06070a;
+    --accent-2: #e8c34d;
+    --accent-3: #ff5f6b;
+    --line: rgba(51, 255, 102, 0.14);
+    --line-strong: rgba(51, 255, 102, 0.32);
+    --shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+    --code-bg: #020302;
+    --code-ink: #dff5e4;
     color-scheme: dark;
-  }
-
-  :root[data-theme="light"] {
-    --ground: #eef1f5;
-    --surface: #ffffff;
-    --surface-2: #e6eaf0;
-    --ink: #161b24;
-    --ink-dim: #545f70;
-    --ink-faint: #8891a0;
-    --accent: #b9722a;
-    --accent-ink: #ffffff;
-    --accent-2: #2f8f85;
-    --accent-3: #a8433f;
-    --line: #cdd4de;
-    --line-strong: #adb6c4;
-    --grid-line: rgba(90, 100, 120, 0.09);
-    --shadow: 0 1px 0 rgba(20, 24, 32, 0.04);
-    --code-bg: #1a2029;
-    --code-ink: #eae7de;
-    color-scheme: light;
   }
 
   * { box-sizing: border-box; }
@@ -99,11 +43,10 @@
   body {
     margin: 0;
     background:
-      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% 32px,
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 32px 100%,
+      repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 3px) 0 0 / 100% 3px,
       var(--ground);
     color: var(--ink);
-    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -165,19 +108,6 @@
     background: var(--accent);
     flex: none;
   }
-  .theme-toggle {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    background: transparent;
-    color: var(--ink-dim);
-    border: 1px solid var(--line-strong);
-    padding: 5px 10px;
-    cursor: pointer;
-    border-radius: 2px;
-    margin-bottom: 14px;
-  }
-  .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
 
   /* real tabs: each is a hyperlink (href="#tabname"), only one panel visible at a time.
      Consolidated to 4 (one per "Part") specifically so this fits without scrolling on
@@ -206,7 +136,7 @@
     padding: 10px 14px 9px;
     border: 1px solid transparent;
     border-bottom: none;
-    border-radius: 3px 3px 0 0;
+    border-radius: 0;
     white-space: nowrap;
   }
   .tab:hover { color: var(--ink); background: var(--surface-2); }
@@ -252,7 +182,7 @@
     font-size: 0.88em;
     background: var(--surface-2);
     padding: 0.1em 0.4em;
-    border-radius: 3px;
+    border-radius: 0;
     color: var(--ink);
   }
   .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -266,7 +196,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    border-radius: 2px;
+    border-radius: 0;
     cursor: pointer;
     background: none;
   }
@@ -309,7 +239,7 @@
      now; READY (accent-2, solid) = runnable but not scheduled; BLOCKED
      (accent-3, solid) = waiting on something external (mutex/queue/sleep),
      not just "not running". */
-  .seg { border-radius: 1px; position: relative; }
+  .seg { border-radius: 0; position: relative; }
   .seg.running { background: var(--accent); }
   .seg.ready { background: var(--accent-2); opacity: 0.55; }
   .seg.blocked { background: var(--accent-3); opacity: 0.55; }
@@ -354,7 +284,7 @@
   }
   .legend { display: flex; gap: 18px; margin-top: 16px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--ink-dim); }
   .legend .sw { display: inline-flex; align-items: center; gap: 6px; }
-  .legend i { width: 12px; height: 12px; display: inline-block; border-radius: 1px; }
+  .legend i { width: 12px; height: 12px; display: inline-block; border-radius: 0; }
   .legend i.running { background: var(--accent); }
   .legend i.ready { background: var(--accent-2); opacity: 0.55; }
   .legend i.blocked { background: var(--accent-3); opacity: 0.55; }
@@ -391,7 +321,7 @@
     font-family: "IBM Plex Mono", monospace;
     font-size: 0.72rem;
     padding: 5px 10px;
-    border-radius: 3px;
+    border-radius: 0;
     border: 1px solid var(--line-strong);
     background: var(--surface-2);
     color: var(--ink-dim);
@@ -493,8 +423,8 @@
     line-height: 1.7;
     border: 1px solid var(--line);
   }
-  .diagram .dim { color: #8b93a3; }
-  .diagram .warm { color: #dc9a3f; }
+  .diagram .dim { color: #52684f; }
+  .diagram .warm { color: #e8c34d; }
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 8px; }
   .grid-2 > div { background: var(--surface); padding: 18px 20px; }
@@ -633,9 +563,9 @@
   .brand-mark { transition: transform 0.15s ease; }
   .brand:active .brand-mark { transform: scale(0.8) rotate(90deg); }
 
-  /* Added to connect this page back to the portfolio it's linked from —
-     everything else above/below is untouched. Uses this page's own
-     theme variables so it follows light/dark/auto automatically. */
+  /* Connects this page back to the portfolio it's linked from. Uses
+     this page's own theme variables, which now match theme.css in the
+     main portfolio app. */
   .portfolio-return {
     display: block;
     font-family: "IBM Plex Mono", monospace;
@@ -662,7 +592,6 @@
 <div class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#overview" title="kernel panic (just kidding)"><span class="brand-mark"></span>rtos-kernel-from-scratch</a>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">MODE: AUTO</button>
   </div>
   <nav class="tabbar" id="tabbar" aria-label="Site sections">
     <a class="tab" href="#overview" data-tab="overview"><span class="tab-n">P0</span>Overview</a>
@@ -1567,27 +1496,6 @@ sensor_msgs/Imu(frame_id="imu_link", orientation.w=1.0):
 </div>
 
 <script>
-  (function () {
-    var root = document.documentElement;
-    var btn = document.getElementById('themeToggle');
-    var stored = localStorage.getItem('theme');
-    function apply(mode) {
-      if (mode === 'dark' || mode === 'light') {
-        root.setAttribute('data-theme', mode);
-        btn.textContent = 'MODE: ' + mode.toUpperCase();
-      } else {
-        root.removeAttribute('data-theme');
-        btn.textContent = 'MODE: AUTO';
-      }
-    }
-    apply(stored);
-    btn.addEventListener('click', function () {
-      var current = root.getAttribute('data-theme');
-      var next = current === 'dark' ? 'light' : current === 'light' ? null : 'dark';
-      if (next) { localStorage.setItem('theme', next); } else { localStorage.removeItem('theme'); }
-      apply(next);
-    });
-  })();
 
   /* ---------- tabs, driven by the URL hash so every tab is a real, shareable link ---------- */
   (function () {
@@ -1657,8 +1565,8 @@ sensor_msgs/Imu(frame_id="imu_link", orientation.w=1.0):
   })();
 
   (function () {
-    console.log('%c rtos-kernel-from-scratch ', 'background:#b9722a;color:#fff;font-family:monospace;padding:3px 8px;border-radius:2px;');
-    console.log('%cscheduler_run() started. you found devtools — hi.\nsource: https://github.com/vsntll/RTOS-Kernel-From-Scratch', 'color:#8891a0;font-family:monospace;');
+    console.log('%c rtos-kernel-from-scratch ', 'background:#33ff66;color:#06070a;font-family:monospace;padding:3px 8px;border-radius:0;');
+    console.log('%cscheduler_run() started. you found devtools — hi.\nsource: https://github.com/vsntll/RTOS-Kernel-From-Scratch', 'color:#9db8a2;font-family:monospace;');
   })();
 
   (function () {
