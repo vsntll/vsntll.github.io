@@ -243,8 +243,8 @@ canvas {
 
 /* A small bordered "~/label" tag pinned to a panel's top-left corner,
    sitting on the border line — apply to any `position: relative` element
-   with a top border/edge (see components/TitleBarDots.jsx siblings in
-   Hero/Now/Experience/About/Contact/Projects). */
+   with a top border/edge (see Hero/Now/Experience/About/Contact/Projects
+   for usage). */
 .corner-tag {
   position: absolute;
   top: -1px;
@@ -257,45 +257,6 @@ canvas {
   letter-spacing: 0.04em;
   padding: 2px 9px;
   line-height: 1.6;
-}
-
-/* macOS-style traffic-light window chrome, reused by Nav / hero scope
-   panel / Now board so those panels read as terminal windows. */
-.title-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.title-bar__dots {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.title-bar__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.title-bar__dot--red {
-  background: #ff5f57;
-}
-
-.title-bar__dot--yellow {
-  background: #febc2e;
-}
-
-.title-bar__dot--green {
-  background: #28c840;
-}
-
-.title-bar__label {
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  color: var(--faint);
 }
 
 /* Blinking terminal cursor — wraps a headline's trailing period so the

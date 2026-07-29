@@ -30,7 +30,7 @@ function Experience() {
     <section id="experience" className="section section--tinted">
       <span className="corner-tag mono">~/experience</span>
       <div className="container">
-        <h2 className="section-kicker exp__kicker">02 — EXPERIENCE</h2>
+        <h2 className="section-kicker exp__kicker">01 — EXPERIENCE</h2>
         <div className="exp-list">
           {experience.map((job) => (
             <ExperienceRow key={job.company} job={job} />

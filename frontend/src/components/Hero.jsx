@@ -1,11 +1,12 @@
+import { Link } from 'react-router-dom';
 import resume from '../data/resume.js';
 import SignalCanvas from './SignalCanvas.jsx';
 import RotatingTitle from './RotatingTitle.jsx';
-import TitleBarDots from './TitleBarDots.jsx';
 
 function Hero() {
   const { hero, profile } = resume;
   const firstName = profile.name.split(' ')[0];
+  const githubHandle = profile.github.replace('https://', '');
 
   return (
     <header className="hero">
@@ -27,11 +28,14 @@ function Hero() {
         </h1>
         <p className="hero__subhead">{hero.subhead}</p>
         <div className="hero__actions">
-          <a href={hero.primaryCta.href} className="btn btn-primary">
+          <Link to={hero.primaryCta.href} className="btn btn-primary">
             {hero.primaryCta.label.toUpperCase()} →
-          </a>
-          <a href={hero.secondaryCta.href} className="btn btn-outline">
+          </Link>
+          <Link to={hero.secondaryCta.href} className="btn btn-outline">
             {hero.secondaryCta.label.toUpperCase()}
+          </Link>
+          <a href={profile.github} className="hero__github mono">
+            ↗ {githubHandle}
           </a>
           <span className="hero__tag mono">{hero.tag}</span>
         </div>
@@ -40,7 +44,6 @@ function Hero() {
       <div className="hero__scope container rise">
         <div className="hero__scope-panel">
           <div className="hero__scope-header mono">
-            <TitleBarDots />
             <span className="hero__scope-live">● CH1 — LIVE SIGNAL</span>
             <span>20mV/div · 1ms/div</span>
             <span>TRIG ▸ AUTO</span>

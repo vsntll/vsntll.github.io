@@ -1,19 +1,14 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import resume from '../data/resume.js';
+import { dateRange } from '../data/projectMeta.js';
 import SignalCanvas from '../components/SignalCanvas.jsx';
 import Contact from '../components/Contact.jsx';
 import Footer from '../components/Footer.jsx';
 
-function dateRange(project) {
-  return project.start === project.end
-    ? project.start.toUpperCase()
-    : `${project.start.toUpperCase()} – ${project.end.toUpperCase()}`;
-}
-
 function NotFound() {
   return (
-    <div id="top" className="container project-page__not-found">
+    <div className="container project-page__not-found">
       <p className="mono">Project not found.</p>
       <Link to="/" className="btn btn-outline">
         ← Back to portfolio
@@ -48,13 +43,13 @@ function ProjectPage() {
   if (project.externalUrl) return null;
 
   return (
-    <div id="top">
+    <div>
       <header className="project-hero">
         <span className="corner-tag mono">~/projects/{project.id}</span>
         <SignalCanvas variant="field" style={{ position: 'absolute', inset: 0 }} opacity={0.5} />
         <div className="project-hero__vignette" />
         <div className="container project-hero__content">
-          <Link to={{ pathname: '/', hash: '#projects' }} className="project-hero__back mono">
+          <Link to="/projects" className="project-hero__back mono">
             $ ← Back to projects
           </Link>
           <div className="project-hero__meta mono">
@@ -69,6 +64,13 @@ function ProjectPage() {
               </span>
             ))}
           </div>
+          {project.tags?.length ? (
+            <div className="project-card__tags mono">
+              {project.tags.map((tag) => (
+                <span key={tag}>#{tag}</span>
+              ))}
+            </div>
+          ) : null}
         </div>
       </header>
 

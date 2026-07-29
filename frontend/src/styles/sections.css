@@ -16,12 +16,6 @@
   backdrop-filter: blur(8px);
 }
 
-.nav__chrome {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
 .nav__brand {
   display: flex;
   align-items: center;
@@ -46,11 +40,19 @@
   text-decoration: none;
 }
 
+.nav__link--active {
+  color: var(--accent);
+}
+
 .nav__link--contact {
   color: var(--ink);
   border: 1px solid var(--hair);
   padding: 7px 14px;
   border-radius: 0;
+}
+
+.nav__link--contact.nav__link--active {
+  border-color: var(--accent);
 }
 
 @media (max-width: 640px) {
@@ -163,6 +165,18 @@
   letter-spacing: 0.03em;
 }
 
+.hero__github {
+  font-size: 12px;
+  color: var(--dim);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color 0.15s ease;
+}
+
+.hero__github:hover {
+  color: var(--accent);
+}
+
 .hero__scope {
   position: relative;
   z-index: 3;
@@ -193,7 +207,7 @@
 }
 
 @media (max-width: 640px) {
-  .hero__scope-header span:nth-child(3) {
+  .hero__scope-header span:nth-child(2) {
     display: none;
   }
 }
@@ -270,15 +284,20 @@
 }
 
 .project-card__glyph {
-  font-size: 30px;
+  display: inline-block;
+  font-size: 26px;
   line-height: 1;
   color: var(--accent);
-  margin-bottom: 18px;
-  transition: transform 0.25s ease;
+  padding: 3px 7px;
+  margin: 0 0 18px -7px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Highlight-select the glyph on hover, like selecting a character block
+   in a terminal, instead of tilting it. */
 .project-card:hover .project-card__glyph {
-  transform: rotate(-10deg) scale(1.08);
+  background: var(--accent);
+  color: var(--bg);
 }
 
 .project-card__title {
@@ -299,6 +318,19 @@
   color: var(--faint);
   letter-spacing: 0.03em;
   line-height: 1.6;
+}
+
+/* Loose, unboxed hashtag-style labels — deliberately plain text (no
+   border/background) to read as informal, unlike the bordered .chip
+   used for the stack list on the project detail page. */
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: var(--dim);
+  letter-spacing: 0.02em;
 }
 
 .project-card__hint {
@@ -328,6 +360,28 @@
   .projects-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Home page spotlight for the one `featured: true` project — same card,
+   just roomier, with a summary paragraph the compact grid cards skip. */
+.project-card--featured {
+  max-width: 640px;
+  padding: 32px;
+}
+
+.project-card--featured .project-card__glyph {
+  font-size: 34px;
+}
+
+.project-card--featured .project-card__title {
+  font-size: 24px;
+}
+
+.project-card__summary {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--dim);
+  margin: 0 0 16px;
 }
 
 /* --- Experience ---------------------------------------------------------- */
@@ -448,6 +502,7 @@
   font-size: 28px;
   line-height: 1.25;
   margin: 0 0 16px;
+  max-width: 65ch;
 }
 
 .now__body {
@@ -455,6 +510,7 @@
   line-height: 1.65;
   color: var(--dim);
   font-weight: 400;
+  max-width: 65ch;
 }
 
 .now__board {
@@ -465,9 +521,6 @@
 }
 
 .now__board-label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   font-size: 10.5px;
   color: var(--faint);
   letter-spacing: 0.1em;

@@ -1,32 +1,15 @@
 import { forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import resume from '../data/resume.js';
-
-function dateRange(project) {
-  return project.start === project.end
-    ? project.start.toUpperCase()
-    : `${project.start.toUpperCase()} – ${project.end.toUpperCase()}`;
-}
-
-// Per-project glyph icon, keyed by resume.js's project id. Geometric
-// Shapes block characters — reliable monospace-font rendering across
-// platforms, unlike emoji/dingbats which can fall back inconsistently.
-const GLYPHS = {
-  'rtos-kernel': '◈',
-  'telemetry-gateway': '▤',
-  'plc-training-cell': '⌗',
-  'image-compression': '▦',
-  'scheduled-processor': '⌬',
-  'memory-allocator': '▣',
-  'riscv-pipeline': '⧉',
-};
+import { GLYPHS, dateRange } from '../data/projectMeta.js';
 
 // Most projects route to the generic /projects/:id detail page. A
 // project can instead set `externalUrl` (see resume.js) to link to its
 // own standalone page — e.g. the RTOS Kernel project's full case study
 // under public/projects/. Same click target either way, just a plain
 // full-navigation <a> instead of a client-side <Link> when external.
-const ProjectLink = forwardRef(function ProjectLink({ project, className, children }, ref) {
+// Exported for reuse by FeaturedProject.jsx.
+export const ProjectLink = forwardRef(function ProjectLink({ project, className, children }, ref) {
   if (project.externalUrl) {
     return (
       <a href={project.externalUrl} className={className} ref={ref}>
@@ -53,6 +36,13 @@ function ProjectCard({ project, index }) {
       </span>
       <h3 className="project-card__title">{project.title}</h3>
       <div className="project-card__stack mono">{project.stack.join(' · ')}</div>
+      {project.tags?.length ? (
+        <div className="project-card__tags mono">
+          {project.tags.map((tag) => (
+            <span key={tag}>#{tag}</span>
+          ))}
+        </div>
+      ) : null}
       <span className="project-card__hint mono">run ./{project.id} →</span>
     </ProjectLink>
   );
