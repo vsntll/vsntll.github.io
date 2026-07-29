@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>RTOS Kernel From Scratch</title>
 <meta name="description" content="A preemptive, priority-based RTOS kernel written in C from first principles — scheduler, context switch, priority-inheriting mutex, a real Cortex-M4 port, and a Micro XRCE-DDS client layer that interoperates with a real, unmodified ROS2 agent, including services, actions, enforced QoS, a priority-aware executor, live diagnostics, and a live TUI." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030502'/%3E%3Crect x='6' y='14' width='6' height='6' fill='%2333ff66'/%3E%3Crect x='14' y='8' width='6' height='6' fill='%2333ff66'/%3E%3Crect x='22' y='18' width='4' height='4' fill='%2333ff66'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030502'/%3E%3Crect x='6' y='14' width='6' height='6' fill='%234ade80'/%3E%3Crect x='14' y='8' width='6' height='6' fill='%234ade80'/%3E%3Crect x='22' y='18' width='4' height='4' fill='%234ade80'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -24,12 +24,16 @@
     --ink: #dff5e4;
     --ink-dim: #9db8a2;
     --ink-faint: #52684f;
-    --accent: #33ff66;
+    /* Softer/muted green — dimmed phosphor rather than neon, easier to
+       read over a long, text-dense page than a fully saturated green. */
+    --accent: #4ade80;
+    --accent-soft: rgba(74, 222, 128, 0.14);
     --accent-ink: #06070a;
     --accent-2: #e8c34d;
+    --accent-2-soft: rgba(232, 195, 77, 0.16);
     --accent-3: #ff5f6b;
-    --line: rgba(51, 255, 102, 0.14);
-    --line-strong: rgba(51, 255, 102, 0.32);
+    --line: rgba(74, 222, 128, 0.14);
+    --line-strong: rgba(74, 222, 128, 0.32);
     --shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
     --code-bg: #020302;
     --code-ink: #dff5e4;
@@ -42,9 +46,20 @@
 
   body {
     margin: 0;
-    background:
-      repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 3px) 0 0 / 100% 3px,
-      var(--ground);
+    /* Same layering as the main portfolio's body background: two soft
+       ambient color blooms (green top-center, amber lower-right) under
+       a scanline texture, fixed so they read as ambient light behind
+       the content rather than scrolling with it. */
+    background-color: var(--ground);
+    background-image:
+      radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 45%),
+      radial-gradient(circle at 88% 60%, var(--accent-2-soft), transparent 38%),
+      repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 3px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 3px;
+    background-attachment: fixed;
     color: var(--ink);
     font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 16px;
@@ -1565,7 +1580,7 @@ sensor_msgs/Imu(frame_id="imu_link", orientation.w=1.0):
   })();
 
   (function () {
-    console.log('%c rtos-kernel-from-scratch ', 'background:#33ff66;color:#06070a;font-family:monospace;padding:3px 8px;border-radius:0;');
+    console.log('%c rtos-kernel-from-scratch ', 'background:#4ade80;color:#06070a;font-family:monospace;padding:3px 8px;border-radius:0;');
     console.log('%cscheduler_run() started. you found devtools — hi.\nsource: https://github.com/vsntll/RTOS-Kernel-From-Scratch', 'color:#9db8a2;font-family:monospace;');
   })();
 
