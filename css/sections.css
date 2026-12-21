@@ -21,11 +21,12 @@
 .trunk { background: var(--night); color: var(--white); }
 .trunk__lede { color: var(--on-night-2); max-width: 60ch; margin-top: var(--s4); font-size: var(--fs-lead); }
 .trunk__diagram { position: relative; margin-top: var(--s8); }
-.trunk__track { position: absolute; left: 14px; width: 75%; top: 9px; height: 10px; }
+.trunk__track { position: absolute; left: 14px; width: 75%; top: 9px; height: 10px; container-type: inline-size; } /* cq units let the packets move by transform alone */
 .trunk__track::before { content: ""; position: absolute; inset: -11px -11px; border-radius: var(--r-pill); background: var(--on-night); opacity: 0.2; filter: blur(8px); }
 .trunk__rail { position: absolute; inset: 0; background: var(--white); border-radius: var(--r-pill); transform-origin: left; }
-.trunk__packet { position: absolute; top: -3px; left: calc(var(--p) * 100% - 11px); width: 22px; height: 16px; border-radius: var(--r-pill); background: var(--night); border: 3px solid var(--white); animation: ride 7.5s var(--ease-io) infinite; animation-delay: calc(var(--i) * -2.5s); }
-@keyframes ride { 0%, 8% { --p: 0; } 30%, 38% { --p: 0.3333; } 60%, 68% { --p: 0.6667; } 92%, 100% { --p: 1; } }
+.trunk__packet { position: absolute; top: -3px; left: -11px; width: 22px; height: 16px; border-radius: var(--r-pill); background: var(--night); border: 3px solid var(--white); animation: ride 7.5s var(--ease-io) infinite; animation-delay: calc(var(--i) * -2.5s); }
+@keyframes ride { 0%, 8% { transform: none; } 30%, 38% { transform: translateX(33.33cqw); } 60%, 68% { transform: translateX(66.67cqw); } 92%, 100% { transform: translateX(100cqw); } }
+@keyframes ride-v { 0%, 8% { transform: none; } 30%, 38% { transform: translateY(33.33cqh); } 60%, 68% { transform: translateY(66.67cqh); } 92%, 100% { transform: translateY(100cqh); } }
 .trunk__stops { display: grid; grid-template-columns: repeat(4, 1fr); }
 .trunk__stop, .trunk__link { display: grid; gap: var(--s1); align-content: start; padding-right: var(--s5); text-decoration: none; }
 .trunk__ring { width: 28px; height: 28px; border-radius: 50%; background: var(--white); border: 5px solid var(--night); box-sizing: border-box; outline: 3px solid var(--white); position: relative; z-index: 1; margin-bottom: var(--s4); transition: transform var(--t-fast) var(--ease); }
@@ -143,8 +144,8 @@
 @media (max-width: 900px) {
   .about__grid, .projects__head { grid-template-columns: 1fr; gap: var(--s6); }
   .trunk__stops { grid-template-columns: 1fr; gap: var(--s5); padding-left: 3rem; }
-  .trunk__track { left: 9px; width: 10px; top: 14px; height: calc(100% - 28px); }
-  .trunk__packet { left: -3px; top: calc(var(--p) * 100% - 11px); width: 16px; height: 22px; }
+  .trunk__track { left: 9px; width: 10px; top: 14px; height: calc(100% - 28px); container-type: size; }
+  .trunk__packet { left: -3px; top: -11px; width: 16px; height: 22px; animation-name: ride-v; }
   .trunk__ring { position: absolute; left: -3rem; margin: 0; } /* back across the stops padding, onto the track */
   .trunk__stop { position: relative; }
   .trunk__link { position: static; }

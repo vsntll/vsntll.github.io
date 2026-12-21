@@ -141,6 +141,22 @@ await check("project lines grow smoothly with the scroll, not a row at a time", 
   assert.ok(mid.length >= 3, `only ${mid.length} in-between states: ${[...seen].join(", ")}`);
 });
 
+await check("the trunk packets move without re-laying out the page every frame", async (page) => {
+  await page.goto(base);
+  await page.waitForTimeout(1000);
+  await page.locator(".trunk__track").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  const cdp = await page.context().newCDPSession(page);
+  const events = [];
+  cdp.on("Tracing.dataCollected", (d) => events.push(...d.value));
+  await cdp.send("Tracing.start", { categories: "devtools.timeline", transferMode: "ReportEvents" });
+  await page.waitForTimeout(1500);
+  const done = new Promise((r) => cdp.once("Tracing.tracingComplete", r));
+  await cdp.send("Tracing.end"); await done;
+  const layouts = events.filter((e) => e.name === "Layout").length;
+  assert.ok(layouts < 10, `${layouts} layout passes in 1.5s of standing still`);
+});
+
 await check("nothing 3D loads before the toggle, and the 3D view fetches under 5 MB", async (page) => {
   const got = [];
   page.on("response", async (r) => { try { got.push([r.url(), (await r.body()).length]); } catch {} });
