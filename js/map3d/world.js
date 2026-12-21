@@ -24,7 +24,7 @@ function slab() {
   s.quadraticCurveTo(x0, -z0, x0, -z0 - r); s.lineTo(x0, z0 + r); s.quadraticCurveTo(x0, z0, x0 + r, z0);
   const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.6, bevelSegments: 3, curveSegments: 16 });
   g.rotateX(Math.PI / 2); // extrude downwards: the shape becomes the top face
-  g.translate(cx, top, cz);
+  g.translate(cx, top - 0.6, cz); // the bevel adds 0.6 above the shape; keep the grass at SLAB.top
   const pos = g.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
   const bands = ["#79c25f", "#5d9e4a", "#a8734a", "#8f5f3d", "#c58d5a", "#7a5034", "#6a5a66"];
   for (let i = 0; i < pos.count; i++) {
