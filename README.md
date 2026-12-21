@@ -1,1 +1,40 @@
-# Portfolio
+# Avie Vasantlal: portfolio
+
+A static site (HTML, CSS, vanilla ES modules, no build step) for GitHub Pages. The work is drawn as one transit network: disciplines are lines, projects are stations, and the turbine-to-cloud chain is the trunk line.
+
+## Run locally
+
+```sh
+python -m http.server 8765
+```
+
+Then open http://localhost:8765. Project pages live at `#/p/<id>`.
+
+## Edit content
+
+Everything is in two data files:
+
+- `js/data/projects.js`: every project (station). Add an object to `projects` and give it a `map` position (viewBox 1240 x 760). The comment at the top lists each field.
+- `js/data/profile.js`: name, bio, links, line names, map routes, toolbox, the "off the map" personal list, experience, leadership and education.
+- `js/data/pushes.json`: last push time and latest commit subject per project repo; the Arrivals board is ordered by it. Don't edit by hand: `.github/workflows/update-board.yml` refreshes it on the 1st and 15th of each month (or run it from the Actions tab, or locally with `python scripts/update-pushes.py`). Projects with no repo fall back to the end month in `when`.
+
+Resume slot: put the PDF at `assets/resume.pdf` and the Resume buttons (top bar and footer) appear on their own; the site checks for the file, so there is never a dead link. Set `links.resume` to `""` to turn them off. Empty links are hidden.
+
+## What's on the page
+
+- **Network map** (`js/map.js`): hover or tab to a station for a preview card (`js/preview.js`); every station opens its project.
+- **Journey planner** (`js/journey.js`, routing in `js/network.js`): pick two stations and the map draws the route leg by leg, with each change of line listed. Routes come from `routes` in `js/data/profile.js` plus the trunk, so a new project joins the planner once it is on a route.
+- **Line pages** (`#/line/<id>`, `js/line.js`): every station on a line in order, where to change, and the tools used. The legend and the line chips on project pages open them.
+- **Arrivals board and Service updates** (`js/arrivals.js`): ordered by `js/data/pushes.json`; the three newest commit subjects are shown word for word.
+- **Station strip** (`js/board.js`): "Now leaving / Now approaching" on every page change.
+- **Pocket map** (`css/print.css`): Ctrl+P, or the "Print a pocket map" button in the footer, prints the home page as a short résumé in ink on white.
+
+## Layout
+
+- `css/tokens.css`: colours (night, paper, six line colours), spacing, motion.
+- `css/map.css`: first screen and network map; `css/sections.css`: the rest of the home page; `css/project.css`: project pages.
+- `js/map.js` map and backdrop, `js/chart.js` project chart, `js/trunk.js`, `js/timetable.js`, `js/project.js`, `js/main.js` (routing).
+
+Motion can be paused with the button in the top bar, and it is off when the system asks for reduced motion.
+
+Fonts: Overpass and Overpass Mono (SIL Open Font License, `assets/fonts/OFL.txt`).
