@@ -4,6 +4,7 @@ import { projects, trunk } from "./data/projects.js";
 import { lines } from "./data/profile.js";
 import { drawTown, runTrains } from "./flattown.js";
 import { routePath, rounded, stationKeys } from "./network.js";
+import { placeLabels } from "./placelabels.js";
 
 const linesOf = (p) => (p.trunk ? [...p.lines, "trunk"] : p.lines);
 const nameOf = (id) => (id === "trunk" ? "Trunk" : lines.find((l) => l.id === id).name);
@@ -49,10 +50,11 @@ export function buildMap(host) {
     key(s("circle", { cx: 12, cy: 12, r: 6, fill: "var(--white)", stroke: "var(--line-software)", "stroke-width": 3.5 }), "Station"),
     key(s("circle", { cx: 12, cy: 12, r: 9, fill: "var(--white)", stroke: "var(--night)", "stroke-width": 3 }), "Interchange: one project, several lines"),
   );
-  // On phones the map stays big enough to read its names, and swipes sideways inside this strip.
-  const strip = h("div", { class: "map-scroll" }, svg);
-  host.append(strip, caption);
-  requestAnimationFrame(() => { strip.scrollLeft = (strip.scrollWidth - strip.clientWidth) / 2; });
+  const turn = s("g", { class: "map__turn" });
+  turn.append(...svg.childNodes);
+  svg.append(turn);
+  host.append(svg, caption);
+  upright(svg, turn);
 
   // Focus one line, or a planned journey: everything else steps back.
   let trip = null; // { legs, ids } while a journey is planned
@@ -82,6 +84,43 @@ export function buildMap(host) {
     focus(null);
   };
   return { focus, journey, stations: stns };
+}
+
+// Phones: the wide map stands on its side so it fills the screen and every name fits. Names are placed afresh, kept upright.
+const WIDE = "60 70 1250 690", TALL = { x: -775, y: 75, w: 720, h: 1200 };
+function upright(svg, turn) {
+  const mq = matchMedia("(max-width: 600px)");
+  // Small boxes every 10 units along each line, in upright screen units, so names can keep off the track.
+  const lineBoxes = () => [...lines.map((l) => l.id), "trunk"].flatMap((id) => {
+    const p = routePath(id), out = [];
+    for (let d = 0; d <= p.length; d += 10) { const [x, y] = p.at(d); out.push({ x: -y - 6, y: x - 6, w: 12, h: 12 }); }
+    return out;
+  });
+  const labels = [...svg.querySelectorAll(".stn__label")].map((el) => {
+    const dot = el.parentNode.querySelector(".stn__dot, .stn__ring, .stn__end");
+    const X = +(dot.getAttribute("cx") ?? +dot.getAttribute("x") + 9), Y = +(dot.getAttribute("cy") ?? +dot.getAttribute("y") + 22);
+    return { el, X, Y, wide: ["x", "y", "text-anchor"].map((a) => el.getAttribute(a)) };
+  });
+  const apply = () => {
+    const tall = mq.matches;
+    svg.classList.toggle("is-portrait", tall);
+    svg.setAttribute("viewBox", tall ? `${TALL.x} ${TALL.y} ${TALL.w} ${TALL.h}` : WIDE);
+    turn.setAttribute("transform", tall ? "rotate(90)" : "");
+    if (!tall) {
+      for (const l of labels) { ["x", "y", "text-anchor"].forEach((a, i) => l.el.setAttribute(a, l.wide[i])); l.el.removeAttribute("transform"); }
+      return;
+    }
+    // rotate(90) sends (x, y) to (-y, x) on screen.
+    const spots = placeLabels(labels.map((l) => ({ x: -l.Y, y: l.X, w: l.el.getComputedTextLength() || l.el.textContent.length * 12 })), { height: 22, bounds: TALL, avoid: lineBoxes() });
+    labels.forEach((l, i) => {
+      const p = spots[i];
+      // The counter-turn keeps the text level; inside it, x/y offsets read as screen offsets.
+      l.el.setAttribute("x", l.X + p.dx); l.el.setAttribute("y", l.Y + p.dy); l.el.setAttribute("text-anchor", p.anchor);
+      l.el.setAttribute("transform", `rotate(-90 ${l.X} ${l.Y})`);
+    });
+  };
+  mq.addEventListener("change", apply);
+  requestAnimationFrame(apply); // after it's on the page, so names can be measured
 }
 
 export const lineCount = (id) => projects.filter((p) => linesOf(p).includes(id)).length;

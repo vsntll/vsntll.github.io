@@ -151,11 +151,9 @@
 @media (max-width: 600px) {
   .legend { padding: var(--s6) var(--s4) var(--s5); }
   .netmap__caption { display: none; }
-  .netmap { min-width: 0; }
-  .map-scroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .map-scroll::-webkit-scrollbar { display: none; }
-  .map-scroll .map { width: 760px; max-width: none; }
   .stn__code { display: none; }
+  .map.is-portrait { overflow: hidden; } /* the town runs past the edges; names are placed inside */
+  .map.is-portrait .stn__label { font-size: 22px; }
   .stn__hit { r: 40; }
   .backdrop { -webkit-mask-image: none; mask-image: none; }
   .backdrop path { opacity: 0.07; }

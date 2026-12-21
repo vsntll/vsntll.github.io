@@ -108,6 +108,22 @@ await check("a station label opens its project", async (page) => {
   await page.waitForFunction(() => location.hash === "#/p/xsnap");
 });
 
+await check("on a phone the flat map fits the screen with every station name showing inside it", async (page) => {
+  await page.goto(base);
+  await page.waitForTimeout(1500);
+  await page.locator(".map").scrollIntoViewIfNeeded();
+  const r = await page.evaluate(() => {
+    const m = document.querySelector(".map").getBoundingClientRect();
+    const ls = [...document.querySelectorAll(".stn__label")];
+    return { w: m.width, vw: innerWidth, h: m.height, vh: innerHeight, hidden: ls.filter((t) => getComputedStyle(t).display === "none").length,
+      out: ls.filter((t) => { const q = t.getBoundingClientRect(); return q.left < m.left - 1 || q.right > m.right + 1 || q.top < m.top - 1 || q.bottom > m.bottom + 1; }).map((t) => t.textContent) };
+  });
+  assert.ok(r.w <= r.vw, `map ${r.w}px is wider than the screen ${r.vw}px`);
+  assert.ok(r.h <= r.vh, `map ${r.h}px is taller than the screen ${r.vh}px`);
+  assert.equal(r.hidden, 0, "station names are hidden");
+  assert.deepEqual(r.out, [], "names outside the map");
+}, {}, { ...devices["iPhone 12"], defaultBrowserType: undefined });
+
 await check("nothing 3D loads before the toggle, and the 3D view fetches under 5 MB", async (page) => {
   const got = [];
   page.on("response", async (r) => { try { got.push([r.url(), (await r.body()).length]); } catch {} });
