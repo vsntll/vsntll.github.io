@@ -1,0 +1,31 @@
+/* The 3D view of the network map. */
+.map3d-toggle {
+  position: absolute; top: var(--s4); right: var(--s4); z-index: 3;
+  min-height: 44px; padding: 0 var(--s4); border-radius: var(--r-pill);
+  border: 1px solid var(--night-rule); background: var(--night-2); color: var(--on-night);
+  font: 700 var(--fs-label)/1 var(--font); cursor: pointer;
+}
+.map3d-toggle[aria-pressed="true"] { background: var(--on-night); color: var(--night); }
+.map3d-toggle:focus-visible, .map3d__explore:focus-visible, .map3d__label:focus-visible { outline: 2px solid var(--on-night); outline-offset: 2px; }
+.map3d-toggle[hidden] { display: none; }
+
+.netmap.is-3d .map, .netmap.is-3d .netmap__caption { display: none; }
+.map3d { position: relative; width: 100%; aspect-ratio: 1250 / 690; max-height: calc(100svh - var(--topbar-h)); overflow: hidden; background: var(--night); }
+.map3d[hidden] { display: none; }
+.map3d canvas { display: block; width: 100%; height: 100%; }
+.map3d__labels { position: absolute; inset: 0; pointer-events: none; }
+.map3d__label {
+  font: 700 var(--fs-caption)/1.2 var(--font); color: var(--on-night); text-decoration: none; white-space: nowrap;
+  padding: 4px 6px; pointer-events: auto; text-shadow: 0 1px 3px #000, 0 0 10px #000; transition: opacity var(--t-fast);
+}
+.map3d__label:hover { text-decoration: underline; }
+.map3d__label.is-hidden, .map3d__label.is-dim { opacity: 0; pointer-events: none; }
+.map3d__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--on-night); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform var(--t-fast); }
+.map3d__explore {
+  position: absolute; left: var(--s4); bottom: var(--s4); min-height: 44px; padding: 0 var(--s4);
+  border-radius: var(--r-pill); border: 1px solid var(--night-rule); background: var(--night-2); color: var(--on-night); font: 700 var(--fs-label)/1 var(--font);
+}
+.map3d__explore[aria-pressed="true"] { background: var(--on-night); color: var(--night); }
+.map3d__msg { position: absolute; top: calc(var(--s4) + 52px); right: var(--s4); z-index: 3; margin: 0; color: var(--on-night-2); font-size: var(--fs-caption); }
+.map3d__msg:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .map3d__progress, .map3d__label { transition: none; } }

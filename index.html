@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="css/map.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/map3d.css">
   <link rel="stylesheet" href="css/print.css" media="print">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -49,7 +51,12 @@
           <ul class="legend__lines" data-slot="legend"></ul>
           <p class="legend__hint" data-slot="hint"></p>
         </div>
-        <div class="netmap" data-slot="map"><div class="plan" data-slot="plan"></div></div>
+        <div class="netmap" data-slot="map">
+          <button class="map3d-toggle" type="button" aria-pressed="false" data-slot="toggle3d" hidden>3D view</button>
+          <p class="map3d__msg" role="status" data-slot="msg3d"></p>
+          <div class="map3d" data-slot="map3d" hidden></div>
+          <div class="plan" data-slot="plan"></div>
+        </div>
       </section>
 
       <section class="about" id="about" aria-labelledby="about-title">
