@@ -104,3 +104,10 @@ test("sample gives a unit tangent, wraps on loops and clamps elsewhere", () => {
   assert.ok(sample(p, p.length + 1).p.every((v, i) => near(v, sample(p, 1).p[i], 1e-6)));
   assert.ok(sample(e, e.length + 5).p.every((v, i) => near(v, e.pts.at(-1)[i], 1e-9)));
 });
+
+test("tracks have no zero-length segments, so every tangent is defined", () => {
+  for (const path of Object.values(net.lines)) {
+    for (let i = 1; i < path.pts.length; i++) assert.ok(path.dist[i] - path.dist[i - 1] > 1e-6, `${path.id} repeats point ${i}`);
+    for (let s = 0; s <= path.length; s += 0.25) assert.ok(sample(path, s).t.every(Number.isFinite) && Math.abs(Math.hypot(...sample(path, s).t) - 1) < 1e-9, `${path.id} tangent at ${s}`);
+  }
+});
