@@ -1,0 +1,27 @@
+# Refreshes the Arrivals board twice a month (1st and 15th) from each project repo's last push.
+name: Update arrivals board
+on:
+  schedule:
+    - cron: "17 6 1,15 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/update-pushes.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if the board changed
+        run: |
+          git diff --quiet js/data/pushes.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/data/pushes.json
+          git commit -m "Update arrivals board from latest repo pushes"
+          git push
