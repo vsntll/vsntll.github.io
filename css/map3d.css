@@ -29,3 +29,5 @@
 .map3d__msg { position: absolute; top: calc(var(--s4) + 52px); right: var(--s4); z-index: 3; margin: 0; color: var(--on-night-2); font-size: var(--fs-caption); }
 .map3d__msg:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .map3d__progress, .map3d__label { transition: none; } }
+/* Phones: a taller window so the block fills the screen and more names fit. */
+@media (max-width: 600px) { .map3d { aspect-ratio: 1; max-height: 75svh; } }

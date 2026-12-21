@@ -66,14 +66,21 @@ export async function mount(host, { onProgress = () => {}, onFail = () => {} } =
     const hit = ray.intersectObjects(st.pickables)[0];
     if (hit) location.hash = `#/p/${hit.object.userData.id}`;
   });
-  controls.addEventListener("start", () => { controls.autoRotate = false; });
+  let moved = false;
+  controls.addEventListener("start", () => { controls.autoRotate = false; moved = true; });
   controls.autoRotate = !paused();
 
+  const home = camera.position.distanceTo(controls.target);
   const fit = () => {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h); labels.setSize(w, h);
     camera.aspect = w / h; camera.updateProjectionMatrix();
+    // Narrow screens see less of the wide block, so start further back (until someone moves the view).
+    if (!moved) {
+      const dir = camera.position.clone().sub(controls.target).normalize();
+      camera.position.copy(controls.target).addScaledVector(dir, home * Math.max(1, (1.6 / camera.aspect) ** 0.8));
+    }
   };
   const ro = new ResizeObserver(fit); ro.observe(host); fit();
 

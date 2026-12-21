@@ -69,7 +69,7 @@ export async function buildWorld(host, onProgress = () => {}) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(2, 0, 0);
   controls.enableDamping = true;
-  controls.minDistance = 12; controls.maxDistance = 200;
+  controls.minDistance = 12; controls.maxDistance = 320;
   controls.maxPolarAngle = Math.PI * 0.47;
   controls.autoRotateSpeed = 0.3;
 
