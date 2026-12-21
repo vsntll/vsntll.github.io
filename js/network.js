@@ -14,6 +14,25 @@ export const stationsOn = (id) => [...new Set(seqs[id].filter((x) => typeof x ==
 export const isCircle = (id) => seqs[id][0] === seqs[id].at(-1);
 export const linesAt = (pid) => allLines.map((l) => l.id).filter((id) => stationsOn(id).includes(pid));
 
+// A line as the flat map draws it: total length, the distance of each stop along it, and a point (with heading) at any distance.
+export function routePath(id) {
+  const seq = id === "trunk" ? [...trunk.stops, "@terminus"] : seqs[id];
+  const pts = seq.map((x) => (x === "@terminus" ? [trunk.terminus.map.x, trunk.terminus.map.y] : pt(x)));
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const loop = isCircle(id), length = cum.at(-1);
+  const stops = seq.map((x, i) => (typeof x === "string" ? cum[i] : null)).filter((d) => d !== null);
+  if (loop) stops.pop(); // the circle lists its first stop again at the end
+  const at = (s) => {
+    s = loop ? ((s % length) + length) % length : Math.min(Math.max(s, 0), length);
+    let i = 1;
+    while (i < pts.length - 1 && cum[i] < s) i++;
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], f = (s - cum[i - 1]) / (cum[i] - cum[i - 1] || 1);
+    return [x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI];
+  };
+  return { pts, length, stops, loop, at };
+}
+
 // Track between neighbouring stations, keeping the bends so a highlight follows the drawn rail.
 const adj = {};
 for (const [line, seq] of Object.entries(seqs)) {
