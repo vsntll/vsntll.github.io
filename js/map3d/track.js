@@ -1,4 +1,4 @@
-// Rails on sleepers on ballast, on a concrete deck edged in the line's colour, on piers where raised.
+// Toy railway: silver rails on wooden sleepers and pale ballast, on a deck in the line's colour, on white piers.
 import * as THREE from "three";
 import { sample } from "./layout.js";
 import { groundAt } from "./world.js";
@@ -54,11 +54,12 @@ export function buildTrack(net) {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), scale = new THREE.Vector3();
   for (const [id, path] of Object.entries(net.lines)) {
     const mats = {
-      rail: new THREE.MeshStandardMaterial({ color: "#a3a8ad", metalness: 1, roughness: 0.3 }),
-      sleeper: new THREE.MeshStandardMaterial({ color: "#77736b", roughness: 0.9 }),
-      ballast: new THREE.MeshStandardMaterial({ color: "#4b4741", roughness: 1 }),
-      deck: new THREE.MeshStandardMaterial({ color: "#8c8982", roughness: 0.85 }),
-      fascia: new THREE.MeshStandardMaterial({ color: LINE_COLORS[id], emissive: LINE_COLORS[id], emissiveIntensity: 0.35, roughness: 0.5 }),
+      rail: new THREE.MeshStandardMaterial({ color: "#e4e7ee", metalness: 0.7, roughness: 0.3 }),
+      sleeper: new THREE.MeshStandardMaterial({ color: "#9a6b45", roughness: 0.9 }),
+      ballast: new THREE.MeshStandardMaterial({ color: "#c9bba3", roughness: 1 }),
+      deck: new THREE.MeshStandardMaterial({ color: LINE_COLORS[id], roughness: 0.55 }),
+      pier: new THREE.MeshStandardMaterial({ color: "#f4f1ea", roughness: 0.7 }),
+      fascia: new THREE.MeshStandardMaterial({ color: LINE_COLORS[id], roughness: 0.5 }),
     };
     const fr = frames(path, 0.25);
     const parts = [mesh(sweep(fr, RAILS), mats.rail, false), mesh(sweep(fr, BALLAST), mats.ballast), mesh(sweep(fr, DECK), mats.deck), mesh(sweep(fr, FASCIA), mats.fascia, false)];
@@ -72,7 +73,7 @@ export function buildTrack(net) {
     // Piers every 1.5 wherever the deck is clear of the ground.
     const raised = frames(path, 3.5).filter((f) => f.p.y - 0.32 - groundAt(f.p.x, f.p.z) > 0.25);
     if (raised.length) {
-      const piers = new THREE.InstancedMesh(pierGeo, mats.deck, raised.length);
+      const piers = new THREE.InstancedMesh(pierGeo, mats.pier, raised.length);
       raised.forEach((f, i) => {
         const g = groundAt(f.p.x, f.p.z), h = f.p.y - 0.32 - g;
         piers.setMatrixAt(i, m4.compose(new THREE.Vector3(f.p.x, g + h / 2, f.p.z), q, scale.set(1, h, 1)));

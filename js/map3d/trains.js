@@ -18,7 +18,7 @@ function carGeometry() {
   parts.steel.push(new THREE.ExtrudeGeometry(s, { depth: L, bevelEnabled: false, curveSegments: 6 }).translate(0, 0, -L / 2));
   for (const x of [-1, 1]) {
     box("glass", 0.006, 0.11, L - 0.2, x * (w + 0.003), 0.33, 0);
-    box("band", 0.006, 0.035, L - 0.04, x * (w + 0.004), 0.21, 0);
+    box("band", 0.006, 0.07, L - 0.04, x * (w + 0.004), 0.2, 0);
     for (const z of [-0.45, 0.45]) box("door", 0.008, 0.27, 0.17, x * (w + 0.005), 0.255, z);
   }
   for (const z of [-1, 1]) box("glass", 0.2, 0.1, 0.006, 0, 0.34, z * (L / 2 + 0.003));
@@ -32,7 +32,7 @@ function carGeometry() {
 }
 
 const shared = {
-  steel: new THREE.MeshStandardMaterial({ color: "#d4d8dd", metalness: 0.45, roughness: 0.38 }),
+  steel: new THREE.MeshStandardMaterial({ color: "#fbfbfd", metalness: 0.1, roughness: 0.45 }),
   glass: new THREE.MeshStandardMaterial({ color: "#0e131a", metalness: 0.2, roughness: 0.08, emissive: "#ffe3b0", emissiveIntensity: 0.12 }),
   roof: new THREE.MeshStandardMaterial({ color: "#e8eaec", roughness: 0.6 }),
   dark: new THREE.MeshStandardMaterial({ color: "#23262b", metalness: 0.6, roughness: 0.6 }),
@@ -41,7 +41,7 @@ const shared = {
 function makeCar(geo, band, door) {
   const g = new THREE.Group();
   for (const [k, geom] of Object.entries(geo)) {
-    const m = new THREE.Mesh(geom, k === "band" ? band : k === "door" ? door : shared[k]);
+    const m = new THREE.Mesh(geom, k === "band" || k === "roof" ? band : k === "door" ? door : shared[k]);
     m.castShadow = k === "steel"; m.receiveShadow = true;
     g.add(m);
   }

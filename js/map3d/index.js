@@ -5,6 +5,7 @@ import { buildNetwork } from "./layout.js";
 import { buildTrack } from "./track.js";
 import { buildStations } from "./stations.js";
 import { buildTrains } from "./trains.js";
+import { buildDecor } from "./decor.js";
 import { cull } from "./labels.js";
 import { paused } from "../motion.js";
 
@@ -14,8 +15,8 @@ export async function mount(host, { onProgress = () => {}, onFail = () => {} } =
   const world = await buildWorld(host, (f) => onProgress(f * 0.6));
   const { renderer, labels, scene, camera, controls, setQuality } = world;
   const net = buildNetwork();
-  const track = buildTrack(net), st = buildStations(net), tr = buildTrains(net);
-  scene.add(track, st.group, tr.group);
+  const track = buildTrack(net), st = buildStations(net), tr = buildTrains(net), decor = buildDecor(net);
+  scene.add(track, st.group, tr.group, decor.group);
   onProgress(1);
 
   const groups = (id) => [...(track.userData.byLine[id] ?? []), ...(st.byLine[id] ?? [])];
@@ -89,7 +90,7 @@ export async function mount(host, { onProgress = () => {}, onFail = () => {} } =
   let on = true, seen = true, t = 0, last = performance.now(), slow = 0, frames = 0, degraded = false;
   const loop = () => {
     const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (!paused()) { t += dt; tr.update(t); } else controls.autoRotate = false;
+    if (!paused()) { t += dt; tr.update(t); decor.update(t); } else controls.autoRotate = false;
     controls.update();
     renderer.render(scene, camera);
     labels.render(scene, camera);

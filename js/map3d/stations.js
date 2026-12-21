@@ -1,4 +1,4 @@
-// Platforms beside each line's track, with canopy, posts, name board and stairs; a data centre at the trunk's end.
+// Platforms beside each line's track, with a canopy in the line's colour, posts, name board and stairs.
 import * as THREE from "three";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { byId } from "../network.js";
@@ -37,7 +37,7 @@ function platform(net, st, line, mats) {
   const edge = box(0.05, 0.005, LEN, mats.edge); edge.position.set(EDGE + 0.04, 0.163, 0);
   const roof = box(WIDTH + 0.15, 0.05, LEN * 0.9, mats.roof); roof.position.set(EDGE + WIDTH / 2 - 0.05, 0.95, 0);
   g.add(slab, edge, roof);
-  for (const z of [-1.4, 0, 1.4]) { const post = box(0.04, 0.78, 0.04, mats.roof); post.position.set(EDGE + WIDTH - 0.12, 0.55, z); g.add(post); }
+  for (const z of [-1.4, 0, 1.4]) { const post = box(0.05, 0.78, 0.05, mats.post); post.position.set(EDGE + WIDTH - 0.12, 0.55, z); g.add(post); }
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.24), board(nameOf(st.id), line));
   sign.position.set(EDGE + WIDTH - 0.14, 0.68, 0); sign.rotation.y = -Math.PI / 2; g.add(sign);
   const ground = groundAt(p[0], p[2]);
@@ -51,32 +51,22 @@ function platform(net, st, line, mats) {
   return { g, pick: slab, top: p[1] + 1 };
 }
 
-function dataCentre(st) {
-  const g = new THREE.Group();
-  const shell = box(5, 2.2, 3.2, new THREE.MeshStandardMaterial({ color: "#2a2f38", roughness: 0.6, metalness: 0.3 }));
-  shell.position.y = 1.1; g.add(shell);
-  const glow = new THREE.MeshStandardMaterial({ color: "#0b0f14", emissive: "#7fd0ff", emissiveIntensity: 0.9 });
-  for (const y of [0.6, 1.1, 1.6]) { const strip = box(4.6, 0.06, 3.25, glow); strip.position.y = y; g.add(strip); }
-  g.position.set(st.pos[0] + 4.2, groundAt(st.pos[0] + 4.2, st.pos[2]), st.pos[2]);
-  return g;
-}
-
 export function buildStations(net) {
   const group = new THREE.Group(), pickables = [], labels = [], byLine = {};
   for (const st of net.stations) {
     let top = 0;
     for (const line of st.lines) {
       const mats = {
-        slab: new THREE.MeshStandardMaterial({ color: "#b9b6ae", roughness: 0.8 }),
+        slab: new THREE.MeshStandardMaterial({ color: "#f6efe2", roughness: 0.8 }),
         edge: new THREE.MeshStandardMaterial({ color: "#f2c200", emissive: "#f2c200", emissiveIntensity: 0.2 }),
-        roof: new THREE.MeshStandardMaterial({ color: "#d9dde2", metalness: 0.6, roughness: 0.35 }),
+        roof: new THREE.MeshStandardMaterial({ color: LINE_COLORS[line], roughness: 0.5 }),
+        post: new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.6 }),
       };
       const { g, pick, top: t } = platform(net, st, line, mats);
       group.add(g); (byLine[line] ??= []).push(g);
       if (st.id !== AWS) pickables.push(pick);
       top = Math.max(top, t);
     }
-    if (st.id === AWS) { const dc = dataCentre(st); group.add(dc); byLine.trunk.push(dc); }
     const el = document.createElement(st.id === AWS ? "span" : "a");
     el.className = "map3d__label";
     el.textContent = nameOf(st.id);
