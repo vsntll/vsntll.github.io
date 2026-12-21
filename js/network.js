@@ -14,14 +14,47 @@ export const stationsOn = (id) => [...new Set(seqs[id].filter((x) => typeof x ==
 export const isCircle = (id) => seqs[id][0] === seqs[id].at(-1);
 export const linesAt = (pid) => allLines.map((l) => l.id).filter((id) => stationsOn(id).includes(pid));
 
+const R = 40; // corner radius in map pixels
+
+// Round every bend that isn't a station (keep holds "x,y" of points that stay put): each corner becomes a curve sampled finely enough that the heading turns about 3 degrees a step.
+export function rounded(pts, keep) {
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [px, py] = pts[i];
+    if (keep.has(`${px},${py}`)) { out.push(pts[i]); continue; }
+    const [ax, ay] = pts[i - 1], [bx, by] = pts[i + 1];
+    const li = Math.hypot(px - ax, py - ay), lo = Math.hypot(bx - px, by - py);
+    const t = Math.min(R, li / 2, lo / 2), turn = Math.acos(Math.max(-1, Math.min(1, ((px - ax) * (bx - px) + (py - ay) * (by - py)) / (li * lo))));
+    const n = Math.max(2, Math.ceil((turn * 180) / Math.PI / 3));
+    const p0 = [px - ((px - ax) / li) * t, py - ((py - ay) / li) * t], p2 = [px + ((bx - px) / lo) * t, py + ((by - py) / lo) * t];
+    for (let k = 0; k <= n; k++) {
+      const f = k / n, g = 1 - f; // quadratic curve from p0 to p2, pulled toward the corner
+      out.push([g * g * p0[0] + 2 * g * f * px + f * f * p2[0], g * g * p0[1] + 2 * g * f * py + f * f * p2[1]]);
+    }
+  }
+  if (pts.length > 1) out.push(pts.at(-1));
+  return out;
+}
+export const stationKeys = new Set([...projects.map((p) => `${p.map.x},${p.map.y}`), `${trunk.terminus.map.x},${trunk.terminus.map.y}`]);
+
 // A line as the flat map draws it: total length, the distance of each stop along it, and a point (with heading) at any distance.
 export function routePath(id) {
   const seq = id === "trunk" ? [...trunk.stops, "@terminus"] : seqs[id];
-  const pts = seq.map((x) => (x === "@terminus" ? [trunk.terminus.map.x, trunk.terminus.map.y] : pt(x)));
+  const stopPt = (x) => (x === "@terminus" ? [trunk.terminus.map.x, trunk.terminus.map.y] : pt(x));
+  const pts = rounded(seq.map(stopPt), stationKeys);
   const cum = [0];
   for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
   const loop = isCircle(id), length = cum.at(-1);
-  const stops = seq.map((x, i) => (typeof x === "string" ? cum[i] : null)).filter((d) => d !== null);
+  // Each stop's distance: the next point, in order, that sits exactly on it.
+  const stops = [];
+  let j = 0;
+  for (const x of seq) {
+    if (typeof x !== "string") continue;
+    const [sx, sy] = stopPt(x);
+    while (pts[j][0] !== sx || pts[j][1] !== sy) j++;
+    stops.push(cum[j]);
+    if (j < pts.length - 1) j++;
+  }
   if (loop) stops.pop(); // the circle lists its first stop again at the end
   const at = (s) => {
     s = loop ? ((s % length) + length) % length : Math.min(Math.max(s, 0), length);
