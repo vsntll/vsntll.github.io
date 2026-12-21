@@ -124,6 +124,23 @@ await check("on a phone the flat map fits the screen with every station name sho
   assert.deepEqual(r.out, [], "names outside the map");
 }, {}, { ...devices["iPhone 12"], defaultBrowserType: undefined });
 
+await check("project lines grow smoothly with the scroll, not a row at a time", async (page) => {
+  await page.goto(base);
+  await page.waitForTimeout(1000);
+  // The lane segment below a station: read its drawn fraction at small scroll steps through its row.
+  const row = page.locator(".chart__row").nth(3);
+  const top = await row.evaluate((r) => r.getBoundingClientRect().top + scrollY - innerHeight * 0.65);
+  const seen = new Set();
+  for (let k = 0; k < 24; k++) {
+    await page.evaluate((y) => scrollTo(0, y), top + k * 12);
+    await page.waitForTimeout(60);
+    const f = await row.evaluate((r) => { const m = getComputedStyle(r.querySelector(".lane--down"), "::after").transform; return m === "none" ? 1 : +new DOMMatrix(m).d.toFixed(2); });
+    seen.add(f);
+  }
+  const mid = [...seen].filter((f) => f > 0.05 && f < 0.95);
+  assert.ok(mid.length >= 3, `only ${mid.length} in-between states: ${[...seen].join(", ")}`);
+});
+
 await check("nothing 3D loads before the toggle, and the 3D view fetches under 5 MB", async (page) => {
   const got = [];
   page.on("response", async (r) => { try { got.push([r.url(), (await r.body()).length]); } catch {} });

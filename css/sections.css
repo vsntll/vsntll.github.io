@@ -64,6 +64,17 @@
 .chart[data-filter]:not([data-filter=""]) .lane__transfer { opacity: 0.3; }
 .chart--animate .chart__row:not(.is-in) .lane::before, .chart--animate .chart__row:not(.is-in) .lane::after { transform: scaleY(0); }
 .chart--animate .chart__row:not(.is-in) .lane__stop { transform: scale(0); }
+/* Lanes grow with the scroll: the tip sits about two-thirds down the screen and each stop pops in as the line reaches it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chart__row { view-timeline: --row block; view-timeline-inset: 0 35vh; }
+    html:not(.is-paused) .lane--up::before { animation: lane-grow linear both; animation-timeline: --row; animation-range: entry 0px entry calc(var(--gap) + var(--dot-y)); }
+    html:not(.is-paused) .lane--down::after { animation: lane-grow linear both; animation-timeline: --row; animation-range: entry calc(var(--gap) + var(--dot-y)) entry 100%; }
+    html:not(.is-paused) .lane__stop { animation: lane-pop linear both; animation-timeline: --row; animation-range: entry calc(var(--gap) + var(--dot-y) - 12px) entry calc(var(--gap) + var(--dot-y) + 12px); }
+  }
+}
+@keyframes lane-grow { from { transform: scaleY(0); } }
+@keyframes lane-pop { from { scale: 0; } } /* scale, not transform, so the hover grow still works */
 .chart__year { position: absolute; left: calc(var(--lane) * var(--cols) + var(--s5)); right: 0; top: calc(var(--gap) / 2 - 0.8rem); display: flex; align-items: center; gap: var(--s3); font-weight: 700; font-size: var(--fs-label); color: var(--ink-3); }
 .chart__year::after { content: ""; flex: 1; height: 2px; background: var(--rule); }
 .chart__code { color: var(--ink-3); font-weight: 600; font-size: var(--fs-label); padding-top: 0.5rem; }

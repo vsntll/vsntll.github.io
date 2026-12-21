@@ -44,9 +44,11 @@ export function buildChart(chartHost, filterHost) {
   }));
   chartHost.append(list);
 
-  // Rows draw their lane segments as they scroll in.
-  chartHost.classList.add("chart--animate");
-  for (const row of list.children) onEnter(row, () => row.classList.add("is-in"), 0.35);
+  // Lanes draw with the scroll where the browser can link animation to scroll (see sections.css); elsewhere each row draws as it scrolls in.
+  if (!CSS.supports("animation-timeline: view()")) {
+    chartHost.classList.add("chart--animate");
+    for (const row of list.children) onEnter(row, () => row.classList.add("is-in"), 0.35);
+  }
 
   // Filter by line.
   const btns = [{ id: "", name: "All lines" }, ...lines].map((l) =>
