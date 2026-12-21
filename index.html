@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avie Vasantlal · Computer Engineer</title>
+  <meta name="description" content="Avie Vasantlal, computer engineer: firmware, the services that read it, and PCBs. Projects drawn as one transit network.">
+  <meta name="theme-color" content="#0b0e13">
+  <meta name="view-transition" content="same-origin">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Overpass-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Avie Vasantlal, home">
+      <span class="bullet bullet--ink" aria-hidden="true">AV</span>
+      <span class="brand__name">Avie Vasantlal</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#/about">About</a>
+      <a href="#/projects">Projects</a>
+      <a href="#/experience">Experience</a>
+    </nav>
+    <div class="contact" data-slot="contact"></div>
+    <button class="motion-toggle" type="button" aria-pressed="false" data-slot="motion">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect class="i-pause" x="5" y="4" width="3.5" height="12" rx="1"/><rect class="i-pause" x="11.5" y="4" width="3.5" height="12" rx="1"/><path class="i-play" d="M6 4.5v11l9-5.5z"/></svg>
+      <span class="motion-toggle__label">Pause motion</span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="view view--home" data-view="home">
+      <section class="hero" aria-labelledby="hero-name">
+        <div class="legend">
+          <h1 id="hero-name" class="legend__name" data-slot="name"></h1>
+          <p class="legend__tagline" data-slot="tagline"></p>
+          <div class="legend__bio" data-slot="bio"></div>
+          <h2 class="legend__title">Lines</h2>
+          <ul class="legend__lines" data-slot="legend"></ul>
+          <p class="legend__hint" data-slot="hint"></p>
+        </div>
+        <div class="netmap" data-slot="map"><div class="plan" data-slot="plan"></div></div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about__inner">
+          <h2 id="about-title" class="section-title">About</h2>
+          <div class="about__grid">
+            <div>
+              <h3 class="sub-title">Toolbox</h3>
+              <div class="toolbox" data-slot="toolbox"></div>
+            </div>
+            <div>
+              <h3 class="sub-title">Off the map</h3>
+              <ul class="offmap" data-slot="offmap"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trunk" id="trunk" aria-labelledby="trunk-title">
+        <div class="trunk__inner">
+          <h2 id="trunk-title" class="section-title section-title--on-ink">The trunk line: turbine to cloud</h2>
+          <p class="trunk__lede">Three projects that are one system. The governor model runs inside the gateway firmware, the gateway signs every frame, and the ground station verifies, decodes and alarms on it in the cloud.</p>
+          <div class="trunk__diagram" data-slot="trunk"></div>
+        </div>
+      </section>
+
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <div class="projects__inner">
+          <div class="projects__head">
+            <h2 id="projects-title" class="section-title">Projects</h2>
+            <p class="projects__lede">Every station, newest at the top. The gaps between rows follow real time; a row with several dots sits on several lines.</p>
+            <div class="arrivals" data-slot="arrivals"></div>
+            <div class="linefilter" role="group" aria-label="Filter by line" data-slot="filter"></div>
+          </div>
+          <div class="chart" data-slot="chart"></div>
+        </div>
+      </section>
+
+      <section class="experience" id="experience" aria-labelledby="exp-title">
+        <div class="experience__inner">
+          <h2 id="exp-title" class="section-title">Experience</h2>
+          <div class="timetable" data-slot="timetable"></div>
+          <div class="jobs" data-slot="jobs"></div>
+        </div>
+      </section>
+    </div>
+
+    <article class="view view--project" data-view="project" hidden aria-live="polite"></article>
+  </main>
+
+  <footer class="terminus">
+    <div class="terminus__inner">
+      <div class="terminus__stop" aria-hidden="true"><span class="terminus__ring"></span></div>
+      <p class="terminus__line" data-slot="closing">End of the line. Get in touch.</p>
+      <div class="contact contact--footer" data-slot="contact-footer"></div>
+      <p class="terminus__meta" data-slot="meta"></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* Overpass and Overpass Mono, self-hosted variable fonts (SIL OFL, see assets/fonts/OFL.txt). */
+@font-face {
+  font-family: "Overpass";
+  src: url("../assets/fonts/Overpass-var.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00B6, U+00B8-10FFFF; /* this build ships a zero-width middle dot; let the system font draw it */
+}
+@font-face {
+  font-family: "Overpass Mono";
+  src: url("../assets/fonts/OverpassMono-var.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0000-00B6, U+00B8-10FFFF; /* this build ships a zero-width middle dot; let the system font draw it */
+}

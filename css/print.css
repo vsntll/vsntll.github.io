@@ -1,0 +1,73 @@
+/* Pocket map: Ctrl+P turns the home page into a short paper résumé. Ink on white, no motion, links spelled out. */
+@page { size: auto; margin: 14mm 14mm 16mm; }
+
+html, body { background: var(--white) !important; color: var(--ink) !important; font-size: 10pt; }
+*, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+
+/* Screen-only furniture. */
+.topbar, .skip, .backdrop, .board, .plan, .peek, .netmap__caption, .legend__hint, .legend__lines, .legend__title,
+.route__pulse, .route__glow, .stn__pulse, .trunk, .arrivals, .linefilter, .linefilter__status, .chart__lanes, .chart__year,
+.timetable, .terminus__stop, .chart__name .icon, .motion-toggle, .print-btn, .sign__strip, .pp__nav, .about .offmap__mark { display: none !important; }
+.offmap__item { display: block !important; break-inside: avoid; margin-bottom: 2mm; }
+.offmap__item h4 { margin: 0; }
+
+/* Everything that normally animates in is simply there. */
+.stn, .stn__label, .ld__stop { opacity: 1 !important; translate: none !important; }
+.route { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; visibility: visible !important; }
+.lane__stop { transform: none !important; }
+.chart__row.is-dim > * { opacity: 1 !important; }
+
+/* Hero becomes a letterhead with the map underneath, drawn in ink on paper. */
+.hero { display: block; min-height: 0; background: var(--white); color: var(--ink); overflow: visible; }
+.legend { padding: 0 0 4mm; gap: 2mm; }
+.legend__name { color: var(--ink); font-size: 26pt; line-height: 0.95; }
+.legend__name span { display: inline; }
+.legend__name span + span::before { content: " "; }
+.legend__tagline { font-size: 13pt; max-width: none; }
+.legend__bio { color: var(--ink-2); max-width: none; font-size: 10pt; }
+.legend__bio p + p { display: block !important; }
+.netmap { break-inside: avoid; }
+.map { max-height: 95mm; width: 100%; }
+.map__grid { display: none; }
+.map [data-line="trunk"] { --c: var(--ink); }
+.stn__label { fill: var(--ink); stroke: var(--white); font-size: 17px; }
+.stn__ring, .stn__end { stroke: var(--ink); }
+.stn__label, .stn--terminus .stn__label { display: block !important; }
+
+/* Sections run on, tight, with their headings kept with what follows. */
+.about, .projects, .experience { padding: 6mm 0 0 !important; background: none !important; }
+.about__inner, .projects__inner, .experience__inner { padding: 0 !important; max-width: none; }
+.section-title { font-size: 16pt !important; margin-bottom: 3mm !important; break-after: avoid; }
+h2, h3, h4 { break-after: avoid; }
+.projects__lede { display: none; }
+.projects__head { display: block; margin-bottom: 2mm; }
+
+/* Projects pack into two columns of short entries. */
+.chart__rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8mm; }
+.chart__row { display: block !important; min-width: 0; padding: 0 0 3mm !important; break-inside: avoid; }
+.chart__row > * { grid-row: auto !important; grid-column: auto !important; }
+.chart__name { font-size: 10.5pt; line-height: 1.2; }
+.chart__name a { color: var(--ink); text-decoration: none; }
+.chart__summary { font-size: 9pt; color: var(--ink-2); line-height: 1.35; margin-top: 0.5mm; }
+.chart__code { display: none !important; }
+.chart__side { display: flex; flex-wrap: wrap; gap: 0 3mm; font-size: 8.5pt; color: var(--ink-2); margin-top: 0.5mm; }
+.chart__stat b { font-size: 9pt; }
+
+.job { break-inside: avoid; padding: 3mm 0; }
+.jobs { margin-top: 0; }
+
+/* Contact block: the footer, on paper, with each link written out. */
+.terminus { background: var(--white); color: var(--ink); break-inside: avoid; }
+.terminus__inner { padding: 6mm 0 0 !important; display: block; }
+.terminus__line { font-size: 14pt !important; color: var(--ink); }
+.contact--footer { display: grid; gap: 1mm; margin-top: 2mm; }
+.contact--footer .btn { all: unset; font-weight: 700; color: var(--ink); }
+.contact--footer .btn .icon { display: none; }
+.contact--footer a[href^="http"]::after { content: ": " attr(href); font-weight: 400; }
+.contact--footer a[href$=".pdf"]::after { content: " (PDF, on the site): " attr(href); font-weight: 400; }
+.terminus__meta { color: var(--ink-2); margin-top: 2mm; }
+
+/* A project or line page prints as itself: sign in ink, body as written. */
+.sign { background: var(--white) !important; color: var(--ink) !important; border-bottom: 2pt solid var(--ink); }
+.sign__back, .sign__links { display: none !important; }
+.sign__chip { border: 1pt solid var(--ink); }

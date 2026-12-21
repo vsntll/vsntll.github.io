@@ -1,0 +1,46 @@
+/* Design tokens for The System Map. */
+:root {
+  --paper: #fbfbf8;
+  --paper-2: #f1f1ec;
+  --ink: #111111;
+  --ink-2: #3c3c3a;
+  --ink-3: #61615e;
+  --rule: #d9d9d4;
+  --white: #ffffff;
+
+  /* Night service: the map and the dark bands. */
+  --night: #0b0e13;
+  --night-2: #151a22;
+  --night-rule: #2a313c;
+  --on-night: #eef0f2;
+  --on-night-2: #b3bac4;
+
+  /* Lines. --on-<id> is the text colour that sits on a fill of that line. */
+  --line-embedded: #d90f2e;  --on-embedded: #ffffff;
+  --line-software: #0b5fd7;  --on-software: #ffffff;
+  --line-hardware: #00875a;  --on-hardware: #ffffff;
+  --line-controls: #ff8200;  --on-controls: #111111;
+  --line-ml: #7b3fe4;        --on-ml: #ffffff;
+  --line-academic: #6b6f76;  --on-academic: #ffffff;
+  --line-trunk: #111111;     --on-trunk: #ffffff;
+
+  --font: "Overpass", "Segoe UI", system-ui, sans-serif;
+  --mono: "Overpass Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /* Type steps below the display sizes: caption, label, body-small, lead, figure. */
+  --fs-caption: 0.8rem; --fs-label: 0.9rem; --fs-small: 1rem; --fs-lead: 1.2rem; --fs-h3: 1.6rem; --fs-figure: 2.5rem;
+
+  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem;
+  --s6: 2rem; --s7: 3rem; --s8: 4.5rem; --s9: 7rem;
+
+  --r-sm: 4px; --r-md: 10px; --r-pill: 999px;
+
+  --topbar-h: 4rem;
+  --wrap: 78rem;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-mid: 420ms;
+  --t-slow: 900ms;
+}
