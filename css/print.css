@@ -6,7 +6,7 @@ html, body { background: var(--white) !important; color: var(--ink) !important; 
 
 /* Screen-only furniture. */
 .topbar, .skip, .backdrop, .board, .plan, .peek, .netmap__caption, .legend__hint, .legend__lines, .legend__title,
-.route__pulse, .route__glow, .stn__pulse, .trunk, .arrivals, .linefilter, .linefilter__status, .chart__lanes, .chart__year,
+.route__pulse, .route__glow, .town, .train, .stn__pulse, .trunk, .arrivals, .linefilter, .linefilter__status, .chart__lanes, .chart__year,
 .timetable, .terminus__stop, .chart__name .icon, .motion-toggle, .print-btn, .sign__strip, .pp__nav, .about .offmap__mark { display: none !important; }
 .offmap__item { display: block !important; break-inside: avoid; margin-bottom: 2mm; }
 .offmap__item h4 { margin: 0; }

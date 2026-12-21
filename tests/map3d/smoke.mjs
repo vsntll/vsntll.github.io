@@ -113,7 +113,8 @@ await check("nothing 3D loads before the toggle, and the 3D view fetches under 5
   page.on("response", async (r) => { try { got.push([r.url(), (await r.body()).length]); } catch {} });
   await page.goto(base + "?debug");
   await page.waitForTimeout(1500);
-  const early = got.filter(([u]) => /three|map3d\/.*\.js/.test(u)); // map3d.css loads early on purpose: it styles the toggle
+  // The flat map shares the plain-math modules (layout, town, schedule); three.js and the scene builders must wait for the toggle.
+  const early = got.filter(([u]) => /three|map3d\/(index|world|track|stations|trains|decor)\.js/.test(u));
   assert.equal(early.length, 0, `loaded early: ${early.map(([u]) => u).join(", ")}`);
   const start = got.length;
   await open3d(page);

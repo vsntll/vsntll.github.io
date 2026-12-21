@@ -47,7 +47,14 @@
 /* ---------- Network map ---------- */
 .netmap { position: relative; }
 .map { width: 100%; height: 100%; max-height: calc(100svh - var(--topbar-h)); overflow: visible; }
-.map__grid circle { fill: var(--night-rule); }
+/* The town under the lines, the 3D view's plan seen from above. */
+.town__soil { fill: #8f5f3d; }
+.town__grass { fill: #79c25f; }
+.town__pavement { fill: none; stroke: #e8dfcf; stroke-width: 16; stroke-linecap: square; }
+.town__road { fill: none; stroke: #6b6f7d; stroke-width: 10; stroke-linecap: square; }
+.town__shadow { fill: #2a4a2a; opacity: 0.28; }
+.town__cap { fill: #f4f1ea; }
+.town__ridge { fill: none; stroke: #000; stroke-opacity: 0.22; stroke-width: 1.5; }
 
 [data-line="embedded"] { --c: var(--line-embedded); --on: var(--on-embedded); }
 [data-line="software"] { --c: var(--line-software); --on: var(--on-software); }
@@ -59,24 +66,21 @@
 .map [data-line="trunk"], .backdrop [data-line="trunk"] { --c: var(--on-night); }
 .map [data-line="academic"] { --c: #8d939c; }
 
-/* Each line is a soft band of light with a hard, sharp-cornered core; pulses of light are the trains. */
-.route, .route__glow, .route__pulse { fill: none; stroke-linecap: round; stroke-linejoin: miter; stroke: var(--c); }
+/* Each line is a toy track: a pale ballast bed with the line's colour along it. */
+.route, .route__glow { fill: none; stroke-linecap: round; stroke-linejoin: miter; stroke: var(--c); }
 .route__glow { stroke-linejoin: round; }
 .route { stroke-width: 6; }
-.route__glow { stroke-width: 26; opacity: 0.32; filter: blur(7px); }
+.route__glow { stroke-width: 15; stroke: #f4f1ea; }
 .route[data-line="trunk"] { stroke-width: 9; }
-.route__glow[data-line="trunk"] { stroke-width: 34; opacity: 0.2; }
+.route__glow[data-line="trunk"] { stroke-width: 18; }
+.map [data-line="trunk"].route { --c: #3a4150; }
 .route, .route__glow { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease) both; animation-delay: var(--d, 0ms); transition: opacity var(--t-mid) var(--ease), stroke-width var(--t-mid) var(--ease); }
 /* Hidden until its turn so round caps don't show as dots before the line draws. */
 @keyframes draw { from { stroke-dashoffset: 1; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; visibility: visible; } }
-.route__pulse {
-  stroke: var(--white); stroke-width: 5; stroke-dasharray: 0.06 0.94; stroke-dashoffset: 1;
-  opacity: 0; animation: arrive 600ms var(--ease) forwards, run var(--dur, 9s) linear infinite;
-  animation-delay: calc(var(--d, 0ms) + 1400ms), calc(var(--d, 0ms) + 1400ms);
-}
-.route__pulse[data-line="trunk"] { stroke: var(--night); stroke-width: 5; stroke-dasharray: 0.04 0.46; }
-@keyframes arrive { to { opacity: 1; } }
-@keyframes run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* Trains: two white cars with a stripe in the line's colour. */
+.train { opacity: 0; animation: fade-in 600ms var(--ease) 1.6s forwards; transition: opacity var(--t-mid) var(--ease); }
+.train__car { fill: #fbfbfd; stroke: #1f2430; stroke-width: 1.5; }
+.train__band { fill: var(--c); }
 
 .stn { cursor: pointer; outline: none; }
 .stn__hit { fill: transparent; }
@@ -102,11 +106,11 @@
 @keyframes fade-in { to { opacity: 1; } }
 
 /* Focus a line: everything else steps back. */
-.map.is-focus :is(.route, .route__glow, .route__pulse):not(.is-on) { opacity: 0.1; }
+.map.is-focus :is(.route, .route__glow):not(.is-on) { opacity: 0.1; }
 .map.is-focus .stn:not(.is-on) { opacity: 0.2 !important; }
 .map.is-focus .route.is-on { stroke-width: 9; }
-/* Pulses keep their own opacity animation, so hide rather than dim them. */
-.map.is-focus .route__pulse:not(.is-on), .map.is-journey .route__pulse { visibility: hidden; }
+/* Trains keep their own fade-in animation, so hide rather than dim them. */
+.map.is-focus .train:not(.is-on), .map.is-journey .train { visibility: hidden; }
 
 .netmap__caption {
   position: absolute; left: var(--s5); bottom: var(--s4);
@@ -155,7 +159,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .route, .route__glow { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
-  .route__pulse { display: none; }
   .backdrop svg { animation: none; }
   .stn, .stn__label { opacity: 1; animation: none; }
 }

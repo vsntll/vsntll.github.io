@@ -1,7 +1,8 @@
-// The network map: lines draw in, trains run, every station is a link to its page.
+// The network map: a little town seen from above, lines draw in, trains run, every station is a link to its page.
 import { s, h } from "./dom.js";
 import { projects, trunk } from "./data/projects.js";
 import { lines, routes } from "./data/profile.js";
+import { drawTown, runTrains } from "./flattown.js";
 
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 const pt = (stop) => (Array.isArray(stop) ? stop : [byId[stop].map.x, byId[stop].map.y]);
@@ -17,13 +18,12 @@ const allRoutes = () => [
 export function buildMap(host) {
   const all = allRoutes();
   const svg = s("svg", { class: "map", viewBox: "60 70 1250 690", role: "group", "aria-label": "Network map of projects. Each station links to its project page." },
-    s("defs", {}, s("pattern", { id: "grid", width: 40, height: 40, patternUnits: "userSpaceOnUse" }, s("circle", { cx: 20, cy: 20, r: 1.4 }))),
-    s("rect", { class: "map__grid", x: -400, y: -200, width: 2040, height: 1160, fill: "url(#grid)" }),
+    drawTown(),
   );
 
-  // Glow bands under, cores over, then the light pulses that stand in for trains.
+  // Ballast bands under, line colour over, then the trains.
   const layer = (cls) => all.map((r, i) => s("path", { class: cls, "data-line": r.id, d: r.d, pathLength: 1, style: { "--d": `${200 + i * 90}ms` } }));
-  const glows = layer("route__glow"), routeEls = layer("route"), pulses = layer("route__pulse");
+  const glows = layer("route__glow"), routeEls = layer("route"), pulses = runTrains(svg);
   const journeyLayer = s("g", { class: "journey" });
   svg.append(s("g", { "aria-hidden": "true" }, glows, routeEls, pulses, journeyLayer));
 
@@ -53,9 +53,6 @@ export function buildMap(host) {
     key(s("circle", { cx: 12, cy: 12, r: 9, fill: "var(--white)", stroke: "var(--night)", "stroke-width": 3 }), "Interchange: one project, several lines"),
   );
   host.append(svg, caption);
-
-  // Light pulses run at one speed on every line, so long lines take longer.
-  for (const p of pulses) p.style.setProperty("--dur", `${(p.getTotalLength() / 85).toFixed(1)}s`);
 
   // Focus one line, or a planned journey: everything else steps back.
   let trip = null; // { legs, ids } while a journey is planned
