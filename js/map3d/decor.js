@@ -1,12 +1,14 @@
-// Scenery: lollipop trees, little houses, drifting clouds, and a cloud parked on the AWS tower.
+// Scenery: the town (streets, buildings, trees), drifting clouds, and a cloud parked on the AWS tower.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { scatter, SLAB } from "./scatter.js";
+import { SLAB } from "./scatter.js";
+import { planTown } from "./town.js";
 import { AWS } from "./layout.js";
 
 const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s3 = new THREE.Vector3(), c = new THREE.Color();
 const GREENS = ["#4f9a3f", "#62b04a", "#3f8a4a", "#7cc25a"], BLOSSOM = ["#f4a6c6", "#f7c1d6"];
 const WALLS = ["#fbe3c4", "#cfe6f5", "#f6d0d8", "#e2f1cf", "#fff1b8"], ROOFS = ["#e0533d", "#3d6fe0", "#e08a2d", "#7a4fd0", "#2f9e7a"];
+const TOWERS = ["#8fb8e8", "#f2b6a0", "#a8d8c0", "#f6d48a", "#c7b3ea", "#f0a6b8"];
 
 function instanced(geo, mat, items, place) {
   const mesh = new THREE.InstancedMesh(geo, mat, items.length);
@@ -15,8 +17,8 @@ function instanced(geo, mat, items, place) {
   return mesh;
 }
 
-function trees(net) {
-  const spots = scatter(net, { count: 230, clear: 1.4, margin: 1.5, seed: 1 }).map((t) => ({ ...t, h: 0.7 + t.v * 0.9 }));
+function trees(spots) {
+  spots = spots.map((t) => ({ ...t, h: 0.7 + t.v * 0.9 }));
   q.identity();
   const trunks = instanced(new THREE.CylinderGeometry(0.07, 0.1, 1, 6), new THREE.MeshStandardMaterial({ color: "#8a5a3a", roughness: 1 }), spots,
     (t) => { v.set(t.x, SLAB.top + t.h * 0.25, t.z); s3.set(1, t.h * 0.5, 1); });
@@ -26,15 +28,36 @@ function trees(net) {
   return [trunks, crowns];
 }
 
-function houses(net) {
-  const spots = scatter(net, { count: 60, clear: 2.4, margin: 3, seed: 7 });
+// Streets: asphalt on a pale pavement strip.
+function streets(roads) {
+  const strip = (width, y, color) => instanced(new THREE.BoxGeometry(1, 0.04, 1), new THREE.MeshStandardMaterial({ color, roughness: 0.95 }), roads, (r) => {
+    q.identity(); v.set((r.x0 + r.x1) / 2, SLAB.top + y, (r.z0 + r.z1) / 2);
+    const len = Math.hypot(r.x1 - r.x0, r.z1 - r.z0) + width;
+    s3.set(r.x0 === r.x1 ? width : len, 1, r.x0 === r.x1 ? len : width);
+  });
+  const out = [strip(1.6, 0.01, "#e8dfcf"), strip(1.0, 0.03, "#6b6f7d")];
+  out.forEach((m) => { m.castShadow = false; });
+  return out;
+}
+
+function buildings(list) {
+  const houses = list.filter((b) => b.kind === "house"), towers = list.filter((b) => b.kind === "tower");
   const body = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
-  const roof = new THREE.CylinderGeometry(0.75, 0.75, 1, 3).rotateZ(Math.PI / 2).scale(1.15, 0.55, 1).translate(0, 1.2, 0);
-  const shape = (h, i) => { q.setFromAxisAngle(v.set(0, 1, 0), h.v * Math.PI); v.set(h.x, SLAB.top, h.z); s3.set(1.3 + (i % 3) * 0.3, 1.2 + h.v * 0.6, 1.7); };
-  const walls = instanced(body, new THREE.MeshStandardMaterial({ roughness: 0.85 }), spots.map((h, i) => ({ ...h, color: WALLS[i % 5] })), shape);
-  const roofs = instanced(roof, new THREE.MeshStandardMaterial({ roughness: 0.7, flatShading: true }), spots.map((h, i) => ({ ...h, color: ROOFS[(i * 3) % 5] })), shape);
+  const roof = new THREE.CylinderGeometry(0.6, 0.6, 1, 3).rotateZ(Math.PI / 2).scale(1.1, 0.6, 1).translate(0, 1.15, 0);
+  const place = (b) => { q.setFromAxisAngle(v.set(0, 1, 0), b.rot); v.set(b.x, SLAB.top, b.z); s3.set(b.w, b.h, b.d); };
+  const roofPlace = (b) => { place(b); s3.set(b.w, b.h, b.d * 1.05); };
+  const out = [
+    instanced(body, new THREE.MeshStandardMaterial({ roughness: 0.85 }), houses.map((b) => ({ ...b, color: WALLS[Math.floor(b.v * 50) % 5] })), place),
+    instanced(roof, new THREE.MeshStandardMaterial({ roughness: 0.7, flatShading: true }), houses.map((b) => ({ ...b, color: ROOFS[Math.floor(b.v * 70) % 5] })), roofPlace),
+    instanced(body, new THREE.MeshStandardMaterial({ roughness: 0.7 }), towers.map((b) => ({ ...b, color: TOWERS[Math.floor(b.v * 60) % TOWERS.length] })), place),
+    // A roof cap and a little rooftop box on each tall building.
+    instanced(body, new THREE.MeshStandardMaterial({ color: "#f4f1ea", roughness: 0.8 }), towers.map((b) => ({ ...b, color: "#f4f1ea" })),
+      (b) => { q.identity(); v.set(b.x, SLAB.top + b.h, b.z); s3.set(b.w + 0.12, 0.14, b.d + 0.12); }),
+    instanced(body, new THREE.MeshStandardMaterial({ roughness: 0.8 }), towers.map((b) => ({ ...b, color: "#b9c0cc" })),
+      (b) => { q.identity(); v.set(b.x + (b.v - 0.5) * b.w * 0.4, SLAB.top + b.h + 0.14, b.z); s3.set(b.w * 0.3, 0.35, b.d * 0.3); }),
+  ];
   q.identity();
-  return [walls, roofs];
+  return out;
 }
 
 // A puffy cloud: a few squashed spheres merged into one.
@@ -76,7 +99,8 @@ function awsTower(st) {
 
 export function buildDecor(net) {
   const group = new THREE.Group(), sky = clouds();
-  group.add(...trees(net), ...houses(net), sky);
+  const town = planTown(net);
+  group.add(...streets(town.roads), ...buildings(town.buildings), ...trees(town.trees), sky);
   const aws = net.stations.find((s) => s.id === AWS);
   if (aws) group.add(awsTower(aws));
   // Clouds drift slowly round the block.
