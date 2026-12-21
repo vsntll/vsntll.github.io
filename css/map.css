@@ -151,7 +151,11 @@
 @media (max-width: 600px) {
   .legend { padding: var(--s6) var(--s4) var(--s5); }
   .netmap__caption { display: none; }
-  .stn__label, .stn__code { display: none; }
+  .netmap { min-width: 0; }
+  .map-scroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .map-scroll::-webkit-scrollbar { display: none; }
+  .map-scroll .map { width: 760px; max-width: none; }
+  .stn__code { display: none; }
   .stn__hit { r: 40; }
   .backdrop { -webkit-mask-image: none; mask-image: none; }
   .backdrop path { opacity: 0.07; }

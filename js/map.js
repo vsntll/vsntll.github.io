@@ -49,7 +49,10 @@ export function buildMap(host) {
     key(s("circle", { cx: 12, cy: 12, r: 6, fill: "var(--white)", stroke: "var(--line-software)", "stroke-width": 3.5 }), "Station"),
     key(s("circle", { cx: 12, cy: 12, r: 9, fill: "var(--white)", stroke: "var(--night)", "stroke-width": 3 }), "Interchange: one project, several lines"),
   );
-  host.append(svg, caption);
+  // On phones the map stays big enough to read its names, and swipes sideways inside this strip.
+  const strip = h("div", { class: "map-scroll" }, svg);
+  host.append(strip, caption);
+  requestAnimationFrame(() => { strip.scrollLeft = (strip.scrollWidth - strip.clientWidth) / 2; });
 
   // Focus one line, or a planned journey: everything else steps back.
   let trip = null; // { legs, ids } while a journey is planned
