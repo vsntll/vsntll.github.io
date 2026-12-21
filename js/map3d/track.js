@@ -54,7 +54,7 @@ export function buildTrack(net) {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), scale = new THREE.Vector3();
   for (const [id, path] of Object.entries(net.lines)) {
     const mats = {
-      rail: new THREE.MeshStandardMaterial({ color: "#e4e7ee", metalness: 0.7, roughness: 0.3 }),
+      rail: new THREE.MeshStandardMaterial({ color: "#e4e7ee", metalness: 0.2, roughness: 0.5 }),
       sleeper: new THREE.MeshStandardMaterial({ color: "#9a6b45", roughness: 0.9 }),
       ballast: new THREE.MeshStandardMaterial({ color: "#c9bba3", roughness: 1 }),
       deck: new THREE.MeshStandardMaterial({ color: LINE_COLORS[id], roughness: 0.55 }),
@@ -69,6 +69,8 @@ export function buildTrack(net) {
     sl.forEach((f, i) => sleepers.setMatrixAt(i, m4.makeBasis(f.r, UP, f.t).setPosition(f.p.x, f.p.y - 0.015, f.p.z)));
     sleepers.receiveShadow = true;
     parts.push(sleepers);
+    // Rails and sleepers are under a pixel from afar and shimmer, so they only show up close.
+    parts[0].userData.fine = sleepers.userData.fine = true;
 
     // Piers every 1.5 wherever the deck is clear of the ground.
     const raised = frames(path, 3.5).filter((f) => f.p.y - 0.32 - groundAt(f.p.x, f.p.z) > 0.25);

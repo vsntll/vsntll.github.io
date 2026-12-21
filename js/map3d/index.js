@@ -19,6 +19,8 @@ export async function mount(host, { onProgress = () => {}, onFail = () => {} } =
   scene.add(track, st.group, tr.group, decor.group);
   onProgress(1);
 
+  const fine = []; track.traverse((o) => o.userData.fine && fine.push(o));
+  let close = null;
   const groups = (id) => [...(track.userData.byLine[id] ?? []), ...(st.byLine[id] ?? [])];
   const all = Object.keys(net.lines);
 
@@ -92,6 +94,8 @@ export async function mount(host, { onProgress = () => {}, onFail = () => {} } =
     const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
     if (!paused()) { t += dt; tr.update(t); decor.update(t); } else controls.autoRotate = false;
     controls.update();
+    const c = camera.position.distanceTo(controls.target) < 45;
+    if (c !== close) { close = c; for (const o of fine) o.visible = c; }
     renderer.render(scene, camera);
     labels.render(scene, camera);
     if (++frames % 6 === 0) tidyLabels();
