@@ -134,17 +134,17 @@
   .trunk__stops { grid-template-columns: 1fr; gap: var(--s5); padding-left: 3rem; }
   .trunk__track { left: 9px; width: 10px; top: 14px; height: calc(100% - 28px); }
   .trunk__packet { left: -3px; top: calc(var(--p) * 100% - 11px); width: 16px; height: 22px; }
-  .trunk__ring { position: absolute; left: 0; margin: 0; }
+  .trunk__ring { position: absolute; left: -3rem; margin: 0; } /* back across the stops padding, onto the track */
   .trunk__stop { position: relative; }
   .trunk__link { position: static; }
-  .trunk__ring--end { left: 4px; }
+  .trunk__ring--end { left: calc(4px - 3rem); }
   .chart { --lane: 14px; --dot-y: 1.175rem; }
   .chart__row { grid-template-columns: calc(var(--lane) * var(--cols)) minmax(0, 1fr); column-gap: var(--s4); }
   .chart__lanes { grid-row: 1 / span 3; }
   .chart__main { grid-column: 2; grid-row: 1; padding: 0.35rem 0 0; }
   .chart__code { grid-column: 2; grid-row: 2; padding-top: var(--s2); font-size: var(--fs-label); }
   .chart__side { grid-column: 2; grid-row: 3; padding: 0 0 var(--s5); }
-  .chart__year { left: 0; }
+  .chart__year { left: calc(var(--lane) * var(--cols) + var(--s4)); } /* clear of the lanes, in line with the titles */
   .lane { width: 4px; left: calc(var(--col) * var(--lane) + var(--lane) / 2 - 2px); }
   .lane__stop { width: 12px; height: 12px; border-width: 3px; }
   .lane__transfer { height: 18px; }
