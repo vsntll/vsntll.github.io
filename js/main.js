@@ -52,8 +52,16 @@ $("offmap").append(...offMap.map((o) => h("li", { class: "offmap__item" }, h("sp
 // ---------- Live parts ----------
 initToggle($("motion"));
 buildBackdrop();
-const map = buildMap($("map"));
-buildPreview($("map"), map);
+const map2d = buildMap($("map"));
+let map3d = null;
+// The legend and journey planner talk to both maps; the 3D one joins once it has loaded.
+const map = {
+  ...map2d,
+  focus: (id) => { map2d.focus(id); map3d?.focus(id); },
+  journey: (legs) => { map2d.journey(legs); map3d?.journey(legs); },
+};
+buildPreview($("map"), map2d);
+init3d();
 buildPlanner($("plan"), map);
 buildTrunk($("trunk"));
 buildArrivals($("arrivals"));
@@ -145,3 +153,43 @@ document.addEventListener("click", (e) => {
 
 addEventListener("hashchange", route);
 route();
+
+// ---------- 3D view ----------
+// Off by default; three.js and the scene load only on the first press, and failures fall back to the flat map.
+function init3d() {
+  const btn = $("toggle3d"), host = $("map3d"), msg = $("msg3d"), net = $("map");
+  const gl = document.createElement("canvas");
+  if (!(gl.getContext("webgl2") || gl.getContext("webgl"))) return;
+  btn.hidden = false;
+  let on = false, loading = null;
+  const show = (v) => {
+    on = v;
+    btn.setAttribute("aria-pressed", String(v));
+    btn.textContent = v ? "Flat map" : "3D view";
+    net.classList.toggle("is-3d", v);
+    host.hidden = !v;
+    map3d?.setRunning(v);
+  };
+  const fail = () => {
+    map3d?.dispose(); map3d = null; loading = null;
+    show(false);
+    msg.textContent = "3D view couldn't load.";
+  };
+  btn.addEventListener("click", async () => {
+    msg.textContent = "";
+    if (on) return show(false);
+    show(true);
+    if (map3d || loading) return;
+    const bar = h("div", { class: "map3d__progress" });
+    host.replaceChildren(bar);
+    loading = import("./map3d/index.js")
+      .then((m) => m.mount(host, { onProgress: (f) => bar.style.setProperty("--p", f), onFail: fail }))
+      .then((api) => {
+        bar.remove();
+        map3d = api;
+        if (new URLSearchParams(location.search).has("debug")) window.__map3d = api;
+        api.setRunning(on);
+      })
+      .catch(fail);
+  });
+}
