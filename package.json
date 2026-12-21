@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/map3d/*.test.js\"",
+    "test:smoke": "node tests/map3d/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

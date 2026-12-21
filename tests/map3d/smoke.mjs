@@ -1,0 +1,128 @@
+// Browser smoke tests for the 3D map toggle. Run: npm run test:smoke (uses the installed Chrome).
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+import assert from "node:assert/strict";
+import { chromium, devices } from "playwright";
+
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".ttf": "font/ttf" };
+const server = createServer(async (req, res) => {
+  const path = normalize(join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)));
+  if (!path.startsWith(normalize(root))) { res.writeHead(403); return res.end(); }
+  try {
+    const file = /[\\/]$/.test(path) ? join(path, "index.html") : path;
+    const body = await readFile(file);
+    res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream", "cache-control": "no-store" });
+    res.end(body);
+  } catch { res.writeHead(404); res.end(); }
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const base = `http://127.0.0.1:${server.address().port}/`;
+const channel = process.env.PW_CHANNEL ?? "chrome";
+
+const results = [];
+async function check(name, fn, launch = {}, context = {}) {
+  const browser = await chromium.launch({ channel, ...launch });
+  const page = await (await browser.newContext({ viewport: { width: 1366, height: 860 }, ...context })).newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  try { await fn(page, errors); results.push(["ok", name]); }
+  catch (e) { results.push(["FAIL", name, e.message.split("\n")[0]]); }
+  finally { await browser.close(); }
+}
+const toggle = (page) => page.locator('[data-slot="toggle3d"]');
+const open3d = async (page) => { await toggle(page).click(); await page.waitForSelector(".map3d canvas", { timeout: 20000 }); await page.waitForFunction(() => window.__map3d?.frame() > 2, null, { timeout: 20000 }); };
+
+await check("toggle is hidden without WebGL", async (page) => {
+  await page.goto(base);
+  await page.waitForSelector(".map");
+  assert.equal(await toggle(page).isVisible(), false);
+}, { args: ["--disable-webgl", "--disable-webgl2", "--disable-gpu", "--disable-software-rasterizer"] });
+
+await check("3D view loads with no console errors and one canvas", async (page, errors) => {
+  await page.goto(base + "?debug");
+  await open3d(page);
+  assert.equal(await page.locator(".map3d canvas").count(), 1);
+  assert.equal(await page.locator(".map").isVisible(), false);
+  assert.deepEqual(errors, []);
+});
+
+await check("toggling 4 times leaves one canvas at most and the 2D map showing", async (page) => {
+  await page.goto(base + "?debug");
+  await open3d(page);
+  await toggle(page).click(); await toggle(page).click(); await page.waitForSelector(".map3d canvas");
+  await toggle(page).click();
+  assert.ok((await page.locator("canvas").count()) <= 1);
+  assert.equal(await page.locator(".map").isVisible(), true);
+  assert.equal(await toggle(page).getAttribute("aria-pressed"), "false");
+});
+
+await check("opening a project page stops rendering, coming back resumes", async (page) => {
+  await page.goto(base + "?debug");
+  await open3d(page);
+  await page.evaluate(() => { location.hash = "#/p/xsnap"; });
+  await page.waitForTimeout(800);
+  const f1 = await page.evaluate(() => window.__map3d.frame());
+  await page.waitForTimeout(600);
+  assert.equal(await page.evaluate(() => window.__map3d.frame()), f1);
+  await page.evaluate(() => { location.hash = "#/"; });
+  await page.waitForTimeout(1500);
+  assert.ok((await page.evaluate(() => window.__map3d.frame())) > f1);
+});
+
+await check("a blocked 3D library falls back to the 2D map with a message", async (page) => {
+  await page.route("**/three.module.js", (r) => r.abort());
+  await page.goto(base);
+  await toggle(page).click();
+  await page.waitForFunction(() => /couldn.t load/.test(document.querySelector('[data-slot="msg3d"]')?.textContent ?? ""), null, { timeout: 15000 });
+  assert.equal(await page.locator(".map").isVisible(), true);
+  assert.equal(await toggle(page).getAttribute("aria-pressed"), "false");
+});
+
+await check("a one-finger swipe over the 3D view scrolls the page", async (page) => {
+  await page.goto(base + "?debug");
+  await open3d(page);
+  await page.locator(".map3d canvas").scrollIntoViewIfNeeded();
+  const box = await page.locator(".map3d canvas").boundingBox(); // the toggle click already scrolled the map into view
+  const before = await page.evaluate(() => scrollY);
+  if (process.env.BREAK_TOUCH) await page.evaluate(() => { document.querySelector(".map3d canvas").style.touchAction = "none"; });
+  const cdp = await page.context().newCDPSession(page);
+  const x = Math.round(box.x + box.width / 2), y = Math.round(box.y + box.height / 2);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y, id: 1 }] });
+  for (let i = 1; i <= 10; i++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y - i * 20, id: 1 }] }); await page.waitForTimeout(16); }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await page.waitForTimeout(600);
+  assert.ok((await page.evaluate(() => scrollY)) > before + 50, "page did not scroll");
+  // CDP touches ignore touch-action in Chrome, so also pin the setting that lets a real phone scroll.
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".map3d canvas")).touchAction), "pan-y");
+  assert.equal(await page.locator(".map3d__explore").getAttribute("aria-pressed"), "false");
+}, {}, { ...devices["iPhone 12"], defaultBrowserType: undefined });
+
+await check("a station label opens its project", async (page) => {
+  await page.goto(base + "?debug");
+  await open3d(page);
+  await page.locator(".map3d__label", { hasText: "xSnap" }).evaluate((a) => a.click());
+  await page.waitForFunction(() => location.hash === "#/p/xsnap");
+});
+
+await check("nothing 3D loads before the toggle, and the 3D view fetches under 5 MB", async (page) => {
+  const got = [];
+  page.on("response", async (r) => { try { got.push([r.url(), (await r.body()).length]); } catch {} });
+  await page.goto(base + "?debug");
+  await page.waitForTimeout(1500);
+  const early = got.filter(([u]) => /three|map3d\/.*\.js/.test(u)); // map3d.css loads early on purpose: it styles the toggle
+  assert.equal(early.length, 0, `loaded early: ${early.map(([u]) => u).join(", ")}`);
+  const start = got.length;
+  await open3d(page);
+  await page.waitForTimeout(1000);
+  const bytes = got.slice(start).reduce((t, [, n]) => t + n, 0);
+  assert.ok(bytes < 5 * 1024 * 1024, `3D view fetched ${(bytes / 1048576).toFixed(2)} MB`);
+  console.log(`  3D view fetched ${(bytes / 1048576).toFixed(2)} MB (decoded)`);
+});
+
+server.close();
+for (const r of results) console.log(r.join("  "));
+process.exit(results.every((r) => r[0] === "ok") ? 0 : 1);
