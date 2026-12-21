@@ -54,6 +54,7 @@
 .town__road { fill: none; stroke: #6b6f7d; stroke-width: 10; stroke-linecap: square; }
 .town__shadow { fill: #2a4a2a; opacity: 0.28; }
 .town__cap { fill: #f4f1ea; }
+.town__wash { fill: #f4f1ea; opacity: 0.5; }
 .town__ridge { fill: none; stroke: #000; stroke-opacity: 0.22; stroke-width: 1.5; }
 
 [data-line="embedded"] { --c: var(--line-embedded); --on: var(--on-embedded); }
@@ -66,14 +67,13 @@
 .map [data-line="trunk"], .backdrop [data-line="trunk"] { --c: var(--on-night); }
 .map [data-line="academic"] { --c: #8d939c; }
 
-/* Each line is a toy track: a pale ballast bed with the line's colour along it. */
+/* Each line is a bold colour on a dark outline, so it stands out from the town. */
 .route, .route__glow { fill: none; stroke-linecap: round; stroke-linejoin: miter; stroke: var(--c); }
 .route__glow { stroke-linejoin: round; }
-.route { stroke-width: 6; }
-.route__glow { stroke-width: 15; stroke: #f4f1ea; }
-.route[data-line="trunk"] { stroke-width: 9; }
-.route__glow[data-line="trunk"] { stroke-width: 18; }
-.map [data-line="trunk"].route { --c: #3a4150; }
+.route { stroke-width: 8; }
+.route__glow { stroke-width: 14; stroke: #1f2430; }
+.route[data-line="trunk"] { stroke-width: 11; }
+.route__glow[data-line="trunk"] { stroke-width: 17; }
 .route, .route__glow { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease) both; animation-delay: var(--d, 0ms); transition: opacity var(--t-mid) var(--ease), stroke-width var(--t-mid) var(--ease); }
 /* Hidden until its turn so round caps don't show as dots before the line draws. */
 @keyframes draw { from { stroke-dashoffset: 1; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; visibility: visible; } }
@@ -108,7 +108,7 @@
 /* Focus a line: everything else steps back. */
 .map.is-focus :is(.route, .route__glow):not(.is-on) { opacity: 0.1; }
 .map.is-focus .stn:not(.is-on) { opacity: 0.2 !important; }
-.map.is-focus .route.is-on { stroke-width: 9; }
+.map.is-focus .route.is-on { stroke-width: 11; }
 /* Trains keep their own fade-in animation, so hide rather than dim them. */
 .map.is-focus .train:not(.is-on), .map.is-journey .train { visibility: hidden; }
 

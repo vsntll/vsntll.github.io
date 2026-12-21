@@ -45,7 +45,9 @@ export function drawTown() {
     s("rect", { class: "town__grass", x: X(SLAB.cx) - w / 2, y: Y(SLAB.cz) - d / 2, width: w, height: d, rx: SLAB.r * 10 }),
     s("path", { class: "town__pavement", d: roadD }),
     s("path", { class: "town__road", d: roadD }),
-    bits, treeEls);
+    bits, treeEls,
+    // A pale wash over the town so the lines stand out against it.
+    s("rect", { class: "town__wash", x: X(SLAB.cx) - w / 2, y: Y(SLAB.cz) - d / 2, width: w, height: d, rx: SLAB.r * 10 }));
 }
 
 // Same feel as the 3D trains, in map pixels (10 px to a world unit).
