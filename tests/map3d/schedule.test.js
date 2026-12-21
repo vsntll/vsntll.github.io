@@ -52,3 +52,8 @@ test("a shuttle line turns back at its last stop", () => {
 test("phase shifts the timetable", () => {
   for (const t of [0, 3.3, 47, 123.4]) assert.deepEqual(trainAt(loop, t, 10), trainAt(loop, t + 10));
 });
+
+test("cycleOf is the timetable's period", async () => {
+  const { cycleOf } = await import("../../js/map3d/schedule.js");
+  for (const p of [loop, shuttle]) for (const t of [0, 5.5, 61]) assert.deepEqual(trainAt(p, t + cycleOf(p)), trainAt(p, t));
+});

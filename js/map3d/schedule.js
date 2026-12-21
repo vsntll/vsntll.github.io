@@ -48,3 +48,5 @@ export function trainAt(path, t, phase = 0, o = DEFAULTS) {
   const last = legs.at(-1); // only reached through rounding at the very end of a cycle
   return { s: path.stops[last.to], dir: last.dir, dwelling: true, stop: last.to };
 }
+
+export const cycleOf = (path, o = DEFAULTS) => legsOf(path, o).cycle;
