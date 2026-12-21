@@ -1,19 +1,16 @@
 // The network map: a little town seen from above, lines draw in, trains run, every station is a link to its page.
 import { s, h } from "./dom.js";
 import { projects, trunk } from "./data/projects.js";
-import { lines, routes } from "./data/profile.js";
+import { lines } from "./data/profile.js";
 import { drawTown, runTrains } from "./flattown.js";
+import { routePath, rounded, stationKeys } from "./network.js";
 
-const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
-const pt = (stop) => (Array.isArray(stop) ? stop : [byId[stop].map.x, byId[stop].map.y]);
-const pathOf = (stops) => stops.map(pt).map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
 const linesOf = (p) => (p.trunk ? [...p.lines, "trunk"] : p.lines);
 const nameOf = (id) => (id === "trunk" ? "Trunk" : lines.find((l) => l.id === id).name);
 
-const allRoutes = () => [
-  ...lines.map((l) => ({ id: l.id, d: pathOf(routes[l.id]) })),
-  { id: "trunk", d: pathOf([...trunk.stops, [trunk.terminus.map.x, trunk.terminus.map.y]]) },
-];
+// Drawn from the same rounded paths the trains run on.
+const dOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+const allRoutes = () => [...lines.map((l) => l.id), "trunk"].map((id) => ({ id, d: dOf(routePath(id).pts) }));
 
 export function buildMap(host) {
   const all = allRoutes();
@@ -75,7 +72,7 @@ export function buildMap(host) {
   const journey = (legs) => {
     trip = legs && { legs, ids: [...new Set(legs.flatMap((l) => l.stops))] };
     journeyLayer.replaceChildren(...(legs || []).flatMap((leg, i) => {
-      const d = leg.pts.map(([x, y], j) => `${j ? "L" : "M"}${x} ${y}`).join(" ");
+      const d = dOf(rounded(leg.pts, stationKeys));
       const a = { "data-line": leg.line, d, pathLength: 1, style: { "--d": `${i * 450}ms` } };
       return [s("path", { ...a, class: "route__glow is-on" }), s("path", { ...a, class: "route is-on" })];
     }));

@@ -52,18 +52,23 @@ export function drawTown() {
 
 // Same feel as the 3D trains, in map pixels (10 px to a world unit).
 const SPEED = { accel: 12, vmax: 40, dwell: 2 };
-const car = (x) => [s("rect", { class: "train__car", x, y: -6, width: 22, height: 12, rx: 4 }), s("rect", { class: "train__band", x: x + 3, y: -2, width: 16, height: 4, rx: 1 })];
+const CAR = 22, GAP = 1;
+const car = () => s("g", { class: "train__unit" }, s("rect", { class: "train__car", x: -CAR / 2, y: -6, width: CAR, height: 12, rx: 4 }), s("rect", { class: "train__band", x: -CAR / 2 + 3, y: -2, width: CAR - 6, height: 4, rx: 1 }));
 
 // Trains on every line: three on the software circle, one elsewhere. Runs only while the map is on screen and motion is on.
 export function runTrains(svg) {
   const trains = allLines.flatMap(({ id }) => {
     const path = routePath(id), n = id === "software" ? 3 : 1;
-    return Array.from({ length: n }, (_, k) => ({ id, path, phase: (k * cycleOf(path, SPEED)) / n, el: s("g", { class: "train", "data-line": id }, car(-23), car(1)) }));
+    return Array.from({ length: n }, (_, k) => ({ id, path, phase: (k * cycleOf(path, SPEED)) / n, el: s("g", { class: "train", "data-line": id }, car(), car()) }));
   });
   const place = (t) => {
     for (const tr of trains) {
-      const { s: at } = trainAt(tr.path, t, tr.phase, SPEED), [x, y, a] = tr.path.at(at);
-      tr.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`);
+      // Each car sits on the track by itself, so the train bends round curves instead of pivoting.
+      const { s: at } = trainAt(tr.path, t, tr.phase, SPEED);
+      [...tr.el.children].forEach((c, i) => {
+        const [x, y, a] = tr.path.at(at + (i ? -1 : 1) * (CAR + GAP) / 2);
+        c.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`);
+      });
     }
   };
   let t = 0, last = 0, raf = 0, seen = false;
