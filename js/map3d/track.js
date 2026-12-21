@@ -1,4 +1,4 @@
-// Toy railway: silver rails on wooden sleepers and pale ballast, on a deck in the line's colour, on white piers.
+// Toy railway: silver rails on wooden sleepers, on a bed and deck in the line's colour (so lines read from afar), on white piers.
 import * as THREE from "three";
 import { sample } from "./layout.js";
 import { groundAt } from "./world.js";
@@ -56,10 +56,10 @@ export function buildTrack(net) {
     const mats = {
       rail: new THREE.MeshStandardMaterial({ color: "#e4e7ee", metalness: 0.2, roughness: 0.5 }),
       sleeper: new THREE.MeshStandardMaterial({ color: "#9a6b45", roughness: 0.9 }),
-      ballast: new THREE.MeshStandardMaterial({ color: "#c9bba3", roughness: 1 }),
-      deck: new THREE.MeshStandardMaterial({ color: LINE_COLORS[id], roughness: 0.55 }),
+      ballast: new THREE.MeshStandardMaterial({ color: LINE_COLORS[id], emissive: LINE_COLORS[id], emissiveIntensity: 0.45, roughness: 0.8 }),
+      deck: new THREE.MeshStandardMaterial({ color: LINE_COLORS[id], emissive: LINE_COLORS[id], emissiveIntensity: 0.35, roughness: 0.55 }),
       pier: new THREE.MeshStandardMaterial({ color: "#f4f1ea", roughness: 0.7 }),
-      fascia: new THREE.MeshStandardMaterial({ color: LINE_COLORS[id], roughness: 0.5 }),
+      fascia: new THREE.MeshStandardMaterial({ color: LINE_COLORS[id], emissive: LINE_COLORS[id], emissiveIntensity: 0.6, roughness: 0.5 }),
     };
     const fr = frames(path, 0.25);
     const parts = [mesh(sweep(fr, RAILS), mats.rail, false), mesh(sweep(fr, BALLAST), mats.ballast), mesh(sweep(fr, DECK), mats.deck), mesh(sweep(fr, FASCIA), mats.fascia, false)];
