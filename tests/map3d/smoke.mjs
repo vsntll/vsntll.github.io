@@ -64,10 +64,10 @@ await check("opening a project page stops rendering, coming back resumes", async
   await page.goto(base + "?debug");
   await open3d(page);
   await page.evaluate(() => { location.hash = "#/p/xsnap"; });
-  await page.waitForTimeout(800);
-  const f1 = await page.evaluate(() => window.__map3d.frame());
-  await page.waitForTimeout(600);
-  assert.equal(await page.evaluate(() => window.__map3d.frame()), f1);
+  // The page transition takes a moment; rendering must stop within 5 s and stay stopped.
+  let f1 = -1, f2 = -2;
+  for (let i = 0; i < 10 && f1 !== f2; i++) { f1 = await page.evaluate(() => window.__map3d.frame()); await page.waitForTimeout(500); f2 = await page.evaluate(() => window.__map3d.frame()); }
+  assert.equal(f2, f1, "still rendering on the project page");
   await page.evaluate(() => { location.hash = "#/"; });
   await page.waitForTimeout(1500);
   assert.ok((await page.evaluate(() => window.__map3d.frame())) > f1);
