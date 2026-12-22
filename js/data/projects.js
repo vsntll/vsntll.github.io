@@ -79,7 +79,7 @@ export const projects = [
     trunk: true,
     when: "Nov – Dec 2026",
     start: "2026-11",
-    stat: { value: "k3s", label: "deployed on AWS" },
+    stat: { value: "~5 s", label: "injected fault to alert" },
     summary:
       "A Spring Boot service that ingests the gateway's frames over TCP, verifies them, decodes them, raises limit alerts and serves it all over a REST API.",
     overview: [
@@ -407,7 +407,7 @@ export const projects = [
     lines: ["software", "embedded"],
     when: "Jul 2026",
     start: "2026-07",
-    stat: { value: "V4L2", label: "mmap capture" },
+    stat: { value: "5", label: "separately testable classes" },
     summary:
       "A Linux camera application in C++ and Qt Widgets: capture, process, record and stream video from V4L2 devices.",
     overview: [
@@ -447,7 +447,7 @@ export const projects = [
     lines: ["software"],
     when: "Nov – Dec 2025",
     start: "2025-11",
-    stat: { value: "CPU+GPU", label: "hybrid pipeline" },
+    stat: { value: "3", label: "image sets benchmarked" },
     summary:
       "Wavelet and fractal image codecs with the math implemented by hand, measured on standard image sets and accelerated on the GPU.",
     overview: [
@@ -528,7 +528,7 @@ export const projects = [
     lines: ["software"],
     when: "Sep 2026",
     start: "2026-09",
-    stat: { value: "JWT", label: "scoped writes" },
+    stat: { value: "2", label: "scopes checked per route" },
     summary:
       "A REST service that logs physical access events (badge swipes, door opens), secured with Auth0 and tested end to end.",
     overview: [
@@ -542,7 +542,7 @@ export const projects = [
       ["PostgreSQL", "parameterized"],
     ],
     results: [
-      { value: "2", label: "write scopes enforced per route" },
+      { value: "2", label: "scopes checked per route" },
       { value: "200", label: "max page size, with filters by door, subject and time" },
     ],
     built: [
@@ -568,7 +568,7 @@ export const projects = [
     lines: ["software"],
     when: "Sep 2026",
     start: "2026-09",
-    stat: { value: "C++17", label: "stats pipeline" },
+    stat: { value: "3", label: "subcommands, one pipeline" },
     summary:
       "A command-line tool that generates synthetic hardware telemetry or imports real datasets, then runs one statistics pipeline over either.",
     overview: [
@@ -602,7 +602,7 @@ export const projects = [
     lines: ["software"],
     when: "Dec 2026",
     start: "2026-12",
-    stat: { value: "Wheel", label: "is the whole UI" },
+    stat: { value: "0", label: "backend servers, PKCE only" },
     summary:
       "An iPod Classic-style Spotify player in the browser, where the click wheel is the entire interface.",
     overview: [
