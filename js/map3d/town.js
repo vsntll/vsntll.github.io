@@ -1,6 +1,7 @@
 // The town around the railway: a street grid, a little center by each station, houses further out, parks at the edge. Pure math.
 import { sample } from "./layout.js";
 import { SLAB, slabDist, hash } from "./scatter.js";
+import { heightAt } from "./terrain.js";
 
 export const BLOCK = 9;       // street spacing
 const ROAD = 0.8;             // half a street plus pavement
@@ -13,11 +14,11 @@ function trackIndex(net) {
     const q = sample(p, s).p, k = `${Math.floor(q[0] / CELL)},${Math.floor(q[2] / CELL)}`;
     (grid.get(k) ?? grid.set(k, []).get(k)).push(q);
   }
-  // True when nothing within r of (x, z); with groundOnly, track high enough to pass under is ignored.
+  // True when nothing within r of (x, z); with groundOnly, track high enough above the ground to pass under is ignored.
   return (x, z, r, groundOnly = false) => {
     const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL), n = Math.ceil(r / CELL);
     for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++)
-      for (const q of grid.get(`${cx + i},${cz + j}`) ?? []) if ((!groundOnly || q[1] < 1.2) && Math.hypot(q[0] - x, q[2] - z) <= r) return false;
+      for (const q of grid.get(`${cx + i},${cz + j}`) ?? []) if ((!groundOnly || q[1] - heightAt(q[0], q[2]) < 1.2) && Math.hypot(q[0] - x, q[2] - z) <= r) return false;
     return true;
   };
 }

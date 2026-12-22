@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { buildNetwork, sample } from "../../js/map3d/layout.js";
 import { planTown, BLOCK } from "../../js/map3d/town.js";
 import { slabDist } from "../../js/map3d/scatter.js";
+import { heightAt } from "../../js/map3d/terrain.js";
 
 const net = buildNetwork();
 const town = planTown(net);
@@ -31,7 +32,7 @@ test("no building stands on the track, off the block or on a station", () => {
 test("streets never cross track at ground level, but may pass under raised track", () => {
   for (const r of town.roads) for (let f = 0; f <= 1; f += 0.05) {
     const x = r.x0 + (r.x1 - r.x0) * f, z = r.z0 + (r.z1 - r.z0) * f;
-    for (const p of track) if (p[1] < 1.2) assert.ok(Math.hypot(x - p[0], z - p[2]) > 0.9, `road crosses ground track at ${x.toFixed(1)},${z.toFixed(1)}`);
+    for (const p of track) if (p[1] - heightAt(p[0], p[2]) < 1.2) assert.ok(Math.hypot(x - p[0], z - p[2]) > 0.9, `road crosses ground track at ${x.toFixed(1)},${z.toFixed(1)}`);
   }
 });
 
