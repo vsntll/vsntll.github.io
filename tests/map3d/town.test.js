@@ -66,3 +66,7 @@ test("buildings come in many footprints and heights", () => {
   const tall = town.buildings.filter((b) => b.kind === "tower").map((b) => b.h);
   assert.ok(Math.max(...tall) - Math.min(...tall) > 2.5, "tall buildings all about the same height");
 });
+
+test("every building is big enough to draw, roof cap included", () => {
+  for (const b of town.buildings) assert.ok(Math.min(b.w, b.d) >= 0.9, `${b.kind} ${b.w.toFixed(2)} x ${b.d.toFixed(2)}`);
+});

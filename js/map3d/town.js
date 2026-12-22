@@ -58,7 +58,7 @@ export function planTown(net) {
     }
     return true;
   };
-  const put = (b) => fits(b) && buildings.push(b);
+  const put = (b) => Math.min(b.w, b.d) >= 0.9 && fits(b) && buildings.push(b);
   const tree = (x, z) => slabDist(x, z) < -1.2 && clear(x, z, 0.9) && nearest(x, z) > 3 && trees.push({ x, z, v: hash(x * 3.1, z * 1.7) });
 
   const H = Math.PI / 2;
