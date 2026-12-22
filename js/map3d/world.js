@@ -2,10 +2,34 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { CSS2DRenderer } from "three/addons/renderers/CSS2DRenderer.js";
-import { SLAB } from "./scatter.js";
+import { SLAB, slabDist } from "./scatter.js";
+import { heightAt } from "./terrain.js";
 
-// The ground is flat on top of the block, so piers and stairs stand on it.
-export const groundAt = () => SLAB.top;
+// The ground on top of the block, hills included, so piers, stairs and the town stand on it.
+export const groundAt = (x, z) => SLAB.top + heightAt(x, z);
+
+// The hills: a fine grid over the block, kept only where it rises, laid over the flat grass.
+function hills() {
+  const STEP = 0.5, nx = Math.ceil(SLAB.w / STEP), nz = Math.ceil(SLAB.d / STEP), x0 = SLAB.cx - SLAB.w / 2, z0 = SLAB.cz - SLAB.d / 2;
+  const pos = [], col = [], hs = [], c = new THREE.Color(), lo = new THREE.Color("#79c25f"), hi = new THREE.Color("#a6d873");
+  for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
+    const x = x0 + i * STEP, z = z0 + j * STEP, h = slabDist(x, z) < 0 ? heightAt(x, z) : 0;
+    hs.push(h); pos.push(x, SLAB.top + h, z);
+    c.lerpColors(lo, hi, Math.min(1, h / 5)); col.push(c.r, c.g, c.b);
+  }
+  const idx = [], at = (i, j) => j * (nx + 1) + i;
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+    const a = at(i, j), b = at(i + 1, j), d = at(i, j + 1), e = at(i + 1, j + 1);
+    if (Math.max(hs[a], hs[b], hs[d], hs[e]) > 0.01) idx.push(a, d, b, b, d, e);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1 }));
+  m.receiveShadow = m.castShadow = true;
+  return m;
+}
 
 function skyTexture() {
   const c = Object.assign(document.createElement("canvas"), { width: 4, height: 512 }), g = c.getContext("2d");
@@ -61,7 +85,7 @@ export async function buildWorld(host, onProgress = () => {}) {
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
   scene.add(sun, new THREE.HemisphereLight("#cdd6ff", "#5a4a6a", 1.3));
-  scene.add(slab());
+  scene.add(slab(), hills());
   onProgress(0.6);
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 1200);
