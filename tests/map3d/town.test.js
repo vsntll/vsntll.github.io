@@ -54,3 +54,15 @@ test("town centres by stations are taller than the outskirts", () => {
 test("the same network always gives the same town", () => {
   assert.deepEqual(planTown(net), town);
 });
+
+test("blocks come in different sizes, not one even grid", () => {
+  const lengths = new Set(town.roads.map((r) => Math.hypot(r.x1 - r.x0, r.z1 - r.z0).toFixed(1)));
+  assert.ok(lengths.size >= 6, `${lengths.size} street lengths`);
+});
+
+test("buildings come in many footprints and heights", () => {
+  const shapes = new Set(town.buildings.map((b) => `${b.w.toFixed(1)}x${b.d.toFixed(1)}`));
+  assert.ok(shapes.size >= 25, `${shapes.size} footprints`);
+  const tall = town.buildings.filter((b) => b.kind === "tower").map((b) => b.h);
+  assert.ok(Math.max(...tall) - Math.min(...tall) > 2.5, "tall buildings all about the same height");
+});
