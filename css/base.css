@@ -123,9 +123,30 @@ html.is-paused *, html.is-paused *::before, html.is-paused *::after { animation-
 
 /* The motion label goes first: with the Resume button the bar runs out of room below ~1140px. */
 @media (max-width: 1200px) { .motion-toggle__label { display: none; } }
-@media (max-width: 1080px) { .topnav { display: none; } }
-/* Below ~770px the four labelled buttons no longer fit: show icons only (each keeps its aria-label). */
-@media (max-width: 780px) {
+.topbar__menu { display: contents; } /* wide screens: its links sit in the bar as usual */
+.menu-toggle { display: none; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; background: none; color: var(--on-night); border: 2px solid var(--night-rule); border-radius: var(--r-pill); cursor: pointer; }
+.menu-toggle:hover, .menu-toggle[aria-expanded="true"] { border-color: var(--on-night); }
+.menu-toggle svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+/* Below 1080px the section links fold into a menu that drops down under the bar. */
+@media (max-width: 1080px) {
+  .menu-toggle { display: grid; }
+  .topnav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; flex-direction: column; gap: 0; padding: var(--s2) var(--s4) var(--s4); background: var(--night); border-bottom: 1px solid var(--night-rule); }
+  .topbar.is-menu-open .topnav { display: flex; }
+  .topnav a { padding: var(--s3) var(--s3); font-size: var(--fs-lead); }
+}
+/* Phones: the contact links join the dropdown too, with their labels, so the bar keeps just the logo, pause and menu. */
+@media (max-width: 600px) {
+  .topbar__menu { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: var(--s2) var(--s4) var(--s5); background: var(--night); border-bottom: 1px solid var(--night-rule); }
+  .topbar.is-menu-open .topbar__menu { display: block; }
+  .topbar__menu .topnav { display: flex; position: static; padding: 0; border: 0; }
+  .topbar .topbar__menu .contact { margin: var(--s3) 0 0; flex-wrap: wrap; }
+  .topbar .topbar__menu .btn { width: auto; padding: 0 var(--s4); }
+  .topbar .topbar__menu .btn span { display: inline; }
+  .motion-toggle { margin-left: auto; }
+  .menu-toggle { order: 1; }
+}
+/* Below ~860px the four labeled buttons and the menu button no longer fit: show icons only (each keeps its aria-label). */
+@media (max-width: 860px) {
   .topbar .btn span { display: none; }
   .topbar .btn { width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
 }

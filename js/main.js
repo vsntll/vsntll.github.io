@@ -51,6 +51,13 @@ $("offmap").append(...offMap.map((o) => h("li", { class: "offmap__item" }, h("sp
 
 // ---------- Live parts ----------
 initToggle($("motion"));
+
+// Phone menu: the section links drop down under the bar; a pick, Escape or a click elsewhere closes it.
+const menu = $("menu"), bar = menu.closest(".topbar");
+const setMenu = (open) => { bar.classList.toggle("is-menu-open", open); menu.setAttribute("aria-expanded", String(open)); };
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", (e) => { if (!menu.contains(e.target) && (e.target.closest(".topbar__menu a") || !e.target.closest(".topbar__menu"))) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.classList.contains("is-menu-open")) { setMenu(false); menu.focus(); } });
 buildBackdrop();
 const map2d = buildMap($("map"));
 let map3d = null;

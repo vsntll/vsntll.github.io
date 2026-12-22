@@ -37,12 +37,17 @@
       <span class="bullet bullet--ink" aria-hidden="true">AV</span>
       <span class="brand__name">Avie Vasantlal</span>
     </a>
-    <nav class="topnav" aria-label="Sections">
-      <a href="#/about">About</a>
-      <a href="#/projects">Projects</a>
-      <a href="#/experience">Experience</a>
-    </nav>
-    <div class="contact" data-slot="contact"></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="topmenu" aria-label="Sections menu" data-slot="menu">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="2" rx="1"/><rect x="3" y="9" width="14" height="2" rx="1"/><rect x="3" y="13" width="14" height="2" rx="1"/></svg>
+    </button>
+    <div class="topbar__menu" id="topmenu">
+      <nav class="topnav" id="topnav" aria-label="Sections">
+        <a href="#/about">About</a>
+        <a href="#/projects">Projects</a>
+        <a href="#/experience">Experience</a>
+      </nav>
+      <div class="contact" data-slot="contact"></div>
+    </div>
     <button class="motion-toggle" type="button" aria-pressed="false" data-slot="motion">
       <svg viewBox="0 0 20 20" aria-hidden="true"><rect class="i-pause" x="5" y="4" width="3.5" height="12" rx="1"/><rect class="i-pause" x="11.5" y="4" width="3.5" height="12" rx="1"/><path class="i-play" d="M6 4.5v11l9-5.5z"/></svg>
       <span class="motion-toggle__label">Pause motion</span>

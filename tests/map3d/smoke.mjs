@@ -157,6 +157,23 @@ await check("the trunk packets move without re-laying out the page every frame",
   assert.ok(layouts < 10, `${layouts} layout passes in 1.5s of standing still`);
 });
 
+await check("on a phone the menu opens, lists the sections and closes after a pick", async (page) => {
+  await page.goto(base);
+  await page.waitForTimeout(800);
+  const about = page.locator(".topnav a", { hasText: "About" });
+  assert.equal(await about.isVisible(), false, "menu should start closed");
+  await page.locator(".menu-toggle").click();
+  assert.ok(await about.isVisible(), "About link not shown after opening the menu");
+  await about.click();
+  await page.waitForTimeout(1200);
+  assert.equal(await about.isVisible(), false, "menu should close after a pick");
+  assert.ok(await page.evaluate(() => Math.abs(document.getElementById("about").getBoundingClientRect().top) < 120), "did not scroll to About");
+  const off = await page.evaluate(() => [...document.querySelectorAll(".topbar a, .topbar button")].filter((e) => e.offsetParent && (e.getBoundingClientRect().right > screen.width + 1 || e.getBoundingClientRect().width < 30)).map((e) => e.getAttribute("aria-label") || e.textContent.trim()));
+  assert.deepEqual(off, [], "top bar controls off the screen");
+  await page.locator(".menu-toggle").click();
+  assert.ok(await page.locator(".topbar a", { hasText: "GitHub" }).isVisible(), "GitHub not reachable from the menu");
+}, {}, { ...devices["iPhone SE"], defaultBrowserType: undefined });
+
 await check("link previews have a title, description and an image that loads", async (page) => {
   await page.goto(base);
   const og = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll("meta[property^='og:'], meta[name^='twitter:']")].map((m) => [m.getAttribute("property") || m.getAttribute("name"), m.content])));
