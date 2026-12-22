@@ -69,7 +69,7 @@ export function buildTrains(net) {
     }
   }
   const a = new THREE.Vector3(), b = new THREE.Vector3();
-  // A train stops centred on the platform: the timetable's s is the platform centre.
+  // A train stops centred on the platform: the timetable's s is the platform center.
   const update = (t) => {
     for (const tr of trains) {
       const { s, dir, dwelling } = trainAt(tr.path, t, tr.phase);

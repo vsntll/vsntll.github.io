@@ -4,7 +4,7 @@
 //   code      three-letter station code
 //   name      full name; short: label on the network map
 //   complexity  1 (simple) to 5 (most complex); sets station height in the 3D map
-//   lines     any of: embedded, software, hardware, controls, ml, academic (first one is the page colour)
+//   lines     any of: embedded, software, hardware, controls, ml, academic (first one is the page color)
 //   trunk     true puts it on the black turbine-to-cloud trunk line
 //   when      date range as shown; start: "YYYY-MM" (orders the route chart and spaces it by real time)
 //   role      what Avie did (optional); team: who else (optional)
@@ -313,14 +313,14 @@ export const projects = [
     lines: ["controls", "hardware"],
     when: "Jan – Apr 2026",
     start: "2026-01",
-    role: "Owned the electrical subsystem and the colour sensor",
+    role: "Owned the electrical subsystem and the color sensor",
     team: "Four-person senior capstone",
     stat: { value: "4", label: "PCB revisions" },
     summary:
-      "Senior capstone for Penn State's industrial engineering department: a low-cost tabletop cell that sorts coloured parts, built to teach PLC programming.",
+      "Senior capstone for Penn State's industrial engineering department: a low-cost tabletop cell that sorts colored parts, built to teach PLC programming.",
     overview: [
-      "The department wanted an open-source, mostly 3D-printed cell that a new automation course could build for around $100 a unit and program in ladder logic. The team delivered a cell that singulates coloured cylinders, identifies them with a camera and sorts them.",
-      "My side was the electrical subsystem and the colour sensor: the 24 V power budget, fuse and wire sizing, the control and I/O boards in KiCad, hand-built cabling and point-by-point I/O checkout, plus a Random Forest that classifies colour and reports to the PLC over Modbus TCP.",
+      "The department wanted an open-source, mostly 3D-printed cell that a new automation course could build for around $100 a unit and program in ladder logic. The team delivered a cell that singulates colored cylinders, identifies them with a camera and sorts them.",
+      "My side was the electrical subsystem and the color sensor: the 24 V power budget, fuse and wire sizing, the control and I/O boards in KiCad, hand-built cabling and point-by-point I/O checkout, plus a Random Forest that classifies color and reports to the PLC over Modbus TCP.",
     ],
     flow: [
       ["Camera", "BGR + HSV features"],
@@ -336,7 +336,7 @@ export const projects = [
     ],
     built: [
       "Control and I/O boards in KiCad with optocoupler-isolated I/O, isolated grounds and 24, 12, 5 and 3.3 V rails.",
-      "Colour sensor in Python: Random Forest on BGR and HSV features, trained partly on generated data, with a live overlay.",
+      "Color sensor in Python: Random Forest on BGR and HSV features, trained partly on generated data, with a live overlay.",
       "Modbus TCP link between the vision PC or Revolution Pi and the PLC.",
       "ESP32 firmware for the sorting hardware.",
       "I/O list, schematics, BOM, sequence of operations and lab guides for the course.",
@@ -585,7 +585,7 @@ export const projects = [
       { value: "3", label: "subcommands: generate, import, analyze" },
     ],
     built: [
-      "Synthetic telemetry with correlated disk I/O and temperature and labelled anomalies.",
+      "Synthetic telemetry with correlated disk I/O and temperature and labeled anomalies.",
       "Schema-mapped import for time-series and cross-sectional data.",
       "CMake build that fetches its dependencies; Catch2 tests for every module.",
     ],
@@ -619,7 +619,7 @@ export const projects = [
     ],
     built: [
       "Click wheel with angle tracking, acceleration and a synthesized click, with unit tests.",
-      "Menus, Cover Flow, search and Now Playing (wheel for volume, centre for scrubbing).",
+      "Menus, Cover Flow, search and Now Playing (wheel for volume, center for scrubbing).",
       "3D device in Three.js and React Three Fiber; white and black themes.",
     ],
     notes: "In progress; no public link yet. Needs Spotify Premium.",

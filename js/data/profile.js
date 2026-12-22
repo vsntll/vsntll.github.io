@@ -17,7 +17,7 @@ export const profile = {
   },
 };
 
-// Lines on the map. Colours live in css/tokens.css (--line-<id>); letter is the bullet.
+// Lines on the map. Colors live in css/tokens.css (--line-<id>); letter is the bullet.
 export const lines = [
   { id: "embedded", letter: "E", name: "Embedded" },
   { id: "software", letter: "S", name: "Software" },
@@ -39,7 +39,7 @@ export const routes = {
 }
 
 // Toolbox on the about section. Keep it to what you can defend in an interview.
-export const toolbox = [ // line sets each strip's colour
+export const toolbox = [ // line sets each strip's color
   { group: "Languages", line: "trunk", items: ["C", "C++", "Python", "Java", "TypeScript", "SQL", "Verilog", "VHDL", "MATLAB"] },
   { group: "Embedded", line: "embedded", items: ["Cortex-M4", "STM32", "ESP32", "CAN", "RTOS internals", "Renode", "QEMU", "GDB"] },
   { group: "Hardware", line: "hardware", items: ["KiCad", "Altium", "SPICE", "4-layer PCB", "Power distribution", "Oscilloscope", "Logic analyzer", "Hand soldering"] },

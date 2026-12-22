@@ -1,4 +1,4 @@
-// Platforms beside each line's track, with a canopy in the line's colour, posts, name board and stairs.
+// Platforms beside each line's track, with a canopy in the line's color, posts, name board and stairs.
 import * as THREE from "three";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 import { byId } from "../network.js";
@@ -7,7 +7,7 @@ import { sample, AWS } from "./layout.js";
 import { groundAt } from "./world.js";
 import { LINE_COLORS } from "./track.js";
 
-const LEN = 4, WIDTH = 0.7, EDGE = 0.22; // platform edge sits 0.22 from the track centre
+const LEN = 4, WIDTH = 0.7, EDGE = 0.22; // platform edge sits 0.22 from the track center
 const nameOf = (id) => (id === AWS ? trunk.terminus.name : byId[id].short);
 
 function board(text, line) {
@@ -32,7 +32,7 @@ function platform(net, st, line, mats) {
   g.matrixAutoUpdate = false;
   // (right, up, -tangent) is right-handed; flipping x for the far side flips z too, so faces never turn inside out.
   g.matrix.makeBasis(right.clone().multiplyScalar(side), new THREE.Vector3(0, 1, 0), tan.clone().multiplyScalar(-side)).setPosition(...p);
-  // Local frame: +x away from the track, y up, z along the track; origin at rail level on the track centre.
+  // Local frame: +x away from the track, y up, z along the track; origin at rail level on the track center.
   const slab = box(WIDTH, 0.48, LEN, mats.slab); slab.position.set(EDGE + WIDTH / 2, -0.08, 0);
   const edge = box(0.05, 0.005, LEN, mats.edge); edge.position.set(EDGE + 0.04, 0.163, 0);
   const roof = box(WIDTH + 0.15, 0.05, LEN * 0.9, mats.roof); roof.position.set(EDGE + WIDTH / 2 - 0.05, 0.95, 0);

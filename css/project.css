@@ -1,4 +1,4 @@
-/* Project page: route sign drenched in the line colour, then the story. */
+/* Project page: route sign drenched in the line color, then the story. */
 .sign { background: var(--c); color: var(--on); }
 .sign:not([data-line]) { --c: var(--night); --on: var(--on-night); }
 .sign--missing .sign__inner { padding: var(--s8) var(--s5); }
@@ -110,7 +110,7 @@ a.sign__chip:hover { box-shadow: 0 0 0 2px var(--on); }
 /* ---------- Line page: the diagram above a train door ---------- */
 .lp { max-width: var(--wrap); margin: 0 auto; padding: var(--s8) var(--s5); display: grid; gap: var(--s8); }
 .ld { --dot: 22px; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--s3); }
-/* One rail from the first stop's centre to the last, round at both ends. */
+/* One rail from the first stop's center to the last, round at both ends. */
 .ld::before { content: ""; position: absolute; top: calc(var(--dot) / 2 - 5px); height: 10px; left: calc(50% / var(--n)); right: calc(50% / var(--n)); background: var(--c); border-radius: var(--r-pill); }
 .ld__stop { position: relative; display: grid; justify-items: center; align-content: start; gap: var(--s1); text-align: center; }
 .ld__dot { position: relative; z-index: 1; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--white); border: 5px solid var(--c); margin-bottom: var(--s3); }

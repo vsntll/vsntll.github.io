@@ -1,9 +1,9 @@
-// Toy railway: silver rails on wooden sleepers, on a bed and deck in the line's colour (so lines read from afar), on white piers.
+// Toy railway: silver rails on wooden sleepers, on a bed and deck in the line's color (so lines read from afar), on white piers.
 import * as THREE from "three";
 import { sample } from "./layout.js";
 import { groundAt } from "./world.js";
 
-// Line colours from css/tokens.css; the trunk is drawn pale so it reads at night.
+// Line colors from css/tokens.css; the trunk is drawn pale so it reads at night.
 export const LINE_COLORS = { embedded: "#d90f2e", software: "#0b5fd7", hardware: "#00875a", controls: "#ff8200", ml: "#7b3fe4", academic: "#8a8f98", trunk: "#d6dbe3" };
 
 const UP = new THREE.Vector3(0, 1, 0);

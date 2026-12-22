@@ -157,6 +157,13 @@ await check("the trunk packets move without re-laying out the page every frame",
   assert.ok(layouts < 10, `${layouts} layout passes in 1.5s of standing still`);
 });
 
+await check("the page uses US spelling", async (page) => {
+  await page.goto(base);
+  await page.waitForTimeout(800);
+  const text = await page.evaluate(async () => { const { projects } = await import("./js/data/projects.js"); return document.body.innerText + JSON.stringify(projects); });
+  assert.deepEqual(text.match(/\b(colou?red|colour\w*|centre|labelled)\b/gi)?.filter((w) => /ou|re$|ll/i.test(w)) ?? [], []);
+});
+
 await check("nothing 3D loads before the toggle, and the 3D view fetches under 5 MB", async (page) => {
   const got = [];
   page.on("response", async (r) => { try { got.push([r.url(), (await r.body()).length]); } catch {} });

@@ -16,7 +16,7 @@ function skyTexture() {
   return t;
 }
 
-// Grass on top; striped soil and rock down the sides, coloured by height.
+// Grass on top; striped soil and rock down the sides, colored by height.
 function slab() {
   const { cx, cz, w, d, r, top, depth } = SLAB, s = new THREE.Shape(), x0 = -w / 2, z0 = -d / 2;
   s.moveTo(x0 + r, z0); s.lineTo(-x0 - r, z0); s.quadraticCurveTo(-x0, z0, -x0, z0 + r);

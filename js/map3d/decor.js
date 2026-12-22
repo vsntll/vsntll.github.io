@@ -7,7 +7,7 @@ import { AWS } from "./layout.js";
 
 const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s3 = new THREE.Vector3(), c = new THREE.Color();
 const GREENS = ["#4f9a3f", "#62b04a", "#3f8a4a", "#7cc25a"], BLOSSOM = ["#f4a6c6", "#f7c1d6"];
-const WALLS = ["#fbe3c4", "#cfe6f5", "#f6d0d8", "#e2f1cf", "#fff1b8"], ROOFS = ["#c98b7a", "#8fa3c4", "#d1a774", "#a395c2", "#86b0a0"]; // soft, so the line colours stand out
+const WALLS = ["#fbe3c4", "#cfe6f5", "#f6d0d8", "#e2f1cf", "#fff1b8"], ROOFS = ["#c98b7a", "#8fa3c4", "#d1a774", "#a395c2", "#86b0a0"]; // soft, so the line colors stand out
 const TOWERS = ["#8fb8e8", "#f2b6a0", "#a8d8c0", "#f6d48a", "#c7b3ea", "#f0a6b8"];
 
 function instanced(geo, mat, items, place) {

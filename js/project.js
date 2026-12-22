@@ -1,4 +1,4 @@
-// A project page: a route sign drenched in the line colour, then the full story.
+// A project page: a route sign drenched in the line color, then the full story.
 import { h, icon, bullet } from "./dom.js";
 import { onEnter, paused } from "./motion.js";
 import { projects } from "./data/projects.js";

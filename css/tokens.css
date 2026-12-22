@@ -15,7 +15,7 @@
   --on-night: #eef0f2;
   --on-night-2: #b3bac4;
 
-  /* Lines. --on-<id> is the text colour that sits on a fill of that line. */
+  /* Lines. --on-<id> is the text color that sits on a fill of that line. */
   --line-embedded: #d90f2e;  --on-embedded: #ffffff;
   --line-software: #0b5fd7;  --on-software: #ffffff;
   --line-hardware: #00875a;  --on-hardware: #ffffff;

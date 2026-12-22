@@ -35,6 +35,6 @@ export const icon = (name) =>
   s("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", class: `icon icon--${name}` },
     ICONS[name].map((d) => s("path", { d })));
 
-// Line bullet: coloured circle with the line letter. Colour is never the only signal.
+// Line bullet: colored circle with the line letter. Color is never the only signal.
 export const bullet = (line, letter, label) =>
   h("span", { class: "bullet", "data-line": line, role: label ? "img" : null, "aria-label": label || null, "aria-hidden": label ? null : "true" }, letter);

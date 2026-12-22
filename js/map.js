@@ -19,7 +19,7 @@ export function buildMap(host) {
     drawTown(),
   );
 
-  // Ballast bands under, line colour over, then the trains.
+  // Ballast bands under, line color over, then the trains.
   const layer = (cls) => all.map((r, i) => s("path", { class: cls, "data-line": r.id, d: r.d, pathLength: 1, style: { "--d": `${200 + i * 90}ms` } }));
   const glows = layer("route__glow"), routeEls = layer("route"), pulses = runTrains(svg);
   const journeyLayer = s("g", { class: "journey" });
@@ -73,7 +73,7 @@ export function buildMap(host) {
     const ends = [trip.ids[0], trip.ids.at(-1)];
     for (const el of stns) { const id = el.dataset.id; el.classList.toggle("is-on", trip.ids.includes(id)); el.classList.toggle("is-end", ends.includes(id)); }
   };
-  // Each leg draws in its own line colour, one after another, along the real track.
+  // Each leg draws in its own line color, one after another, along the real track.
   const journey = (legs) => {
     trip = legs && { legs, ids: [...new Set(legs.flatMap((l) => l.stops))] };
     journeyLayer.replaceChildren(...(legs || []).flatMap((leg, i) => {

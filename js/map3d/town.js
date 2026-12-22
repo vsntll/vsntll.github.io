@@ -1,4 +1,4 @@
-// The town around the railway: a street grid, a little centre by each station, houses further out, parks at the edge. Pure math.
+// The town around the railway: a street grid, a little center by each station, houses further out, parks at the edge. Pure math.
 import { sample } from "./layout.js";
 import { SLAB, slabDist, hash } from "./scatter.js";
 
@@ -60,7 +60,7 @@ export function planTown(net) {
     const bx = x0 + i * BLOCK + ROAD, bz = z0 + j * BLOCK + ROAD, size = BLOCK - 2 * ROAD;
     const mx = bx + size / 2, mz = bz + size / 2, d = nearest(mx, mz), v = hash(i + 0.3, j + 0.7);
     if (d < BLOCK * 1.2) {
-      // Town centre: four tall buildings.
+      // Town center: four tall buildings.
       const lot = size / 2;
       for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
         const x = bx + lot * (a + 0.5), z = bz + lot * (b + 0.5), h = 1.4 + hash(x, z) * 2.4;
