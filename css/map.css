@@ -67,7 +67,7 @@
 .map [data-line="trunk"], .backdrop [data-line="trunk"] { --c: var(--on-night); }
 .map [data-line="academic"] { --c: #8d939c; }
 
-/* Each line is a bold colour on a dark outline, so it stands out from the town. */
+/* Each line is a bold color on a dark outline, so it stands out from the town. */
 .route, .route__glow { fill: none; stroke-linecap: round; stroke-linejoin: miter; stroke: var(--c); }
 .route__glow { stroke-linejoin: round; }
 .route { stroke-width: 8; }
@@ -77,7 +77,7 @@
 .route, .route__glow { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease) both; animation-delay: var(--d, 0ms); transition: opacity var(--t-mid) var(--ease), stroke-width var(--t-mid) var(--ease); }
 /* Hidden until its turn so round caps don't show as dots before the line draws. */
 @keyframes draw { from { stroke-dashoffset: 1; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; visibility: visible; } }
-/* Trains: two white cars with a stripe in the line's colour. */
+/* Trains: two white cars with a stripe in the line's color. */
 .train { opacity: 0; animation: fade-in 600ms var(--ease) 1.6s forwards; transition: opacity var(--t-mid) var(--ease); }
 .train__car { fill: #fbfbfd; stroke: #1f2430; stroke-width: 1.5; }
 .train__band { fill: var(--c); }
@@ -191,10 +191,19 @@
 .plan__leg .bullet[data-line="trunk"] { --c: var(--on-night); --on: var(--night); }
 .plan__change { font-weight: 700; font-size: var(--fs-caption); color: var(--on-night-2); padding: 0 var(--s2); border: 1px dashed var(--night-rule); border-radius: var(--r-pill); }
 .plan__n { color: var(--on-night-2); }
+/* Wide screens: the planner sits under the map and its key, as one row, so it never covers stations. */
 @media (min-width: 1101px) {
-  .plan__form { position: absolute; z-index: 2; top: var(--s5); left: var(--s5); width: 17rem; }
-  .plan__steps { position: absolute; z-index: 2; left: var(--s5); right: var(--s5); bottom: var(--s4); width: fit-content; }
-  .netmap:has(.plan.has-trip) .netmap__caption { display: none; }
+  .netmap { display: flex; flex-direction: column; }
+  .netmap .map, .netmap .map3d { order: 1; flex: none; }
+  .netmap .map { height: calc(100svh - var(--topbar-h)); } /* the first screen stays all map; the key and planner sit just below */
+  .netmap__caption { order: 2; position: static; padding: var(--s3) var(--s5) var(--s4); }
+  .plan { order: 3; margin: 0 var(--s5) var(--s6); }
+  .plan__form { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--s5); }
+  .plan__head { grid-column: 1; gap: var(--s3); }
+  .plan__fields { grid-template-columns: 1fr auto 1fr; column-gap: var(--s4); } /* From, swap, To */
+  .plan__field, .plan__swap { grid-column: auto; grid-row: auto; }
+  .plan__status { grid-column: 1 / -1; }
+  .plan__steps { margin-top: var(--s3); }
 }
 .map:not(.is-journey) .journey { display: none; }
 .map .journey .route { stroke-width: 10; }
