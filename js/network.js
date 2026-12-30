@@ -11,6 +11,11 @@ export const lineLabel = (id) => (id === "trunk" ? "Trunk line" : `${lineInfo(id
 export const seqs = { ...routes, trunk: trunk.stops };
 export const pt = (stop) => (Array.isArray(stop) ? stop : [byId[stop].map.x, byId[stop].map.y]);
 export const stationsOn = (id) => [...new Set(seqs[id].filter((x) => typeof x === "string"))]; // a circle line lists its first stop twice
+// The stops before and after a project on its main line.
+export function neighbours(p) {
+  const order = routes[p.lines[0]].filter((x) => typeof x === "string"), i = order.indexOf(p.id);
+  return { prev: byId[order[i - 1]], next: byId[order[i + 1]] };
+}
 export const isCircle = (id) => seqs[id][0] === seqs[id].at(-1);
 export const linesAt = (pid) => allLines.map((l) => l.id).filter((id) => stationsOn(id).includes(pid));
 

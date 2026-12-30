@@ -2,7 +2,8 @@
 import { h, icon, bullet } from "./dom.js";
 import { onEnter, paused } from "./motion.js";
 import { projects } from "./data/projects.js";
-import { lines, routes } from "./data/profile.js";
+import { lines } from "./data/profile.js";
+import { neighbours } from "./network.js";
 
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 const lineName = (id) => lines.find((l) => l.id === id).name;
@@ -22,12 +23,6 @@ function countUp(el, value) {
     };
     requestAnimationFrame(step);
   }, 0.6);
-}
-
-function neighbours(p) {
-  const order = routes[p.lines[0]].filter((x) => typeof x === "string");
-  const i = order.indexOf(p.id);
-  return { prev: byId[order[i - 1]], next: byId[order[i + 1]] };
 }
 
 // Copies the address of the project's plain page (p/<id>/), which has its own link preview. If copying is blocked, opens it.
