@@ -302,6 +302,7 @@ export const projects = [
     ],
     stack: ["Python", "scikit-learn", "nflverse", "GitHub Actions", "GitHub Pages"],
     repo: "https://github.com/vsntll/xSnap",
+    site: "https://vsntll.github.io/xSnap/",
     map: { x: 600, y: 640, label: [0, 32, "middle"] },
   },
   {
