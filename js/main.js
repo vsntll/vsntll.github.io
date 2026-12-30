@@ -20,6 +20,7 @@ const homeTitle = document.title;
 // ---------- Static content ----------
 $("name").append(...profile.name.split(" ").map((w) => h("span", {}, w)));
 $("tagline").textContent = profile.tagline;
+$("avail").append(h("b", {}, profile.seeking), h("br"), profile.location);
 $("bio").append(...profile.bio.map((t) => h("p", {}, t)));
 $("hint").textContent = "Point at a line to trace it. Every station opens its project.";
 
