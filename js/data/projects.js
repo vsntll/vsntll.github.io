@@ -31,6 +31,7 @@ export const projects = [
     trunk: true,
     when: "Jun – Dec 2026",
     start: "2026-06",
+    role: "Solo project",
     stat: { value: "9", label: "Renode tests in CI" },
     summary:
       "Bare-metal C firmware for an ARM Cortex-M4 that frames sensor data into authenticated binary telemetry and streams it to the ground.",
@@ -79,6 +80,7 @@ export const projects = [
     trunk: true,
     when: "Nov – Dec 2026",
     start: "2026-11",
+    role: "Solo project",
     stat: { value: "~5 s", label: "injected fault to alert" },
     summary:
       "A Spring Boot service that ingests the gateway's frames over TCP, verifies them, decodes them, raises limit alerts and serves it all over a REST API.",
@@ -128,6 +130,7 @@ export const projects = [
     trunk: true,
     when: "Jul – Aug 2026",
     start: "2026-07",
+    role: "Solo project",
     stat: { value: "83.4°", label: "phase margin" },
     summary:
       "Model-based design of a gas-turbine speed governor: requirements to Simulink to a C port, with a PID controller compared against a reinforcement-learning policy.",
@@ -176,6 +179,7 @@ export const projects = [
     lines: ["embedded"],
     when: "Feb – Jul 2026",
     start: "2026-02",
+    role: "Solo project",
     stat: { value: "35%", label: "UDP loss, full delivery" },
     summary:
       "A preemptive RTOS kernel written from scratch: priority-based in the host build, with the context-switch core ported to Cortex-M4 assembly and a ROS 2 client layer on top.",
@@ -224,6 +228,7 @@ export const projects = [
     lines: ["ml", "software"],
     when: "Sep – Dec 2026",
     start: "2026-09",
+    role: "Solo project",
     stat: { value: "0.974", label: "log-loss vs book 0.971" },
     summary:
       "Machine-learning pipeline for football: player market values and match outcomes, refreshed automatically and published as a live site.",
@@ -271,6 +276,7 @@ export const projects = [
     lines: ["ml", "software"],
     when: "Nov 2026",
     start: "2026-11",
+    role: "Solo project",
     stat: { value: "0.626", label: "log-loss vs Elo 0.636" },
     summary:
       "NFL game-outcome model built on team Elo, recent EPA form and the starting quarterback, scored against the closing line.",
@@ -409,6 +415,7 @@ export const projects = [
     lines: ["software", "embedded"],
     when: "Jul 2026",
     start: "2026-07",
+    role: "Solo project",
     stat: { value: "5", label: "separately testable classes" },
     summary:
       "A Linux camera application in C++ and Qt Widgets: capture, process, record and stream video from V4L2 devices.",
@@ -449,6 +456,7 @@ export const projects = [
     lines: ["software"],
     when: "Nov – Dec 2025",
     start: "2025-11",
+    role: "Solo project",
     stat: { value: "3", label: "image sets benchmarked" },
     summary:
       "Wavelet and fractal image codecs with the math implemented by hand, measured on standard image sets and accelerated on the GPU.",
@@ -488,6 +496,7 @@ export const projects = [
     lines: ["software"],
     when: "Sep 2026",
     start: "2026-09",
+    role: "Solo project",
     stat: { value: "26×", label: "realtime FM receive" },
     summary:
       "GPU-accelerated software-defined radio signal processing from scratch: spectral analysis, filter design and modulation, with GNU Radio flowgraphs.",
@@ -530,6 +539,7 @@ export const projects = [
     lines: ["software"],
     when: "Sep 2026",
     start: "2026-09",
+    role: "Solo project",
     stat: { value: "2", label: "scopes checked per route" },
     summary:
       "A REST service that logs physical access events (badge swipes, door opens), secured with Auth0 and tested end to end.",
@@ -570,6 +580,7 @@ export const projects = [
     lines: ["software"],
     when: "Sep 2026",
     start: "2026-09",
+    role: "Solo project",
     stat: { value: "3", label: "subcommands, one pipeline" },
     summary:
       "A command-line tool that generates synthetic hardware telemetry or imports real datasets, then runs one statistics pipeline over either.",
@@ -604,6 +615,7 @@ export const projects = [
     lines: ["software"],
     when: "Dec 2026",
     start: "2026-12",
+    role: "Solo project",
     stat: { value: "0", label: "backend servers, PKCE only" },
     summary:
       "An iPod Classic-style Spotify player in the browser, where the click wheel is the entire interface.",
@@ -637,6 +649,7 @@ export const projects = [
     lines: ["software"],
     when: "Dec 2026",
     start: "2026-12",
+    role: "Solo project",
     stat: { value: "OCR", label: "stream overlay" },
     summary:
       "Reads the now-playing overlay from a stream recording with OCR and turns it into a Spotify playlist.",
@@ -666,6 +679,7 @@ export const projects = [
     lines: ["academic"],
     when: "Feb – Mar 2025",
     start: "2025-02",
+    role: "Solo project",
     stat: { value: "14", label: "segregated free lists" },
     summary: "malloc, free, realloc and calloc for x86-64 Linux.",
     overview: [
@@ -690,6 +704,7 @@ export const projects = [
     lines: ["academic"],
     when: "Apr – May 2025",
     start: "2025-04",
+    role: "Solo project",
     stat: { value: "18", label: "design parameters" },
     summary:
       "Heuristic design-space exploration of an out-of-order CPU on SimpleScalar benchmarks.",
@@ -718,6 +733,7 @@ export const projects = [
     lines: ["academic", "hardware"],
     when: "Oct – Dec 2024",
     start: "2024-10",
+    role: "Solo project",
     stat: { value: "5", label: "stage MIPS-style" },
     summary: "A 5-stage pipelined MIPS-style datapath in Verilog.",
     overview: [
