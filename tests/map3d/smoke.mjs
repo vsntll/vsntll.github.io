@@ -178,8 +178,8 @@ await check("link previews have a title, description and an image that loads", a
   await page.goto(base);
   const og = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll("meta[property^='og:'], meta[name^='twitter:']")].map((m) => [m.getAttribute("property") || m.getAttribute("name"), m.content])));
   for (const k of ["og:title", "og:description", "og:image", "og:url", "twitter:card"]) assert.ok(og[k], `missing ${k}`);
-  assert.match(og["og:image"], /^https:\/\/vsntll\.github\.io\/Portfolio\/.+\.png$/);
-  const local = base + og["og:image"].replace("https://vsntll.github.io/Portfolio/", "");
+  assert.match(og["og:image"], /^https:\/\/vsntll\.github\.io\/.+\.png$/);
+  const local = base + og["og:image"].replace("https://vsntll.github.io/", "");
   const r = await page.request.get(local);
   assert.equal(r.status(), 200, "preview image missing");
 });
