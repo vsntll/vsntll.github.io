@@ -214,6 +214,39 @@ await check("nothing 3D loads before the toggle, and the 3D view fetches under 5
   console.log(`  3D view fetched ${(bytes / 1048576).toFixed(2)} MB (decoded)`);
 });
 
+await check("at tablet widths the map stays inside its box and off the legend", async (page) => {
+  for (const width of [768, 1040]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(base);
+    await page.waitForTimeout(1200);
+    const r = await page.evaluate(() => {
+      const last = [...document.querySelectorAll(".legend__count")].at(-1), q = last.getBoundingClientRect();
+      scrollTo(0, q.top + scrollY - 300);
+      const b = last.getBoundingClientRect();
+      return { clip: getComputedStyle(document.querySelector(".map")).overflow, top: last.contains(document.elementFromPoint(b.left + 5, b.top + b.height / 2)) };
+    });
+    assert.deepEqual(r, { clip: "hidden", top: true }, `at ${width}px`);
+  }
+});
+
+await check("on a short laptop the whole line list shows without scrolling", async (page) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto(base);
+  await page.waitForSelector(".legend__line");
+  await page.evaluate(() => document.fonts.ready);
+  const bottom = await page.evaluate(() => document.querySelector(".legend__lines").getBoundingClientRect().bottom);
+  assert.ok(bottom <= 768, `list ends at ${bottom}px`);
+});
+
+await check("project pictures load on the project page and on its shareable page", async (page, errors) => {
+  for (const path of ["#/p/sorting-cell", "#/p/nittany-motorsports", "p/sorting-cell/", "p/nittany-motorsports/", "p/ground-station/"]) {
+    await page.goto(base + path);
+    await page.waitForSelector(".pp__shots img");
+    await page.waitForFunction(() => [...document.querySelectorAll(".pp__shots img")].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 5000 });
+  }
+  assert.deepEqual(errors, []);
+});
+
 server.close();
 for (const r of results) console.log(r.join("  "));
 process.exit(results.every((r) => r[0] === "ok") ? 0 : 1);
