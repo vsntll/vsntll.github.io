@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nittany Motorsports FSAE · Avie Vasantlal</title>
+  <meta name="description" content="Embedded systems intern on Penn State's Formula SAE electrical team: control PCB, CAN firmware and power distribution for the car.">
+  <link rel="canonical" href="https://vsntll.github.io/p/nittany-motorsports/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/nittany-motorsports/">
+  <meta property="og:title" content="Nittany Motorsports FSAE · Avie Vasantlal">
+  <meta property="og:description" content="Embedded systems intern on Penn State's Formula SAE electrical team: control PCB, CAN firmware and power distribution for the car.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/projects/nittany-board.jpg">
+  <meta property="og:image:alt" content="Green circuit board seen from above: an STM32 at center left, a marked high-voltage section separated from the low-voltage side at the top, and a power module at the lower right.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="hardware">
+    <header class="sign" data-line="hardware"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">Nittany Motorsports FSAE</h1>
+      <p class="sign__summary">Embedded systems intern on Penn State's Formula SAE electrical team: control PCB, CAN firmware and power distribution for the car.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Aug 2023 – May 2024</dd></div><div><dt>Role</dt><dd>Embedded Systems Engineer Intern</dd></div><div><dt>Team</dt><dd>Penn State Formula SAE electrical team</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/nittany-motorsports">Open on the map</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <div class="pp__shots"><figure><img src="../../assets/projects/nittany-board.jpg" width="1600" height="900" alt="Green circuit board seen from above: an STM32 at center left, a marked high-voltage section separated from the low-voltage side at the top, and a power module at the lower right."><figcaption>The control board, partly assembled. The isolated high-voltage section is at the top left.</figcaption></figure></div>
+      <section class="pp__overview"><p>The first station on the map. I designed a 4-layer mixed-signal control board around an STM32 for the team's car, wrote the firmware for a two-node CAN network, and did the power distribution and harness design that the board plugs into.</p><p>The best lesson was a failure: optocouplers kept dying, and the cause was the isolation design itself. Adding an isolated DC-DC converter for the high-voltage side fixed it, and the car passed FSAE electrical tech inspection.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Control PCB in KiCad: signal / ground / power / signal stackup, analog traces kept clear of the buck's switching node.</li><li>CAN message list for steering angle, wheel speed and brake pressure; wheel speed by interrupt pulse counting.</li><li>Wire and fuse sizing from ampacity tables with derating, voltage-drop calculations, shutdown circuit and E-stop.</li><li>Power distribution, wiring and harness diagrams in RapidHarness.</li></ul></section>
+      <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>Staged bring-up: power-off short checks, current-limited supply, rails verified, then flash.</li><li>CAN frames verified with a logic analyzer; noise and grounding debugged with a scope.</li><li>Tested across operating temperature and measured board current draw.</li><li>DFMEA ranked by RPN; design reviews presented to team leads and sponsors.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">4</dt><dd>layer mixed-signal control PCB</dd></div><div class="pp__result"><dt class="pp__value">2</dt><dd>node CAN network, firmware in C</dd></div><div class="pp__result"><dt class="pp__value">Pass</dt><dd>FSAE electrical tech inspection</dd></div></dl></section>
+      <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>Team car; no public repository.</p></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>KiCad</li><li>STM32</li><li>C</li><li>CAN</li><li>RapidHarness</li><li>Oscilloscope</li><li>Logic analyzer</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>

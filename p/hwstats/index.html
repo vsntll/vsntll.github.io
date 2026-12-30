@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hwstats · Avie Vasantlal</title>
+  <meta name="description" content="A command-line tool that generates synthetic hardware telemetry or imports real datasets, then runs one statistics pipeline over either.">
+  <link rel="canonical" href="https://vsntll.github.io/p/hwstats/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/hwstats/">
+  <meta property="og:title" content="hwstats · Avie Vasantlal">
+  <meta property="og:description" content="A command-line tool that generates synthetic hardware telemetry or imports real datasets, then runs one statistics pipeline over either.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/og.png">
+  <meta property="og:image:alt" content="Avie Vasantlal's projects drawn as a transit map over a small town.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="software">
+    <header class="sign" data-line="software"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">hwstats</h1>
+      <p class="sign__summary">A command-line tool that generates synthetic hardware telemetry or imports real datasets, then runs one statistics pipeline over either.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Sep 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/hwstats">Open on the map</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <section class="pp__overview"><p>One analysis pipeline, two kinds of input. The generator simulates CPU, memory, disk and temperature with a daily work cycle, a slow memory leak reset by reboots and injected anomalies with ground truth; the importer maps any real dataset onto the same schema with a JSON config.</p><p>The analyzer writes a markdown report with summaries, correlations and trends.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Synthetic telemetry with correlated disk I/O and temperature and labeled anomalies.</li><li>Schema-mapped import for time-series and cross-sectional data.</li><li>CMake build that fetches its dependencies; Catch2 tests for every module.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">3</dt><dd>subcommands: generate, import, analyze</dd></div></dl></section>
+      <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>No public repository yet.</p></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>C++17</li><li>CMake</li><li>Catch2</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLC Training Cell (Capstone) · Avie Vasantlal</title>
+  <meta name="description" content="Senior capstone for Penn State's industrial engineering department: a low-cost tabletop cell that sorts colored parts, built to teach PLC programming.">
+  <link rel="canonical" href="https://vsntll.github.io/p/sorting-cell/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/sorting-cell/">
+  <meta property="og:title" content="PLC Training Cell (Capstone) · Avie Vasantlal">
+  <meta property="og:description" content="Senior capstone for Penn State's industrial engineering department: a low-cost tabletop cell that sorts colored parts, built to teach PLC programming.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/projects/sorting-cell.jpg">
+  <meta property="og:image:alt" content="The sorting cell on a workbench: a black 3D-printed conveyor with servo pushers, three chutes holding colored pucks, and the control board and power supplies behind it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="controls">
+    <header class="sign" data-line="controls"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">PLC Training Cell (Capstone)</h1>
+      <p class="sign__summary">Senior capstone for Penn State's industrial engineering department: a low-cost tabletop cell that sorts colored parts, built to teach PLC programming.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Jan – Apr 2026</dd></div><div><dt>Role</dt><dd>Owned the electrical subsystem and the color sensor; wrote most of the ESP32 firmware</dd></div><div><dt>Team</dt><dd>Six-person senior capstone</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/sorting-cell">Open on the map</a>
+        <a class="btn btn--on" href="https://github.com/varnikaa12/PSU-IME-1">Source on GitHub</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <div class="pp__shots"><figure><img src="../../assets/projects/sorting-cell.jpg" width="1127" height="845" alt="The sorting cell on a workbench: a black 3D-printed conveyor with servo pushers, three chutes holding colored pucks, and the control board and power supplies behind it."><figcaption>The assembled cell. The I/O board sits behind the chutes.</figcaption></figure><figure><img src="../../assets/projects/sorting-cell-board.jpg" width="1010" height="628" alt="3D render of the green I/O board, with terminal blocks along the bottom edge and sensor and servo connectors along the top."><figcaption>Render of the beta I/O board.</figcaption></figure></div>
+      <section class="pp__overview"><p>The department wanted an open-source, mostly 3D-printed cell that a new automation course could build for around $100 a unit and program in ladder logic. The team delivered a cell that singulates colored cylinders, identifies them with a camera and sorts them.</p><p>My side was the electrical subsystem, most of the ESP32 firmware and the color sensor: the 24 V power budget, fuse and wire sizing, the control and I/O boards in KiCad, hand-built cabling and point-by-point I/O checkout, plus a Random Forest that classifies color and reports to the PLC over Modbus TCP.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Control and I/O boards in KiCad with optocoupler-isolated I/O, isolated grounds and 24, 12, 5 and 3.3 V rails.</li><li>Color sensor in Python: Random Forest on BGR and HSV features, trained partly on generated data, with a live overlay.</li><li>Modbus TCP link between the vision PC or Revolution Pi and the PLC.</li><li>Most of the ESP32 firmware, in C++ under FreeRTOS: separate tasks sharing data through queues and mutexes, ADC and GPIO interrupts, and PWM speed control for the DC motor.</li><li>I/O list, schematics, BOM, sequence of operations and lab guides for the course.</li></ul></section>
+      <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>The sort sequence runs as a state machine in CODESYS on a Revolution Pi; a ProtoTwin digital twin mirrors the cell.</li><li>The vision pipeline auto-starts under systemd on the Revolution Pi with a static IP for Modbus.</li><li>Design review held with the faculty client; an out-of-stock part was swapped for an alternate to keep the BOM down.</li><li>Modeled the 24 V power stage in SPICE; schematic and layout work in KiCad and Altium.</li><li>Hand-soldered 0603 parts and ICs, and hand-crimped the cabling.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">4</dt><dd>PCB revisions to a JLCPCB-ready board</dd></div><div class="pp__result"><dt class="pp__value">7</dt><dd>optocouplers isolating the I/O</dd></div><div class="pp__result"><dt class="pp__value">$500</dt><dd>hard cap per unit (target $100)</dd></div></dl></section>
+      <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>Six-person team project; the ESP32 firmware is not in the team repository. Not commissioned on site.</p></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>KiCad</li><li>Altium</li><li>SPICE</li><li>Python</li><li>scikit-learn</li><li>OpenCV</li><li>Modbus TCP</li><li>ESP32</li><li>C++</li><li>FreeRTOS</li><li>CODESYS</li><li>Revolution Pi</li><li>ProtoTwin</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qt Embedded Camera Viewer · Avie Vasantlal</title>
+  <meta name="description" content="A Linux camera application in C++ and Qt Widgets: capture, process, record and stream video from V4L2 devices.">
+  <link rel="canonical" href="https://vsntll.github.io/p/qt-camera-viewer/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/qt-camera-viewer/">
+  <meta property="og:title" content="Qt Embedded Camera Viewer · Avie Vasantlal">
+  <meta property="og:description" content="A Linux camera application in C++ and Qt Widgets: capture, process, record and stream video from V4L2 devices.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/og.png">
+  <meta property="og:image:alt" content="Avie Vasantlal's projects drawn as a transit map over a small town.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="software">
+    <header class="sign" data-line="software"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">Qt Embedded Camera Viewer</h1>
+      <p class="sign__summary">A Linux camera application in C++ and Qt Widgets: capture, process, record and stream video from V4L2 devices.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Jul 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/qt-camera-viewer">Open on the map</a>
+        <a class="btn btn--on" href="https://github.com/vsntll/QT-Embedded-Camera-Viewer">Source on GitHub</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <section class="pp__overview"><p>A desktop and embedded-Linux camera app with the layers kept apart: capture on its own thread straight from V4L2 with memory-mapped buffers, image processing in OpenCV, and a Qt Widgets UI on top, each testable on its own.</p><p>It enumerates each camera's controls at runtime into a JSON device profile, records MP4, stitches panoramas, and streams length-prefixed JPEG frames over TCP to a Python receiver.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>V4L2Capture on a QThread with mmap streaming, MJPEG decode and multi-device support.</li><li>Brightness, contrast, sharpening and panorama stitching with cv::Stitcher.</li><li>MP4 recording and a network streamer with a Python client.</li><li>CTest unit tests in CI and a systemd unit for running on an embedded box.</li></ul></section>
+      <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>Camera controls enumerated with VIDIOC_QUERYCTRL into a JSON device profile.</li><li>Architecture notes in docs/ARCHITECTURE.md; smoke test script for the stream.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">5</dt><dd>separately testable classes</dd></div><div class="pp__result"><dt class="pp__value">TCP</dt><dd>length-prefixed JPEG streaming</dd></div></dl></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>C++</li><li>Qt Widgets</li><li>OpenCV</li><li>V4L2</li><li>CMake</li><li>CTest</li><li>systemd</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>

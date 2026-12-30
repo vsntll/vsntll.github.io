@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ground Station Telemetry Service · Avie Vasantlal</title>
+  <meta name="description" content="A Spring Boot service that ingests the gateway's frames over TCP, verifies them, decodes them, raises limit alerts and serves it all over a REST API.">
+  <link rel="canonical" href="https://vsntll.github.io/p/ground-station/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/ground-station/">
+  <meta property="og:title" content="Ground Station Telemetry Service · Avie Vasantlal">
+  <meta property="og:description" content="A Spring Boot service that ingests the gateway's frames over TCP, verifies them, decodes them, raises limit alerts and serves it all over a REST API.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/projects/ground-station-rancher.png">
+  <meta property="og:image:alt" content="Rancher dashboard for the ground-station namespace, showing every resource active and no warnings or errors.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="software">
+    <header class="sign" data-line="software"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">Ground Station Telemetry Service</h1>
+      <p class="sign__summary">A Spring Boot service that ingests the gateway's frames over TCP, verifies them, decodes them, raises limit alerts and serves it all over a REST API.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Nov – Dec 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/ground-station">Open on the map</a>
+        <a class="btn btn--on" href="https://github.com/vsntll/ground-station-service">Source on GitHub</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <div class="pp__shots"><figure><img src="../../assets/projects/ground-station-rancher.png" width="1440" height="760" alt="Rancher dashboard for the ground-station namespace, showing every resource active and no warnings or errors."><figcaption>The ground-station namespace in Rancher, running on AWS.</figcaption></figure></div>
+      <section class="pp__overview"><p>The ground end of the trunk line. One TCP connection to the gateway is one pass. Every frame is checked three ways (CRC, HMAC, replay) before anything is stored, and rejects are counted by reason so an attack shows up as a metric, not a mystery.</p><p>Decoded SENSOR values run through a limit checker with a three-sample debounce, so an injected overspeed raises an alert within about five seconds and clears itself on recovery. The whole system comes up locally with docker compose, and it was deployed to AWS with Ansible, k3s and Rancher.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Frame parser ported from the firmware's C state machine; CRC-16, HMAC and a replay guard on the 14-bit CCSDS sequence count.</li><li>Decoder registry keyed by message type (PING, STATUS, SPI_DATA, ERROR, SENSOR) over sealed Java records.</li><li>Limit checker for shaft speed, setpoint error, exhaust temperature and fuel valve, configured in application.yml.</li><li>REST endpoints for latest telemetry, filtered history, passes and alerts, with OpenAPI docs.</li><li>Ansible roles for k3s, Rancher and the app; Kubernetes manifests with a Postgres StatefulSet and an ingress.</li></ul></section>
+      <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>Java 21, Spring Boot, Spring Data JPA, Flyway migrations, Actuator metrics (gateway.frames.rejected by reason).</li><li>Decoder test vectors are checked against the C log parser, so both ends agree byte for byte.</li><li>An integration test runs real PostgreSQL through Testcontainers against a fake gateway bridge.</li><li>CI runs ./mvnw verify and publishes a non-root image with a HEALTHCHECK to ghcr.io.</li><li>Ran on one m7i-flex.large inside $100 of AWS credits with a $25 budget alert.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">4</dt><dd>workloads active in Rancher on AWS</dd></div><div class="pp__result"><dt class="pp__value">0</dt><dd>changes on a second Ansible run</dd></div><div class="pp__result"><dt class="pp__value">~5 s</dt><dd>from injected fault to alert</dd></div></dl></section>
+      <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>The replay window resets on reconnect; that limit is written down in the code.</p></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>Java 21</li><li>Spring Boot</li><li>PostgreSQL</li><li>Flyway</li><li>REST</li><li>Testcontainers</li><li>Docker</li><li>k3s</li><li>Rancher</li><li>Ansible</li><li>AWS</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sdrlab · Avie Vasantlal</title>
+  <meta name="description" content="GPU-accelerated software-defined radio signal processing from scratch: spectral analysis, filter design and modulation, with GNU Radio flowgraphs.">
+  <link rel="canonical" href="https://vsntll.github.io/p/sdrlab/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/sdrlab/">
+  <meta property="og:title" content="sdrlab · Avie Vasantlal">
+  <meta property="og:description" content="GPU-accelerated software-defined radio signal processing from scratch: spectral analysis, filter design and modulation, with GNU Radio flowgraphs.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/og.png">
+  <meta property="og:image:alt" content="Avie Vasantlal's projects drawn as a transit map over a small town.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="software">
+    <header class="sign" data-line="software"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">sdrlab</h1>
+      <p class="sign__summary">GPU-accelerated software-defined radio signal processing from scratch: spectral analysis, filter design and modulation, with GNU Radio flowgraphs.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Sep 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/sdrlab">Open on the map</a>
+        <a class="btn btn--on" href="https://github.com/vsntll/sdrlab">Source on GitHub</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <section class="pp__overview"><p>A small signal-processing library written from scratch rather than borrowed: spectral estimation, FIR and IIR filter design, and AM and FM modulation and demodulation, all behind one backend switch that runs on NumPy or on the GPU through CuPy.</p><p>The FM receiver recovers clean audio at about 17 dB SNR and runs about 26 times faster than real time on the GPU. Real GNU Radio flowgraphs sit alongside, including one generated and validated from Python.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Periodogram, Welch and spectrogram estimators.</li><li>FIR filters by window and Parks-McClellan; Butterworth, Chebyshev and elliptic IIR.</li><li>FM and AM demodulation with quadrature demod and de-emphasis.</li><li>GNU Radio flowgraphs, including a CuPy power-spectrum block.</li></ul></section>
+      <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>One environment variable forces the CPU path, so every result can be checked on both backends.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">26×</dt><dd>realtime FM receive on the GPU</dd></div><div class="pp__result"><dt class="pp__value">17 dB</dt><dd>SNR where audio is recovered</dd></div><div class="pp__result"><dt class="pp__value">9/9</dt><dd>self-test pipelines passing on CPU and GPU</dd></div></dl></section>
+      <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>Synthetic signal sources; no radio hardware.</p></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>Python</li><li>NumPy</li><li>SciPy</li><li>CuPy</li><li>GNU Radio</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>

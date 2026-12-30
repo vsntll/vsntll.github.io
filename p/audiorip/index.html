@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>audiorip · Avie Vasantlal</title>
+  <meta name="description" content="Reads the now-playing overlay from a stream recording with OCR and turns it into a Spotify playlist.">
+  <link rel="canonical" href="https://vsntll.github.io/p/audiorip/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/audiorip/">
+  <meta property="og:title" content="audiorip · Avie Vasantlal">
+  <meta property="og:description" content="Reads the now-playing overlay from a stream recording with OCR and turns it into a Spotify playlist.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/og.png">
+  <meta property="og:image:alt" content="Avie Vasantlal's projects drawn as a transit map over a small town.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="software">
+    <header class="sign" data-line="software"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">audiorip</h1>
+      <p class="sign__summary">Reads the now-playing overlay from a stream recording with OCR and turns it into a Spotify playlist.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Dec 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/audiorip">Open on the map</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <section class="pp__overview"><p>Downloads a stream recording, crops the now-playing overlay, runs OCR on normal and inverted frames, fuzzy-dedupes the titles and builds a Spotify playlist from them.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Overlay crop with a preview mode to tune the box, OCR on both polarities, and fuzzy de-duplication.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>Work in progress; the crop box is still being tuned.</p></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>Python</li><li>OpenCV</li><li>Tesseract</li><li>yt-dlp</li><li>Spotify API</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>

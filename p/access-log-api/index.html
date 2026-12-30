@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access Log API · Avie Vasantlal</title>
+  <meta name="description" content="A REST service that logs physical access events (badge swipes, door opens), secured with Auth0 and tested end to end.">
+  <link rel="canonical" href="https://vsntll.github.io/p/access-log-api/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/access-log-api/">
+  <meta property="og:title" content="Access Log API · Avie Vasantlal">
+  <meta property="og:description" content="A REST service that logs physical access events (badge swipes, door opens), secured with Auth0 and tested end to end.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/og.png">
+  <meta property="og:image:alt" content="Avie Vasantlal's projects drawn as a transit map over a small town.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="software">
+    <header class="sign" data-line="software"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">Access Log API</h1>
+      <p class="sign__summary">A REST service that logs physical access events (badge swipes, door opens), secured with Auth0 and tested end to end.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Sep 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/access-log-api">Open on the map</a>
+        <a class="btn btn--on" href="https://github.com/vsntll/Access-Log-API">Source on GitHub</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <section class="pp__overview"><p>A small, careful API for door and badge events. Reads are open; writes need a token carrying the right scope, so a client allowed to record events cannot also delete doors.</p><p>Input is validated at the edge, queries are parameterized with no ORM, and the whole thing is tested twice: unit tests for the logic and Playwright end-to-end tests against the running API.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Express and TypeScript over PostgreSQL with doors and access_events tables.</li><li>Auth0 JWT verification with per-scope permissions; rate limiting and structured logging.</li><li>Filtered, paginated event queries by door, subject and ISO 8601 time range.</li><li>Docker Compose, Vitest unit tests, Playwright API tests and CI.</li></ul></section>
+      <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>The app is split from the server entry point so tests load it without opening a port.</li><li>Errors are explicit: 400 with details, 401 for a bad token, 403 for a missing scope.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">2</dt><dd>scopes checked per route</dd></div><div class="pp__result"><dt class="pp__value">200</dt><dd>max page size, with filters by door, subject and time</dd></div></dl></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>TypeScript</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Zod</li><li>Auth0</li><li>Docker</li><li>Playwright</li><li>Vitest</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>

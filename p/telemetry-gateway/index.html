@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embedded Telemetry Gateway · Avie Vasantlal</title>
+  <meta name="description" content="Bare-metal C firmware for an ARM Cortex-M4 that frames sensor data into authenticated binary telemetry and streams it to the ground.">
+  <link rel="canonical" href="https://vsntll.github.io/p/telemetry-gateway/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/telemetry-gateway/">
+  <meta property="og:title" content="Embedded Telemetry Gateway · Avie Vasantlal">
+  <meta property="og:description" content="Bare-metal C firmware for an ARM Cortex-M4 that frames sensor data into authenticated binary telemetry and streams it to the ground.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/og.png">
+  <meta property="og:image:alt" content="Avie Vasantlal's projects drawn as a transit map over a small town.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="embedded">
+    <header class="sign" data-line="embedded"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">Embedded Telemetry Gateway</h1>
+      <p class="sign__summary">Bare-metal C firmware for an ARM Cortex-M4 that frames sensor data into authenticated binary telemetry and streams it to the ground.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Jun – Dec 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/telemetry-gateway">Open on the map</a>
+        <a class="btn btn--on" href="https://github.com/vsntll/Embedded-Telemetry-Gateway">Source on GitHub</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <section class="pp__overview"><p>The middle of the trunk line. The firmware runs on an emulated Cortex-M4 in Renode and speaks two serial ports: a human shell on USART1 and binary telemetry on USART2. Every frame carries a CCSDS primary header, a truncated HMAC-SHA256 tag and a CRC-16, so the ground side can tell a corrupted frame from a forged one.</p><p>It also carries the gas-turbine governor model on board. The model steps every 100 ms and the gateway reports shaft speed, exhaust temperature, fuel valve position and fault flags once a second, which is what the ground station alarms on.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Frame format v2: 6-byte CCSDS primary header, 0–64 data bytes, HMAC-SHA256 truncated to 16 bytes, table-driven CRC-16-CCITT.</li><li>UART shell: help, status, read_spi, dump_stats, send_frame, sensor, and inject overspeed / overtemp / off.</li><li>Polled SPI driver talking to a simulated NOR flash, checking the JEDEC ID handshake (RDID 0x9F).</li><li>Host tools in C: a POSIX TCP bridge, a client and a log parser, packaged as a multi-stage Docker image.</li><li>A forged-frame script that signs with the wrong key, to prove the ground side rejects it.</li></ul></section>
+      <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>Firmware modules: uart, spi, shell, telemetry, packet, ring_buffer, crc16, sha256, sensor; about 1,800 lines.</li><li>Frame types: PING, STATUS, SPI_DATA, ERROR and SENSOR.</li><li>CI builds in debian:bookworm-slim with -Wall -Wextra -Werror, runs renode-test, then pushes the Renode and bridge images to ghcr.io.</li><li>Renode's CPU is throttled to near real time so timing in the shell matches what a board would do.</li><li>The HMAC key is a build flag; the default is a documented demo key.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">9</dt><dd>Robot Framework tests run in Renode on every push</dd></div><div class="pp__result"><dt class="pp__value">27–91</dt><dd>bytes per v2 frame</dd></div><div class="pp__result"><dt class="pp__value">1 s</dt><dd>SENSOR frame interval</dd></div></dl></section>
+      <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>Runs in Renode emulation, not on a physical board. SHA-256 core adapted from public-domain code, credited in the repo.</p></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>C</li><li>Cortex-M4</li><li>Renode</li><li>Robot Framework</li><li>CCSDS</li><li>HMAC-SHA256</li><li>CRC-16</li><li>Docker</li><li>GitHub Actions</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>

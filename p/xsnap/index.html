@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>xSnap · Avie Vasantlal</title>
+  <meta name="description" content="NFL game-outcome model built on team Elo, recent EPA form and the starting quarterback, scored against the closing line.">
+  <link rel="canonical" href="https://vsntll.github.io/p/xsnap/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/xsnap/">
+  <meta property="og:title" content="xSnap · Avie Vasantlal">
+  <meta property="og:description" content="NFL game-outcome model built on team Elo, recent EPA form and the starting quarterback, scored against the closing line.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/og.png">
+  <meta property="og:image:alt" content="Avie Vasantlal's projects drawn as a transit map over a small town.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="ml">
+    <header class="sign" data-line="ml"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">xSnap</h1>
+      <p class="sign__summary">NFL game-outcome model built on team Elo, recent EPA form and the starting quarterback, scored against the closing line.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Nov 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/xsnap">Open on the map</a>
+        <a class="btn btn--on" href="https://github.com/vsntll/xSnap">Source on GitHub</a>
+        <a class="btn btn--on" href="https://vsntll.github.io/xSnap/">Live site</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <section class="pp__overview"><p>xValue's architecture carried over to the NFL. Team Elo, recent EPA form and who is starting at quarterback feed a ridge regression on the score margin, and everything is measured against the market's closing line, which is the hard benchmark.</p><p>It also grades players by season (rank, percentile, letter grade, WAR) and projects next-season value for quarterbacks and skill positions, published to a live picks page.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Data pulls with nflreadpy, a tuned Elo baseline and a backtest over 2015–2026.</li><li>Outcome model with a quarterback-change signal, where it beats Elo by the most.</li><li>Season grades for QB, RB, WR, TE, K and D/ST, and next-season value projections.</li><li>Append-only prediction ledger and a metrics regression gate against accepted numbers.</li></ul></section>
+      <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>Elo baseline tuned to k = 20 with 55 points of home advantage.</li><li>Brier 0.218 and margin MAE 10.05 against the market's 0.212 and 9.79.</li><li>One command updates data, retrains, runs tests and publishes after nflverse's nightly refresh.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">0.626</dt><dd>log-loss over 3,164 test games (Elo baseline 0.636, market 0.613)</dd></div><div class="pp__result"><dt class="pp__value">0.637</dt><dd>on 692 games with a quarterback change (Elo 0.657)</dd></div><div class="pp__result"><dt class="pp__value">11</dt><dd>test files in CI</dd></div></dl></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>Python</li><li>scikit-learn</li><li>nflverse</li><li>GitHub Actions</li><li>GitHub Pages</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>

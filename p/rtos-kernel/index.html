@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RTOS Kernel From Scratch · Avie Vasantlal</title>
+  <meta name="description" content="A preemptive RTOS kernel written from scratch: priority-based in the host build, with the context-switch core ported to Cortex-M4 assembly and a ROS 2 client layer on top.">
+  <link rel="canonical" href="https://vsntll.github.io/p/rtos-kernel/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://vsntll.github.io/p/rtos-kernel/">
+  <meta property="og:title" content="RTOS Kernel From Scratch · Avie Vasantlal">
+  <meta property="og:description" content="A preemptive RTOS kernel written from scratch: priority-based in the host build, with the context-switch core ported to Cortex-M4 assembly and a ROS 2 client layer on top.">
+  <meta property="og:image" content="https://vsntll.github.io/assets/og.png">
+  <meta property="og:image:alt" content="Avie Vasantlal's projects drawn as a transit map over a small town.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/map.css">
+  <link rel="stylesheet" href="../../css/sections.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <main data-line="embedded">
+    <header class="sign" data-line="embedded"><div class="sign__inner">
+      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <h1 class="sign__name">RTOS Kernel From Scratch</h1>
+      <p class="sign__summary">A preemptive RTOS kernel written from scratch: priority-based in the host build, with the context-switch core ported to Cortex-M4 assembly and a ROS 2 client layer on top.</p>
+      <dl class="sign__meta"><div><dt>When</dt><dd>Feb – Jul 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <div class="sign__links">
+        <a class="btn btn--on" href="../../#/p/rtos-kernel">Open on the map</a>
+        <a class="btn btn--on" href="https://github.com/vsntll/RTOS-Kernel-From-Scratch">Source on GitHub</a>
+      </div>
+    </div></header>
+    <div class="pp"><div class="pp__main">
+      <section class="pp__overview"><p>Most embedded engineers use an RTOS without writing a scheduler. This one starts from nothing: tasks, stacks, a timer-driven preemptive scheduler, mutexes with optional priority inheritance, semaphores and queues, all tested under AddressSanitizer and UBSan.</p><p>The context switch was then ported to Cortex-M4 assembly, and a Micro XRCE-DDS client was written from scratch on top, so the kernel can talk to an unmodified ROS 2 agent: publish, subscribe, services and actions, over a reliable stream that survives heavy packet loss.</p></section>
+      <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Host kernel on ucontext with SIGALRM preemption; the signal is blocked around voluntary switches to close a reentrancy window.</li><li>Mutexes with switchable priority inheritance, so one test shows the inversion and the fix.</li><li>Stack canaries checked on every dispatch and a poison pattern for high-water marks.</li><li>Cortex-M4 port: startup code, vector table, PendSV context switch, SysTick by direct register writes.</li><li>Micro XRCE-DDS client: CDR serialization, sessions, reliable streams, HMAC-SHA256 link with replay protection.</li></ul></section>
+      <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>Seven regression programs: fairness, preemption, priority inversion with tick bounds, stress, producer/consumer and sleep timing.</li><li>Three QEMU boards on one agent with no cross-node leakage; link-kill, bit-flip and crash faults surface on /rtos/diagnostics.</li><li>CDR output verified byte-exact against rclpy.</li><li>A published Twist drives a Gazebo diff-drive robot; a YOLOv8n node publishes live detections.</li><li>About 11,550 lines across the kernel, the ARM port, the XRCE client and the host tooling.</li></ul></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">35%</dt><dd>induced UDP loss with full delivery on the reliable stream</dd></div><div class="pp__result"><dt class="pp__value">6.5 ms</dt><dd>p50 round trip in QEMU (native micro-ROS: 0.91 ms)</dd></div><div class="pp__result"><dt class="pp__value">600</dt><dd>tasks in the stress test, in 30 waves</dd></div><div class="pp__result"><dt class="pp__value">227</dt><dd>commits, Feb to Jul 2026</dd></div></dl></section>
+      <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>Priority scheduling runs in the host build; the M4 port does round-robin context switching. Runs in QEMU.</p></section>
+      <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul><li>C</li><li>ARM assembly</li><li>Cortex-M4</li><li>QEMU</li><li>ROS 2</li><li>Micro XRCE-DDS</li><li>Gazebo</li><li>ASan / UBSan</li></ul></section>
+    </aside></div>
+  </main>
+</body>
+</html>
