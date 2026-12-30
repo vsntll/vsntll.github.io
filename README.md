@@ -25,7 +25,7 @@ Resume slot: put the PDF at `assets/resume.pdf` and the Resume buttons (top bar 
 - **Network map** (`js/map.js`): hover or tab to a station for a preview card (`js/preview.js`); every station opens its project.
 - **Journey planner** (`js/journey.js`, routing in `js/network.js`): pick two stations and the map draws the route leg by leg, with each change of line listed. Routes come from `routes` in `js/data/profile.js` plus the trunk, so a new project joins the planner once it is on a route.
 - **Line pages** (`#/line/<id>`, `js/line.js`): every station on a line in order, where to change, and the tools used. The legend and the line chips on project pages open them.
-- **Arrivals board and Service updates** (`js/arrivals.js`): ordered by `js/data/pushes.json`; the three newest commit subjects are shown word for word.
+- **Arrivals board and Service updates** (`js/arrivals.js`): ordered by `js/data/pushes.json`; the three newest hand-written commit subjects are shown word for word.
 - **Station strip** (`js/board.js`): "Now leaving / Now approaching" on every page change.
 - **Pocket map** (`css/print.css`): Ctrl+P, or the "Print a pocket map" button in the footer, prints the home page as a short résumé in ink on white.
 

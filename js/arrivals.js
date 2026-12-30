@@ -22,6 +22,8 @@ async function pushes() {
   return res.json();
 }
 
+const dayMonth = (d) => `${String(d.getDate()).padStart(2, "0")} ${MON[d.getMonth()]}`;
+
 function rowsFrom(pushed) {
   const now = Date.now();
   return projects.map((p) => {
@@ -29,7 +31,7 @@ function rowsFrom(pushed) {
     const at = typeof v === "string" ? v : v?.at; // older files held just the time
     if (at) {
       const d = new Date(at);
-      return { p, t: d, msg: v?.msg, time: `${String(d.getDate()).padStart(2, "0")} ${MON[d.getMonth()]}`, here: now - d < 14 * DAY }; // two weeks matches the twice-monthly refresh
+      return { p, t: d, msg: v?.msg, msgAt: new Date(v?.msgAt ?? at), time: dayMonth(d), here: now - d < 14 * DAY }; // two weeks matches the twice-monthly refresh
     }
     const d = endMonth(p.when);
     const thisMonth = new Date(); thisMonth.setDate(1); thisMonth.setHours(0, 0, 0, 0);
@@ -68,14 +70,14 @@ export function buildArrivals(host, count = 6) {
   const fill = (pushed) => {
     const rows = rowsFrom(pushed);
     list.replaceChildren(...rows.slice(0, count).map(rowEl));
-    // The latest commit subject from the three most recently changed repos, word for word.
-    const news = rows.filter((r) => r.msg).slice(0, 3);
+    // The three newest commit subjects written by hand, word for word (the script leaves automated ones out).
+    const news = rows.filter((r) => r.msg).sort((a, b) => b.msgAt - a.msgAt).slice(0, 3);
     updatesBox.hidden = !news.length;
-    updates.replaceChildren(...news.map(({ p, time, msg }) => {
+    updates.replaceChildren(...news.map(({ p, msgAt, msg }) => {
       const line = lines.find((l) => l.id === p.lines[0]);
       return h("li", { class: "arr__update" },
         bullet(line.id, line.letter, `${line.name} line`),
-        h("p", {}, h("a", { href: p.repo, target: "_blank", rel: "noopener" }, p.short), h("span", { class: "arr__update-when" }, ` ${time}`), h("br"), msg));
+        h("p", {}, h("a", { href: p.repo, target: "_blank", rel: "noopener" }, p.short), h("span", { class: "arr__update-when" }, ` ${dayMonth(msgAt)}`), h("br"), msg));
     }));
     if (seen && !paused()) flip(list);
   };
