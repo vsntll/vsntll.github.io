@@ -677,8 +677,9 @@ export const projects = [
     built: [
       "Overlay crop with a preview mode to tune the box, OCR on both polarities, and fuzzy de-duplication.",
     ],
-    notes: "Work in progress; the crop box is still being tuned.",
+    notes: "Songs are only found while the overlay is on screen, and OCR garbles some titles.",
     stack: ["Python", "OpenCV", "Tesseract", "yt-dlp", "Spotify API"],
+    repo: "https://github.com/vsntll/audiorip",
     map: { x: 700, y: 640, label: [0, 32, "middle"] },
   },
   {

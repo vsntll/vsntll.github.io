@@ -9,6 +9,11 @@
     "msg": "Skip scope-down-scoping test when the tenant ignores requested scope",
     "msgAt": "2026-09-15T01:15:49Z"
   },
+  "https://github.com/vsntll/audiorip": {
+    "at": "2026-12-30T05:48:13Z",
+    "msg": "Add README with setup, usage and known limits",
+    "msgAt": "2026-12-30T05:47:12Z"
+  },
   "https://github.com/vsntll/dynamic-memory-allocator": {
     "at": "2025-06-18T18:35:19Z",
     "msg": "Update README.md",
