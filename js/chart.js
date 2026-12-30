@@ -35,7 +35,7 @@ export function buildChart(chartHost, filterHost) {
         last > first ? h("span", { class: "lane__transfer", style: { "--from": first, "--to": last } }) : null),
       h("span", { class: "chart__code mono" }, p.code),
       h("div", { class: "chart__main" },
-        h("h3", { class: "chart__name" }, h("a", { href: `#/p/${p.id}` }, p.name, icon("arrow"))),
+        h("h3", { class: "chart__name" }, h("a", { href: `p/${p.id}/` }, p.name, icon("arrow"))),
         h("p", { class: "chart__summary" }, p.summary)),
       h("div", { class: "chart__side" },
         h("span", { class: "chart__when" }, p.when),

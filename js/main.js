@@ -151,15 +151,16 @@ function route() {
   else if (!onProject && kind === "") scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
 }
 
-// The page transition opens from wherever you clicked.
+// The page transition opens from wherever you clicked. Links to the plain pages (p/<id>/, there for search engines and new tabs) open on the map.
 document.addEventListener("click", (e) => {
-  const a = e.target.closest('a[href^="#/"]');
-  if (!a) return;
+  const a = e.target.closest('a[href^="#/"], a[href^="p/"]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   const r = a.getBoundingClientRect();
   const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
   root.style.setProperty("--vt-x", `${x}px`);
   root.style.setProperty("--vt-y", `${y}px`);
-  if (a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
+  const href = a.getAttribute("href"), hash = href.replace(/^p\/(.+)\/$/, "#/p/$1");
+  if (hash !== href || hash === location.hash) { e.preventDefault(); go(hash); }
 });
 
 addEventListener("hashchange", route);
