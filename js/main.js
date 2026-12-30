@@ -1,7 +1,8 @@
 // Wires the data into the page and routes between the map and project pages.
+import "./topbar.js";
 import { h, icon, bullet } from "./dom.js";
-import { initToggle, reduced } from "./motion.js";
-import { profile, lines, toolbox, offMap, startHere } from "./data/profile.js";
+import { reduced } from "./motion.js";
+import { lines, toolbox, offMap } from "./data/profile.js";
 import { buildMap, buildBackdrop, lineCount } from "./map.js";
 import { buildTrunk } from "./trunk.js";
 import { buildChart } from "./chart.js";
@@ -12,36 +13,16 @@ import { renderLine } from "./line.js";
 import { announce } from "./board.js";
 import { buildPlanner } from "./journey.js";
 import { buildPreview } from "./preview.js";
-import { byId, lineInfo } from "./network.js";
 
 const $ = (slot) => document.querySelector(`[data-slot="${slot}"]`);
 const root = document.documentElement;
 const homeTitle = document.title;
 
 // ---------- Static content ----------
-// The name, tagline, availability and bio are already in index.html, written there by npm run pages.
+// The hero text, contact links, Start here cards and More list are already in index.html, written there by npm run pages.
 $("hint").textContent = "Point at a line to trace it. Every station opens its project.";
 
-const contact = (withText, resume) => {
-  const { github, email, linkedin } = profile.links;
-  return [
-    resume && h("a", { class: "btn btn--solid", href: resume, target: "_blank", rel: "noopener", "aria-label": withText ? null : "Resume (PDF)" }, icon("doc"), h("span", {}, "Resume")),
-    github && h("a", { class: "btn", href: github, target: "_blank", rel: "noopener", "aria-label": withText ? null : "GitHub" }, icon("github"), h("span", {}, "GitHub")),
-    linkedin && h("a", { class: "btn", href: linkedin, target: "_blank", rel: "noopener", "aria-label": withText ? null : "LinkedIn" }, icon("linkedin"), h("span", {}, "LinkedIn")),
-    email && h("a", { class: `btn${resume ? "" : " btn--solid"}`, href: `mailto:${email}`, "aria-label": withText ? null : "Email" }, icon("mail"), h("span", {}, withText ? email : "Email")),
-  ].filter(Boolean);
-};
-const printBtn = h("button", { type: "button", class: "btn print-btn", onclick: () => print() }, icon("print"), h("span", {}, "Print a pocket map"));
-const fillContact = (resume) => {
-  $("contact").replaceChildren(...contact(false, resume));
-  $("contact-footer").replaceChildren(...contact(true, resume), printBtn);
-  $("closing").textContent = resume ? "End of the line. Want the full spec sheet?" : "End of the line. Get in touch.";
-};
-fillContact("");
-// Resume slot: the buttons appear only once the PDF is actually there, so the link is never dead.
-if (profile.links.resume) fetch(profile.links.resume, { method: "HEAD" })
-  .then((r) => r.ok && fillContact(profile.links.resume)).catch(() => {});
-$("meta").textContent = profile.location;
+$("contact-footer").append(h("button", { type: "button", class: "btn print-btn", onclick: () => print() }, icon("print"), h("span", {}, "Print a pocket map")));
 
 $("toolbox").append(...toolbox.map((g) => h("div", { class: "strip", "data-line": g.line },
   h("h4", { class: "strip__name" }, g.group),
@@ -49,14 +30,6 @@ $("toolbox").append(...toolbox.map((g) => h("div", { class: "strip", "data-line"
 $("offmap").append(...offMap.map((o) => h("li", { class: "offmap__item" }, h("span", { class: "offmap__mark", "aria-hidden": "true" }), h("h4", {}, o.title), h("p", {}, o.text))));
 
 // ---------- Live parts ----------
-initToggle($("motion"));
-
-// Phone menu: the section links drop down under the bar; a pick, Escape or a click elsewhere closes it.
-const menu = $("menu"), bar = menu.closest(".topbar");
-const setMenu = (open) => { bar.classList.toggle("is-menu-open", open); menu.setAttribute("aria-expanded", String(open)); };
-menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
-document.addEventListener("click", (e) => { if (!menu.contains(e.target) && (e.target.closest(".topbar__menu a") || !e.target.closest(".topbar__menu"))) setMenu(false); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bar.classList.contains("is-menu-open")) { setMenu(false); menu.focus(); } });
 buildBackdrop();
 const map2d = buildMap($("map"));
 let map3d = null;
@@ -70,13 +43,8 @@ buildPreview($("map"), map2d);
 init3d();
 buildPlanner($("plan"), map);
 buildTrunk($("trunk"));
-$("start").append(h("h3", { class: "sub-title" }, "Start here"), h("ul", { class: "start__list" }, startHere.map((id) => byId[id]).map((p) =>
-  h("li", {}, h("a", { class: "start__card", href: `#/p/${p.id}`, "data-line": p.lines[0] },
-    bullet(p.lines[0], lineInfo(p.lines[0]).letter),
-    h("b", { class: "start__name" }, p.name),
-    h("span", { class: "start__summary" }, p.summary))))));
 buildArrivals($("arrivals"));
-buildChart($("chart"), $("filter"));
+buildChart($("chart"), $("filter"), $("more"));
 buildTimetable($("timetable"), $("jobs"));
 
 const legendItems = [...lines, { id: "trunk", letter: "T", name: "Trunk: turbine to cloud" }];
