@@ -44,7 +44,7 @@ export const startHere = ["sorting-cell", "telemetry-gateway", "rtos-kernel", "g
 
 // Toolbox on the about section. Keep it to what you can defend in an interview.
 export const toolbox = [ // line sets each strip's color
-  { group: "Languages", line: "trunk", items: ["C", "C++", "Python", "Java", "TypeScript", "SQL", "Verilog", "VHDL", "MATLAB"] },
+  { group: "Languages", line: "trunk", items: ["C", "C++", "Python", "Java", "TypeScript", "SQL", "Verilog", "MATLAB"] },
   { group: "Embedded", line: "embedded", items: ["Cortex-M4", "STM32", "ESP32", "CAN", "RTOS internals", "Renode", "QEMU", "GDB"] },
   { group: "Hardware", line: "hardware", items: ["KiCad", "Altium", "SPICE", "4-layer PCB", "Power distribution", "Oscilloscope", "Logic analyzer", "Hand soldering"] },
   { group: "Software", line: "software", items: ["Spring Boot", "PostgreSQL", "REST", "Docker", "k3s", "AWS", "Qt", "GitHub Actions", "CuPy"] },
