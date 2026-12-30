@@ -93,8 +93,12 @@ export function renderProject(host, id) {
     prev ? h("a", { class: "pp__step pp__step--prev", href: `#/p/${prev.id}` }, h("span", { class: "pp__step-k" }, icon("back"), "Previous stop"), h("span", { class: "pp__step-n" }, prev.name)) : h("span"),
     next ? h("a", { class: "pp__step pp__step--next", href: `#/p/${next.id}` }, h("span", { class: "pp__step-k" }, "Next stop", icon("arrow")), h("span", { class: "pp__step-n" }, next.name)) : h("span"));
 
+  const shots = p.images ? h("div", { class: "pp__shots" }, p.images.map((i) => h("figure", {},
+    h("img", { src: i.src, width: i.w, height: i.h, alt: i.alt }), h("figcaption", {}, i.caption)))) : null;
+
   host.append(sign, h("div", { class: "pp" },
     h("div", { class: "pp__main" },
+      shots,
       h("section", { class: "pp__overview", "aria-label": "Overview" }, p.overview.map((t) => h("p", {}, t))),
       flow,
       list("What I built", p.built, "built"),

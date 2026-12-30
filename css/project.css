@@ -26,6 +26,10 @@
 .pp { max-width: var(--wrap); margin: 0 auto; padding: var(--s8) var(--s5); display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: var(--s8); }
 .pp__main, .pp__side { display: grid; gap: var(--s7); align-content: start; }
 .pp__h { font-weight: 900; font-size: var(--fs-h3); letter-spacing: -0.02em; margin-bottom: var(--s4); }
+.pp__shots { display: grid; gap: var(--s5); }
+.pp__shots figure { margin: 0; }
+.pp__shots img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--r-md); }
+.pp__shots figcaption { margin-top: var(--s2); font-size: var(--fs-label); color: var(--ink-2); }
 .pp__overview p { font-size: var(--fs-lead); line-height: 1.6; max-width: 65ch; }
 .pp__overview p + p { margin-top: var(--s4); }
 

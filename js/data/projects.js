@@ -18,6 +18,7 @@
 //   notes     honest scope notes (emulation, team work, status)
 //   stack     tools and languages
 //   repo/site links; leave out when there is none
+//   images    optional pictures: { src, w, h, alt, caption }; the first is also the link preview
 //   map       { x, y, label: [dx, dy, anchor] } position on the network map (viewBox 1240 x 760)
 
 export const projects = [
@@ -358,6 +359,10 @@ export const projects = [
     notes: "Six-person team project; the ESP32 firmware is not in the team repository. Not commissioned on site.",
     stack: ["KiCad", "Altium", "SPICE", "Python", "scikit-learn", "OpenCV", "Modbus TCP", "ESP32", "C++", "FreeRTOS", "CODESYS", "Revolution Pi", "ProtoTwin"],
     repo: "https://github.com/varnikaa12/PSU-IME-1",
+    images: [
+      { src: "assets/projects/sorting-cell.jpg", w: 1127, h: 845, alt: "The sorting cell on a workbench: a black 3D-printed conveyor with servo pushers, three chutes holding colored pucks, and the control board and power supplies behind it.", caption: "The assembled cell. The I/O board sits behind the chutes." },
+      { src: "assets/projects/sorting-cell-board.jpg", w: 1010, h: 628, alt: "3D render of the green I/O board, with terminal blocks along the bottom edge and sensor and servo connectors along the top.", caption: "Render of the beta I/O board." },
+    ],
     map: { x: 300, y: 540, label: [-14, 22, "end"] },
   },
   {
