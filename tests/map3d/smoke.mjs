@@ -247,6 +247,28 @@ await check("project pictures load on the project page and on its shareable page
   assert.deepEqual(errors, []);
 });
 
+await check("trains redraw the map at most 30 times a second and stop once it is mostly scrolled away", async (page) => {
+  await page.goto(base);
+  await page.waitForTimeout(2500);
+  const moves = () => page.evaluate(() => new Promise((done) => {
+    const seen = new Set(), mo = new MutationObserver(() => seen.add(performance.now()));
+    mo.observe(document.querySelector(".map"), { attributes: true, subtree: true, attributeFilter: ["transform"] });
+    setTimeout(() => { mo.disconnect(); done(seen.size); }, 1000);
+  }));
+  const on = await moves();
+  assert.ok(on >= 5 && on <= 33, `${on} redraws a second with the map on screen`);
+  await page.evaluate(() => { const m = document.querySelector(".map").getBoundingClientRect(); scrollTo({ top: scrollY + m.top + m.height * 0.85, behavior: "instant" }); });
+  await page.waitForTimeout(300);
+  assert.equal(await moves(), 0, "trains still moving with 15% of the map showing");
+});
+
+await check("without a GPU the page drops the scrolling backdrop and endless decoration", async (page) => {
+  await page.goto(base);
+  await page.waitForSelector(".legend__line");
+  const names = await page.evaluate(() => [".backdrop svg", ".offmap__mark"].map((q) => getComputedStyle(document.querySelector(q)).animationName));
+  assert.deepEqual(names, ["none", "none"]);
+}, { args: ["--disable-gpu"] });
+
 server.close();
 for (const r of results) console.log(r.join("  "));
 process.exit(results.every((r) => r[0] === "ok") ? 0 : 1);
