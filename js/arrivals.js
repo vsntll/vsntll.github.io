@@ -33,7 +33,7 @@ function rowsFrom(pushed) {
     }
     const d = endMonth(p.when);
     const thisMonth = new Date(); thisMonth.setDate(1); thisMonth.setHours(0, 0, 0, 0);
-    return { p, t: d, time: `${MON[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`, here: d >= thisMonth };
+    return { p, t: d, time: `${MON[d.getMonth()]} ${d.getFullYear()}`, here: d >= thisMonth };
   }).sort((a, b) => b.t - a.t || b.p.start.localeCompare(a.p.start));
 }
 
