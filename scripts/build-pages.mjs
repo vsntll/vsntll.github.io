@@ -1,16 +1,45 @@
-// Writes p/<id>/index.html for every project, plus sitemap.xml and the hero text and Person data in index.html. Links to #/p/<id> all share the home page's preview card;
-// these plain pages carry their own title, description and image. Run after editing projects.js or profile.js: npm run pages
+// Writes p/<id>/index.html for every project, 404.html, sitemap.xml, and the parts of index.html search engines should see without JavaScript.
+// The plain pages carry their own title, description and image (links to #/p/<id> all share the home page's preview card)
+// and borrow the header and footer from index.html. Run after editing projects.js, profile.js or index.html: npm run pages
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { projects } from "../js/data/projects.js";
-import { profile, lines, education } from "../js/data/profile.js";
+import { profile, lines, education, startHere } from "../js/data/profile.js";
+import { byId, neighbours } from "../js/network.js";
+import { ICONS } from "../js/dom.js";
 
 const SITE = "https://vsntll.github.io/";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const list = (title, items) => items?.length ? `
       <section class="pp__list"><h2 class="pp__h">${title}</h2><ul>${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>` : "";
 
+const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon--${name}">${ICONS[name].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
+const letter = (id) => lines.find((l) => l.id === id).letter;
+
+const { github, email, linkedin } = profile.links;
+// The Resume buttons appear only once the PDF is actually there, so the link is never dead.
+const resume = profile.links.resume && existsSync(new URL(`../${profile.links.resume}`, import.meta.url)) ? profile.links.resume : "";
+const btn = (href, ico, text, { label, solid } = {}) => href ? `<a class="btn${solid ? " btn--solid" : ""}" href="${esc(href)}"${href.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}${label ? ` aria-label="${label}"` : ""}>${icon(ico)}<span>${esc(text)}</span></a>` : "";
+const mailto = email && `mailto:${email}`;
+const contact = (full) => btn(resume, "doc", "Resume", { solid: true, label: full ? "" : "Resume (PDF)" })
+  + btn(github, "github", "GitHub", { label: full ? "" : "GitHub" })
+  + btn(linkedin, "linkedin", "LinkedIn", { label: full ? "" : "LinkedIn" })
+  + btn(mailto, "mail", full ? email : "Email", { solid: !resume, label: full ? "" : "Email" });
+
+// The header and footer of index.html, with links that work from another folder. base is the way back to the site root.
+const frame = (base) => {
+  const cut = (open, close) => home.slice(home.indexOf(open), home.indexOf(close) + close.length)
+    .replace(/href="#\/"/g, `href="${base}"`).replace(/href="#\//g, `href="${base}#/`).replace(/href="assets\//g, `href="${base}assets/`);
+  return { header: cut('<a class="skip"', "</header>"), footer: cut("<footer", "</footer>") };
+};
+const styles = (base) => `<link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+  ${["fonts", "tokens", "base", "map", "sections", "project"].map((c) => `<link rel="stylesheet" href="${base}css/${c}.css">`).join("\n  ")}
+  <script type="module" src="${base}js/topbar.js"></script>`;
+
 const page = (p) => {
+  const { header, footer } = frame("../../");
+  const { prev, next = projects[(projects.indexOf(p) + 1) % projects.length] } = neighbours(p); // the last stop on a line leads on to another project
   const line = lines.find((l) => l.id === p.lines[0]);
   const img = p.images?.[0] ?? { src: "assets/og.png", alt: "Avie Vasantlal's projects drawn as a transit map over a small town." };
   const meta = [["When", p.when], ["Role", p.role], ["Team", p.team]].filter(([, v]) => v);
@@ -29,11 +58,12 @@ const page = (p) => {
   <meta property="og:image" content="${SITE}${img.src}">
   <meta property="og:image:alt" content="${esc(img.alt)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  ${["fonts", "tokens", "base", "map", "sections", "project"].map((c) => `<link rel="stylesheet" href="../../css/${c}.css">`).join("\n  ")}
+  ${styles("../../")}
 </head>
 <body>
-  <main data-line="${line.id}">
+  ${header}
+
+  <main id="main" tabindex="-1" data-line="${line.id}">
     <header class="sign" data-line="${line.id}"><div class="sign__inner">
       <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
       <h1 class="sign__name">${esc(p.name)}</h1>
@@ -52,8 +82,47 @@ const page = (p) => {
       <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl>${p.results.map((r) => `<div class="pp__result"><dt class="pp__value">${esc(r.value)}</dt><dd>${esc(r.label)}</dd></div>`).join("")}</dl></section>` : ""}${p.notes ? `
       <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>${esc(p.notes)}</p></section>` : ""}
       <section class="pp__stack"><h2 class="pp__h">Stack</h2><ul>${p.stack.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
-    </aside></div>
+    </aside>
+      <nav class="pp__nav" aria-label="More projects">${prev ? `
+        <a class="pp__step pp__step--prev" href="../${prev.id}/"><span class="pp__step-k">${icon("back")}Previous project</span><span class="pp__step-n">${esc(prev.name)}</span></a>` : "<span></span>"}
+        <a class="pp__step pp__step--next" href="../${next.id}/"><span class="pp__step-k">Next project${icon("arrow")}</span><span class="pp__step-n">${esc(next.name)}</span></a>
+      </nav>
+    </div>
   </main>
+
+  ${footer}
+</body>
+</html>
+`;
+};
+
+// GitHub Pages serves this for any broken link, at any depth, so its links start from the site root.
+const notFound = () => {
+  const { header, footer } = frame("/");
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Avie Vasantlal</title>
+  <meta name="robots" content="noindex">
+  ${styles("/")}
+</head>
+<body>
+  ${header}
+
+  <main id="main" tabindex="-1">
+    <div class="sign sign--missing"><div class="sign__inner">
+      <h1 class="sign__name">No station here</h1>
+      <p class="sign__summary">This link goes to a page that doesn't exist or has moved.</p>
+      <div class="sign__links">
+        <a class="btn btn--on" href="/">Back to the map</a>
+        <a class="btn btn--on" href="/#/projects">See every project</a>
+      </div>
+    </div></div>
+  </main>
+
+  ${footer}
 </body>
 </html>
 `;
@@ -77,10 +146,24 @@ const home = [
   ['data-slot="tagline">', esc(profile.tagline), "</p>"],
   ['data-slot="avail">', `<b>${esc(profile.seeking)}</b><br>${esc(profile.location)}`, "</p>"],
   ['data-slot="bio">', profile.bio.map((t) => `<p>${esc(t)}</p>`).join(""), "</div>"],
+  ['data-slot="contact">', contact(false), "</div>"],
+  ['data-slot="cta">', btn(resume, "doc", "Resume", { solid: true }) + btn(mailto, "mail", "Email"), "</div>"],
+  ['data-slot="closing">', resume ? "End of the line. Want the full spec sheet?" : "End of the line. Get in touch.", "</p>"],
+  ['data-slot="contact-footer">', contact(true), "</div>"],
+  ['data-slot="meta">', esc(profile.location), "</p>"],
+  ['data-slot="start">', startHere.map((id) => byId[id]).map((p) => `
+          <li><a class="start__card" href="p/${p.id}/" data-line="${p.lines[0]}"><span class="bullet" data-line="${p.lines[0]}" aria-hidden="true">${letter(p.lines[0])}</span><b class="start__name">${esc(p.name)}</b><span class="start__summary">${esc(p.summary)}</span></a></li>`).join("") + "\n        ", "</ul>"],
+  // js/chart.js draws the route chart over this list.
+  ['data-slot="chart">', `<ul>${projects.filter((p) => !p.minor).map((p) => `
+            <li><a href="p/${p.id}/">${esc(p.name)}</a></li>`).join("")}
+          </ul>`, "</div>"],
+  ['data-slot="more-list">', projects.filter((p) => p.minor).map((p) => `
+              <li data-line="${p.lines[0]}" data-lines="${p.lines.join(" ")}"><a href="p/${p.id}/">${esc(p.name)}</a> <span>${esc(p.when)}</span><p>${esc(p.summary)}</p></li>`).join("") + "\n            ", "</ul>"],
 ].reduce((html, part) => fill(html, ...part), (await readFile(new URL("../index.html", import.meta.url), "utf8")).replace(/\r\n/g, "\n"));
 
 export const files = {
   "index.html": home,
+  "404.html": notFound(),
   ...Object.fromEntries(projects.map((p) => [`p/${p.id}/index.html`, page(p)])),
   "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

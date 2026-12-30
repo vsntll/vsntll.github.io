@@ -18,9 +18,11 @@ Everything is in two data files:
 - `js/data/profile.js`: name, bio, the "Start here" picks, links, line names, map routes, toolbox, the "off the map" personal list, experience, leadership and education.
 - `js/data/pushes.json`: last push time and latest commit subject per project repo; the Arrivals board is ordered by it. Don't edit by hand: `.github/workflows/update-board.yml` refreshes it on the 1st and 15th of each month (or run it from the Actions tab, or locally with `python scripts/update-pushes.py`). Automated commits are skipped. Projects with no repo fall back to the end month in `when`.
 
-After editing either file run `npm run pages`: it rewrites `p/<id>/` (a plain page per project with its own link preview, used by "Copy link") and `sitemap.xml`, and writes the name, tagline, availability, bio and Person data into `index.html` for search engines. `npm test` fails if they are out of date.
+After editing either file, or the header or footer in `index.html`, run `npm run pages`. It rewrites `p/<id>/` (a plain page per project with its own link preview, used by "Copy link"), `404.html`, `sitemap.xml`, and the parts of `index.html` that search engines should see without JavaScript: hero text, contact links, project links and Person data. `npm test` fails if they are out of date.
 
-Resume slot: put the PDF at `assets/resume.pdf` and the Resume buttons (top bar and footer) appear on their own; the site checks for the file, so there is never a dead link. Set `links.resume` to `""` to turn them off. Empty links are hidden.
+Set `minor: true` on a project to move it from the route chart into "More projects".
+
+Resume slot: put the PDF at `assets/resume.pdf` and run `npm run pages`; the Resume buttons are written only when the file exists, so there is never a dead link. Set `links.resume` to `""` to turn them off. Empty links are hidden.
 
 ## What's on the page
 
