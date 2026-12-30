@@ -313,14 +313,14 @@ export const projects = [
     lines: ["controls", "hardware"],
     when: "Jan – Apr 2026",
     start: "2026-01",
-    role: "Owned the electrical subsystem and the color sensor",
-    team: "Four-person senior capstone",
+    role: "Owned the electrical subsystem and the color sensor; wrote most of the ESP32 firmware",
+    team: "Six-person senior capstone",
     stat: { value: "4", label: "PCB revisions" },
     summary:
       "Senior capstone for Penn State's industrial engineering department: a low-cost tabletop cell that sorts colored parts, built to teach PLC programming.",
     overview: [
       "The department wanted an open-source, mostly 3D-printed cell that a new automation course could build for around $100 a unit and program in ladder logic. The team delivered a cell that singulates colored cylinders, identifies them with a camera and sorts them.",
-      "My side was the electrical subsystem and the color sensor: the 24 V power budget, fuse and wire sizing, the control and I/O boards in KiCad, hand-built cabling and point-by-point I/O checkout, plus a Random Forest that classifies color and reports to the PLC over Modbus TCP.",
+      "My side was the electrical subsystem, most of the ESP32 firmware and the color sensor: the 24 V power budget, fuse and wire sizing, the control and I/O boards in KiCad, hand-built cabling and point-by-point I/O checkout, plus a Random Forest that classifies color and reports to the PLC over Modbus TCP.",
     ],
     flow: [
       ["Camera", "BGR + HSV features"],
@@ -338,7 +338,7 @@ export const projects = [
       "Control and I/O boards in KiCad with optocoupler-isolated I/O, isolated grounds and 24, 12, 5 and 3.3 V rails.",
       "Color sensor in Python: Random Forest on BGR and HSV features, trained partly on generated data, with a live overlay.",
       "Modbus TCP link between the vision PC or Revolution Pi and the PLC.",
-      "ESP32 firmware for the sorting hardware.",
+      "Most of the ESP32 firmware, in C++ under FreeRTOS: separate tasks sharing data through queues and mutexes, ADC and GPIO interrupts, and PWM speed control for the DC motor.",
       "I/O list, schematics, BOM, sequence of operations and lab guides for the course.",
     ],
     details: [
