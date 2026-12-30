@@ -4,6 +4,21 @@ const mq = matchMedia("(prefers-reduced-motion: reduce)");
 export const reduced = () => mq.matches;
 export const paused = () => mq.matches || root.classList.contains("is-paused");
 
+// Phones and machines drawing without a GPU get lighter motion: CSS reads html.is-lite.
+export const lite = matchMedia("(pointer: coarse)").matches || (() => {
+  const gl = document.createElement("canvas").getContext("webgl", { failIfMajorPerformanceCaveat: true });
+  gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  return !gl;
+})();
+root.classList.toggle("is-lite", lite);
+
+// Calls cb(true) while enough of a map is on screen to be worth animating, cb(false) once it is mostly scrolled away.
+export function whileInView(el, cb) {
+  const io = new IntersectionObserver((es) => cb(es.at(-1).intersectionRatio >= 0.3), { threshold: 0.3 });
+  io.observe(el);
+  return io;
+}
+
 // Run cb once when el first scrolls into view (runs at once under reduced motion).
 export function onEnter(el, cb, threshold = 0.2) {
   if (reduced() || !("IntersectionObserver" in window)) return cb();

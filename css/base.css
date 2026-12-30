@@ -119,6 +119,9 @@ html.is-paused .motion-toggle .i-pause { display: none; }
 @keyframes vt-in { from { opacity: 0; clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 30%)); } to { opacity: 1; clip-path: circle(150% at var(--vt-x, 50%) var(--vt-y, 30%)); } }
 
 /* Global pause: every CSS loop stops. JS loops read the same class. */
+/* Lighter motion for phones and machines without a GPU (js/motion.js): endless decoration stays still. */
+html.is-lite .offmap__mark { animation: none; }
+html.is-lite .tt__now-dot::after, html.is-lite .terminus__ring::after, html.is-lite .trunk__packet { display: none; }
 html.is-paused *, html.is-paused *::before, html.is-paused *::after { animation-play-state: paused !important; }
 
 /* The motion label goes first: with the Resume button the bar runs out of room below ~1140px. */

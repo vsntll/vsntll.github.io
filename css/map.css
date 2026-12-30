@@ -132,7 +132,7 @@
 .backdrop path.backdrop__band { stroke-width: 22; opacity: 0.045; stroke-linejoin: round; }
 .backdrop [data-line="trunk"] { --c: var(--ink); }
 @supports (animation-timeline: scroll()) {
-  .backdrop svg { animation: drift linear both; animation-timeline: scroll(root); }
+  html:not(.is-lite) .backdrop svg { animation: drift linear both; animation-timeline: scroll(root); }
   @keyframes drift { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-12vw, -30vh) rotate(-6deg); } }
 }
 
