@@ -184,6 +184,25 @@ await check("link previews have a title, description and an image that loads", a
   assert.equal(r.status(), 200, "preview image missing");
 });
 
+await check("the name, bio and Person data are in the HTML without JavaScript", async (page) => {
+  await page.goto(base);
+  assert.equal(await page.locator("h1").innerText().then((t) => t.replace(/\s+/g, " ")), "Avie Vasantlal");
+  assert.ok((await page.locator('[data-slot="bio"]').innerText()).length > 100, "bio is empty");
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://vsntll.github.io/");
+  const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  assert.equal(person["@type"], "Person");
+  assert.equal(person.sameAs.length, 2);
+}, {}, { javaScriptEnabled: false });
+
+await check("the project list links to the plain pages, and a click opens the project on the map", async (page) => {
+  await page.goto(base);
+  const link = page.locator('.chart a[href="p/rtos-kernel/"]');
+  assert.equal((await page.request.get(base + (await link.getAttribute("href")))).status(), 200);
+  await link.click();
+  await page.waitForFunction(() => location.hash === "#/p/rtos-kernel" && location.pathname === "/");
+  await page.waitForSelector('[data-view="project"]:not([hidden]) h1');
+});
+
 await check("the page uses US spelling", async (page) => {
   await page.goto(base);
   await page.waitForTimeout(800);
