@@ -68,7 +68,7 @@ export function buildChart(chartHost, filterHost) {
       for (const lane of row.querySelectorAll(".lane")) lane.classList.toggle("is-off", !!id && lane.dataset.line !== id);
       n += on;
     }
-    status.textContent = id ? `${n} stations on the ${lines.find((l) => l.id === id).name} line.` : "";
+    status.textContent = id ? `${n} projects on the ${lines.find((l) => l.id === id).name} line.` : "";
   }
   return { setFilter };
 }

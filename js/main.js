@@ -91,7 +91,7 @@ $("legend").append(...legendItems.map((l) => h("li", {},
     onclick: () => go(`#/line/${l.id}`),
   },
     bullet(l.id, l.letter),
-    h("span", {}, l.name, " ", h("span", { class: "legend__count" }, `${lineCount(l.id)} stations`)),
+    h("span", {}, l.name, " ", h("span", { class: "legend__count" }, `${lineCount(l.id)} projects`)),
     h("span", { class: "legend__swatch", "aria-hidden": "true" })))));
 
 // ---------- Routing ----------
