@@ -2,6 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "pages": "node scripts/build-pages.mjs",
     "test": "node --test \"tests/map3d/*.test.js\"",
     "test:smoke": "node tests/map3d/smoke.mjs"
   },
