@@ -1,5 +1,5 @@
 """Write js/data/pushes.json: for every repo linked from js/data/projects.js, its last push time
-and the subject line of its latest non-merge commit.
+and the subject line and time of its latest commit written by hand (no merges, bots or scheduled refreshes).
 
 The Arrivals board orders itself by these times; Service updates shows the messages. Run by .github/workflows/update-board.yml
 on the 1st and 15th; run it by hand with `python scripts/update-pushes.py`.
@@ -18,6 +18,11 @@ def get(url):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
+def by_hand(c):
+    subject = c["commit"]["message"]
+    return not (subject.startswith(("Merge ", "Auto refresh", "Auto-refresh")) or (c.get("author") or {}).get("type") == "Bot"
+                or "[bot]" in c["commit"]["author"]["name"])
+
 def main():
     src = (ROOT / "js" / "data" / "projects.js").read_text(encoding="utf-8")
     repos = sorted(set(re.findall(r'repo:\s*"https://github\.com/([^/"]+/[^/"]+)"', src)))
@@ -26,10 +31,12 @@ def main():
     for full in repos:
         try:
             at = get(f"https://api.github.com/repos/{full}")["pushed_at"]
-            commits = get(f"https://api.github.com/repos/{full}/commits?per_page=10")
-            subject = next((c["commit"]["message"].splitlines()[0].strip() for c in commits
-                            if not c["commit"]["message"].startswith("Merge ")), "")
+            commits = get(f"https://api.github.com/repos/{full}/commits?per_page=100")
+            last = next((c["commit"] for c in commits if by_hand(c)), None)
+            subject = last["message"].splitlines()[0].strip() if last else ""
             pushes[f"https://github.com/{full}".lower()] = {"at": at, "msg": subject if len(subject) <= 120 else subject[:119].rstrip() + "…"}
+            if last:
+                pushes[f"https://github.com/{full}".lower()]["msgAt"] = last["committer"]["date"]
         except Exception as e:  # a private or renamed repo drops out; the board falls back to its end month
             print(f"skip {full}: {e}", file=sys.stderr)
     assert pushes, "every lookup failed; keeping the old file"
