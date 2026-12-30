@@ -173,6 +173,14 @@
 }
 @media (prefers-reduced-motion: reduce) { .trunk__packet { display: none; } .trunk__rail { animation: none; } }
 
+/* Start here: the four strongest projects, ahead of the date-ordered lists. */
+.start { grid-column: 1 / -1; }
+.start__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s4); margin-top: var(--s4); }
+.start__card { display: grid; gap: var(--s2); align-content: start; height: 100%; padding: var(--s4); background: var(--white); border: 2px solid var(--c); border-radius: var(--r-md); color: var(--ink); text-decoration: none; }
+.start__card:hover { background: var(--paper-2); }
+.start__name { font-weight: 900; font-size: var(--fs-lead); line-height: 1.2; }
+.start__summary { font-size: var(--fs-label); color: var(--ink-2); }
+
 /* Arrivals board: a night panel at the head of Projects. Columns: time, line, from, platform, status. */
 .arrivals { grid-column: 1 / -1; min-width: 0; }
 .arr { --cols: 5.5rem 2.5rem minmax(0, 1fr) 6rem 9.5rem; overflow: hidden; background: var(--night); color: var(--on-night); border-radius: var(--r-md); padding: var(--s5) var(--s5) var(--s3); font-family: var(--mono); font-feature-settings: "zero" 1, "tnum" 1; }

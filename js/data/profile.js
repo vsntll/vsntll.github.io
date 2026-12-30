@@ -39,6 +39,9 @@ export const routes = {
   academic: ["memory-allocator", "scheduled-processor", "pipelined-processor"],
 }
 
+// The "Start here" row at the top of Projects: the four strongest, in order.
+export const startHere = ["sorting-cell", "telemetry-gateway", "rtos-kernel", "ground-station"];
+
 // Toolbox on the about section. Keep it to what you can defend in an interview.
 export const toolbox = [ // line sets each strip's color
   { group: "Languages", line: "trunk", items: ["C", "C++", "Python", "Java", "TypeScript", "SQL", "Verilog", "VHDL", "MATLAB"] },

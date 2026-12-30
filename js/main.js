@@ -1,7 +1,7 @@
 // Wires the data into the page and routes between the map and project pages.
 import { h, icon, bullet } from "./dom.js";
 import { initToggle, reduced } from "./motion.js";
-import { profile, lines, toolbox, offMap } from "./data/profile.js";
+import { profile, lines, toolbox, offMap, startHere } from "./data/profile.js";
 import { buildMap, buildBackdrop, lineCount } from "./map.js";
 import { buildTrunk } from "./trunk.js";
 import { buildChart } from "./chart.js";
@@ -12,6 +12,7 @@ import { renderLine } from "./line.js";
 import { announce } from "./board.js";
 import { buildPlanner } from "./journey.js";
 import { buildPreview } from "./preview.js";
+import { byId, lineInfo } from "./network.js";
 
 const $ = (slot) => document.querySelector(`[data-slot="${slot}"]`);
 const root = document.documentElement;
@@ -72,6 +73,11 @@ buildPreview($("map"), map2d);
 init3d();
 buildPlanner($("plan"), map);
 buildTrunk($("trunk"));
+$("start").append(h("h3", { class: "sub-title" }, "Start here"), h("ul", { class: "start__list" }, startHere.map((id) => byId[id]).map((p) =>
+  h("li", {}, h("a", { class: "start__card", href: `#/p/${p.id}`, "data-line": p.lines[0] },
+    bullet(p.lines[0], lineInfo(p.lines[0]).letter),
+    h("b", { class: "start__name" }, p.name),
+    h("span", { class: "start__summary" }, p.summary))))));
 buildArrivals($("arrivals"));
 buildChart($("chart"), $("filter"));
 buildTimetable($("timetable"), $("jobs"));
