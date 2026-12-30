@@ -1,9 +1,9 @@
-// Writes p/<id>/index.html for every project, plus sitemap.xml. Links to #/p/<id> all share the home page's preview card;
-// these plain pages carry their own title, description and image. Run after editing projects.js: npm run pages
-import { mkdir, writeFile } from "node:fs/promises";
+// Writes p/<id>/index.html for every project, plus sitemap.xml and the hero text and Person data in index.html. Links to #/p/<id> all share the home page's preview card;
+// these plain pages carry their own title, description and image. Run after editing projects.js or profile.js: npm run pages
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { projects } from "../js/data/projects.js";
-import { lines } from "../js/data/profile.js";
+import { profile, lines, education } from "../js/data/profile.js";
 
 const SITE = "https://vsntll.github.io/";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -59,7 +59,28 @@ const page = (p) => {
 `;
 };
 
+// Search engines get the name and bio without running any JavaScript.
+const person = {
+  "@context": "https://schema.org", "@type": "Person",
+  name: profile.name, url: SITE, jobTitle: profile.role, description: profile.tagline,
+  alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
+  sameAs: [profile.links.github, profile.links.linkedin].filter(Boolean),
+};
+const fill = (html, open, body, close) => {
+  const a = html.indexOf(open) + open.length, b = html.indexOf(close, a);
+  if (a < open.length || b < 0) throw new Error(`index.html has no ${open}`);
+  return html.slice(0, a) + body + html.slice(b);
+};
+const home = [
+  ['<script type="application/ld+json">', JSON.stringify(person).replace(/</g, "\\u003c"), "</script>"],
+  ['data-slot="name">', profile.name.split(" ").map((w) => `<span>${esc(w)}</span>`).join(" "), "</h1>"],
+  ['data-slot="tagline">', esc(profile.tagline), "</p>"],
+  ['data-slot="avail">', `<b>${esc(profile.seeking)}</b><br>${esc(profile.location)}`, "</p>"],
+  ['data-slot="bio">', profile.bio.map((t) => `<p>${esc(t)}</p>`).join(""), "</div>"],
+].reduce((html, part) => fill(html, ...part), (await readFile(new URL("../index.html", import.meta.url), "utf8")).replace(/\r\n/g, "\n"));
+
 export const files = {
+  "index.html": home,
   ...Object.fromEntries(projects.map((p) => [`p/${p.id}/index.html`, page(p)])),
   "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

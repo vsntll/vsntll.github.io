@@ -7,7 +7,7 @@ import { startHere } from "../../js/data/profile.js";
 
 const at = (path) => new URL(`../../${path}`, import.meta.url);
 
-test("the shareable pages and sitemap match projects.js (if not, run npm run pages)", async () => {
+test("the shareable pages, sitemap and home page text match the data files (if not, run npm run pages)", async () => {
   for (const [path, body] of Object.entries(files)) assert.equal((await readFile(at(path), "utf8")).replace(/\r\n/g, "\n"), body, path);
 });
 
