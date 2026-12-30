@@ -3,6 +3,7 @@
 .sign:not([data-line]) { --c: var(--night); --on: var(--on-night); }
 .sign--missing .sign__inner { padding: var(--s8) var(--s5); }
 .sign--missing .btn { justify-self: start; }
+main > .sign--missing { min-height: 60svh; } /* the 404 page: the footer reaches the bottom of the screen */
 .sign__inner { max-width: var(--wrap); margin: 0 auto; padding: var(--s6) var(--s5) var(--s7); display: grid; gap: var(--s4); }
 .sign__back { justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.9rem 0.3rem 0.6rem; border: 2px solid currentColor; border-radius: var(--r-pill); font-weight: 800; text-decoration: none; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .sign__back:hover { background: var(--on); color: var(--c); }

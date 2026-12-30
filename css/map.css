@@ -24,6 +24,10 @@
 .legend__tagline { font-weight: 800; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.2; letter-spacing: -0.015em; max-width: 22ch; }
 .legend__avail { font-size: var(--fs-small); color: var(--on-night-2); }
 .legend__avail b { color: var(--on-night); }
+/* Phones fold the contact links into the menu, so Resume and Email also sit here. */
+.legend__cta { display: none; gap: var(--s2); }
+.legend__cta .btn { min-height: 2.75rem; background: transparent; color: var(--on-night); border-color: var(--on-night); }
+.legend__cta .btn--solid { background: var(--on-night); color: var(--night); }
 .legend__bio { display: grid; gap: var(--s3); color: var(--on-night-2); max-width: 46ch; font-size: var(--fs-small); }
 .legend__title {
   margin-top: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--night-rule);
@@ -156,6 +160,7 @@
 }
 @media (max-width: 600px) {
   .legend { padding: var(--s6) var(--s4) var(--s5); }
+  .legend__cta { display: flex; }
   .netmap__caption { display: none; }
   .stn__code { display: none; }
   .map.is-portrait .stn__label { font-size: 22px; }

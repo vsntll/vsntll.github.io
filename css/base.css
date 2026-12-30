@@ -157,7 +157,6 @@ html.is-paused *, html.is-paused *::before, html.is-paused *::after { animation-
   :root { --topbar-h: 3.5rem; }
   .topbar { gap: var(--s3); padding: 0 var(--s4); }
   .brand__name { display: none; }
-  .contact .btn span { display: none; }
   .motion-toggle { width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
 }
 

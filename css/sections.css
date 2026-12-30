@@ -173,13 +173,24 @@
 }
 @media (prefers-reduced-motion: reduce) { .trunk__packet { display: none; } .trunk__rail { animation: none; } }
 
-/* Start here: the four strongest projects, ahead of the date-ordered lists. */
-.start { grid-column: 1 / -1; }
+/* Start here: the four strongest projects, right after the first screen. */
+.start { max-width: var(--wrap); margin: 0 auto; padding: var(--s8) var(--s5) 0; }
+@media (max-width: 600px) { .start { padding: var(--s7) var(--s4) 0; } }
 .start__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s4); margin-top: var(--s4); }
 .start__card { display: grid; gap: var(--s2); align-content: start; height: 100%; padding: var(--s4); background: var(--white); border: 2px solid var(--c); border-radius: var(--r-md); color: var(--ink); text-decoration: none; }
 .start__card:hover { background: var(--paper-2); }
 .start__name { font-weight: 900; font-size: var(--fs-lead); line-height: 1.2; }
 .start__summary { font-size: var(--fs-label); color: var(--ink-2); }
+
+/* More: the smaller projects, folded away under the chart. */
+.more { margin-top: var(--s6); border-block: 2px solid var(--ink); }
+.more__title { padding: var(--s4) 0; font-weight: 800; font-size: 1.25rem; cursor: pointer; }
+.more__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--s5); padding: var(--s3) 0 var(--s5); }
+.more__list li { padding-left: var(--s4); border-left: 6px solid var(--c); }
+.more__list a { font-weight: 800; }
+.more__list span { color: var(--ink-2); font-size: var(--fs-label); }
+.more__list p { color: var(--ink-2); font-size: var(--fs-label); margin-top: var(--s1); }
+.more__list .is-dim { opacity: 0.28; }
 
 /* Arrivals board: a night panel at the head of Projects. Columns: time, line, from, platform, status. */
 .arrivals { grid-column: 1 / -1; min-width: 0; }
