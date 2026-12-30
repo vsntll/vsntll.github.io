@@ -37,6 +37,7 @@ export function buildPlanner(host, map) {
       return i ? [h("li", { class: "plan__change", "aria-label": `Change at ${byId[leg.stops[0]].short}` }, "change"), ride] : [ride];
     }));
     steps.prepend(h("li", { class: "plan__sum" }, status.textContent));
+    steps.append(h("li", {}, h("a", { href: "#/" }, "See it on the map")));
   };
 
   fromSel.addEventListener("change", update);

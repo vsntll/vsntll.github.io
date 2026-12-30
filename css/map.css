@@ -171,7 +171,9 @@
 }
 
 /* ---------- Journey planner ---------- */
-.plan__form { display: grid; gap: var(--s2); padding: var(--s3) var(--s4) var(--s4); background: color-mix(in srgb, var(--night) 88%, transparent); border: 1px solid var(--night-rule); border-radius: var(--r-md); }
+.plan { margin-top: var(--s8); color: var(--on-night); }
+.plan a { color: inherit; font-weight: 700; }
+.plan__form { display: grid; gap: var(--s2); padding: var(--s3) var(--s4) var(--s4); background: var(--night); border: 1px solid var(--night-rule); border-radius: var(--r-md); }
 .plan__title { font-weight: 800; font-size: var(--fs-small); }
 .plan__fields { display: grid; grid-template-columns: 1fr auto; gap: var(--s2) var(--s2); align-items: end; }
 .plan__head { display: flex; justify-content: space-between; align-items: baseline; }
@@ -189,20 +191,17 @@
 .plan__status:empty, .plan.has-trip .plan__status { display: none; }
 .plan__sum { font-weight: 800; color: var(--on-night); }
 .plan__steps:empty { display: none; }
-/* Steps read along the foot of the map on desktop, where the key sits when no journey is planned. */
-.plan__steps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: var(--s3) var(--s4); background: color-mix(in srgb, var(--night) 90%, transparent); border: 1px solid var(--night-rule); border-radius: var(--r-md); font-size: var(--fs-label); color: var(--on-night-2); }
+.plan__steps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: var(--s3) var(--s4); background: var(--night); border: 1px solid var(--night-rule); border-radius: var(--r-md); font-size: var(--fs-label); color: var(--on-night-2); }
 .plan__leg { display: inline-flex; align-items: center; gap: var(--s2); }
 .plan__leg b { color: var(--on-night); }
 .plan__leg .bullet[data-line="trunk"] { --c: var(--on-night); --on: var(--night); }
 .plan__change { font-weight: 700; font-size: var(--fs-caption); color: var(--on-night-2); padding: 0 var(--s2); border: 1px dashed var(--night-rule); border-radius: var(--r-pill); }
 .plan__n { color: var(--on-night-2); }
-/* Wide screens: the planner sits under the map and its key, as one row, so it never covers stations. */
 @media (min-width: 1101px) {
   .netmap { display: flex; flex-direction: column; }
   .netmap .map, .netmap .map3d { order: 1; flex: none; }
-  .netmap .map { height: calc(100svh - var(--topbar-h)); } /* the first screen stays all map; the key and planner sit just below */
+  .netmap .map { height: calc(100svh - var(--topbar-h)); } /* the first screen stays all map; the key sits just below */
   .netmap__caption { order: 2; position: static; padding: var(--s3) var(--s5) var(--s4); }
-  .plan { order: 3; margin: 0 var(--s5) var(--s6); }
   .plan__form { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--s5); }
   .plan__head { grid-column: 1; gap: var(--s3); }
   .plan__fields { grid-template-columns: 1fr auto 1fr; column-gap: var(--s4); } /* From, swap, To */
@@ -235,10 +234,7 @@
 @media (max-width: 1100px) {
   .netmap { display: flex; flex-direction: column; }
   .netmap .map { order: 1; }
-  .plan { order: 2; margin: 0 var(--s5) var(--s6); }
-  .plan__form { max-width: 34rem; }
   .plan__steps { margin-top: var(--s3); flex-direction: column; align-items: flex-start; }
   .peek { display: none; }
 }
-@media (max-width: 600px) { .plan { margin: 0 var(--s4) var(--s5); } }
 @media (prefers-reduced-motion: reduce) { .peek { transition: none; } .plan__swap:active { transform: none; } }
