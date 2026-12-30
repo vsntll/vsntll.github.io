@@ -14,7 +14,7 @@ export const profile = {
     github: "https://github.com/vsntll",
     email: "avasantlal@gmail.com",
     linkedin: "https://www.linkedin.com/in/avasantlal",
-    resume: "assets/resume.pdf", // the Resume buttons appear once this file exists; set "" to turn them off
+    resume: "assets/resume.pdf", // the Resume buttons appear once this file exists and npm run pages has run; set "" to turn them off
   },
 };
 
@@ -39,7 +39,7 @@ export const routes = {
   academic: ["memory-allocator", "scheduled-processor", "pipelined-processor"],
 }
 
-// The "Start here" row at the top of Projects: the four strongest, in order.
+// The "Start here" row right after the first screen: the four strongest, in order.
 export const startHere = ["sorting-cell", "telemetry-gateway", "rtos-kernel", "ground-station"];
 
 // Toolbox on the about section. Keep it to what you can defend in an interview.

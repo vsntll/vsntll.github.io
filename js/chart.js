@@ -6,8 +6,8 @@ import { lines } from "./data/profile.js";
 
 const months = (ym) => { const [y, m] = ym.split("-").map(Number); return y * 12 + m - 1; };
 
-export function buildChart(chartHost, filterHost) {
-  const rows = [...projects].sort((a, b) => months(b.start) - months(a.start));
+export function buildChart(chartHost, filterHost, more) {
+  const rows = projects.filter((p) => !p.minor).sort((a, b) => months(b.start) - months(a.start));
   const cols = lines.map((l) => l.id);
   const span = Object.fromEntries(cols.map((c) => {
     const idx = rows.map((p, i) => (p.lines.includes(c) ? i : -1)).filter((i) => i >= 0);
@@ -42,7 +42,7 @@ export function buildChart(chartHost, filterHost) {
         h("span", { class: "chart__stat" }, h("b", {}, p.stat.value), " ", p.stat.label)),
     );
   }));
-  chartHost.append(list);
+  chartHost.replaceChildren(list); // takes the place of the plain list of links search engines read
 
   // Lanes draw with the scroll where the browser can link animation to scroll (see sections.css); elsewhere each row draws as it scrolls in.
   if (!CSS.supports("animation-timeline: view()")) {
@@ -68,6 +68,14 @@ export function buildChart(chartHost, filterHost) {
       for (const lane of row.querySelectorAll(".lane")) lane.classList.toggle("is-off", !!id && lane.dataset.line !== id);
       n += on;
     }
+    let hits = 0;
+    for (const row of more.querySelectorAll("li")) {
+      const on = !id || row.dataset.lines.split(" ").includes(id);
+      row.classList.toggle("is-dim", !on);
+      hits += on;
+    }
+    if (id && hits) more.open = true;
+    n += hits;
     status.textContent = id ? `${n} projects on the ${lines.find((l) => l.id === id).name} line.` : "";
   }
   return { setFilter };

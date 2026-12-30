@@ -5,6 +5,7 @@
 //   name      full name; short: label on the network map
 //   complexity  1 (simple) to 5 (most complex); sets station height in the 3D map
 //   lines     any of: embedded, software, hardware, controls, ml, academic (first one is the page color)
+//   minor     true moves it off the route chart into "More projects"
 //   trunk     true puts it on the black turbine-to-cloud trunk line
 //   when      date range as shown; start: "YYYY-MM" (orders the route chart and spaces it by real time)
 //   role      what Avie did (optional); team: who else (optional)
@@ -548,6 +549,7 @@ export const projects = [
     short: "Access Log API",
     complexity: 3,
     lines: ["software"],
+    minor: true,
     when: "Sep 2026",
     start: "2026-09",
     role: "Solo project",
@@ -589,6 +591,7 @@ export const projects = [
     short: "hwstats",
     complexity: 1,
     lines: ["software"],
+    minor: true,
     when: "Sep 2026",
     start: "2026-09",
     role: "Solo project",
@@ -624,6 +627,7 @@ export const projects = [
     short: "Web iPod",
     complexity: 2,
     lines: ["software"],
+    minor: true,
     when: "Dec 2026",
     start: "2026-12",
     role: "Solo project",
@@ -658,6 +662,7 @@ export const projects = [
     short: "audiorip",
     complexity: 2,
     lines: ["software"],
+    minor: true,
     when: "Dec 2026",
     start: "2026-12",
     role: "Solo project",
@@ -689,6 +694,7 @@ export const projects = [
     short: "Allocator",
     complexity: 2,
     lines: ["academic"],
+    minor: true,
     when: "Feb – Mar 2025",
     start: "2025-02",
     role: "Solo project",
