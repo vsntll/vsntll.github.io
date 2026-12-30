@@ -411,6 +411,9 @@ export const projects = [
       "DFMEA ranked by RPN; design reviews presented to team leads and sponsors.",
     ],
     notes: "Team car; no public repository.",
+    images: [
+      { src: "assets/projects/nittany-board.jpg", w: 1600, h: 900, alt: "Green circuit board seen from above: an STM32 at center left, a marked high-voltage section separated from the low-voltage side at the top, and a power module at the lower right.", caption: "The control board, partly assembled. The isolated high-voltage section is at the top left." },
+    ],
     stack: ["KiCad", "STM32", "C", "CAN", "RapidHarness", "Oscilloscope", "Logic analyzer"],
     map: { x: 790, y: 720, label: [16, 6, "start"] },
   },
