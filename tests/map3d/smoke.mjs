@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { chromium, devices } from "playwright";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".ttf": "font/ttf" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".jpg": "image/jpeg" };
 const server = createServer(async (req, res) => {
   const path = normalize(join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)));
   if (!path.startsWith(normalize(root))) { res.writeHead(403); return res.end(); }
