@@ -269,7 +269,7 @@ export const projects = [
     notes: "Machine learning with scikit-learn models retrained on a schedule; no neural networks.",
     stack: ["Python", "scikit-learn", "pandas", "SQLite", "GitHub Actions", "GitHub Pages"],
     repo: "https://github.com/vsntll/xValue",
-    site: "https://vsntll.github.io/xValue",
+    site: "https://vsntll.github.io/xValue/",
     map: { x: 600, y: 140, label: [0, -18, "middle"] },
   },
   {
