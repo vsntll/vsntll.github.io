@@ -145,14 +145,13 @@
 @media (max-width: 1100px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .legend { padding: var(--s6) var(--s5); }
-  .map { max-height: none; }
+  .map { max-height: none; overflow: hidden; } /* the town is drawn past the edges and would cover the legend above */
   .legend__hint, .netmap__caption { display: none; }
 }
 @media (max-width: 600px) {
   .legend { padding: var(--s6) var(--s4) var(--s5); }
   .netmap__caption { display: none; }
   .stn__code { display: none; }
-  .map.is-portrait { overflow: hidden; } /* the town runs past the edges; names are placed inside */
   .map.is-portrait .stn__label { font-size: 22px; }
   .stn__hit { r: 40; }
   .backdrop { -webkit-mask-image: none; mask-image: none; }
