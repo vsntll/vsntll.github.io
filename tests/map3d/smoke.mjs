@@ -1,6 +1,6 @@
 // Browser smoke tests for the 3D map toggle. Run: npm run test:smoke (uses the installed Chrome).
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
@@ -16,7 +16,7 @@ const server = createServer(async (req, res) => {
     const body = await readFile(file);
     res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream", "cache-control": "no-store" });
     res.end(body);
-  } catch { res.writeHead(404); res.end(); }
+  } catch { res.writeHead(404, { "content-type": "text/html" }); res.end(await readFile(join(root, "404.html"))); } // as GitHub Pages does
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}/`;
@@ -192,6 +192,8 @@ await check("the name, bio and Person data are in the HTML without JavaScript", 
   const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   assert.equal(person["@type"], "Person");
   assert.equal(person.sameAs.length, 2);
+  const linked = await page.locator('main a[href^="p/"]').evaluateAll((as) => new Set(as.map((a) => a.getAttribute("href"))).size);
+  assert.equal(linked, (await readdir(join(root, "p"))).length, "a project has no link in the plain HTML");
 }, {}, { javaScriptEnabled: false });
 
 await check("the project list links to the plain pages, and a click opens the project on the map", async (page) => {
@@ -201,6 +203,54 @@ await check("the project list links to the plain pages, and a click opens the pr
   await link.click();
   await page.waitForFunction(() => location.hash === "#/p/rtos-kernel" && location.pathname === "/");
   await page.waitForSelector('[data-view="project"]:not([hidden]) h1');
+});
+
+await check("on a phone Resume and Email show under the availability line without opening the menu", async (page) => {
+  await page.goto(base);
+  const cta = page.locator(".legend__cta a");
+  assert.deepEqual(await cta.allInnerTexts(), ["Resume", "Email"]);
+  for (const a of await cta.all()) assert.ok(await a.isVisible() && (await a.boundingBox()).y < 600, "not on the first screen");
+  assert.equal((await page.request.get(base + (await cta.first().getAttribute("href")))).status(), 200, "resume missing");
+}, {}, { ...devices["iPhone SE"], defaultBrowserType: undefined });
+
+await check("Start here comes right after the first screen, and the small projects fold under More", async (page) => {
+  await page.goto(base);
+  await page.waitForSelector(".chart__row");
+  assert.ok(await page.evaluate(() => document.querySelector(".hero").nextElementSibling.matches(".start")));
+  assert.equal(await page.locator(".more__list a").first().isVisible(), false, "More should start closed");
+  await page.locator(".linefilter__btn", { hasText: "Academic" }).click();
+  assert.ok(await page.locator('.more__list a[href="p/memory-allocator/"]').isVisible(), "a filter match stayed hidden in More");
+  assert.match(await page.locator(".linefilter__status").innerText(), /^3 projects/);
+  await page.locator('.more__list a[href="p/memory-allocator/"]').click();
+  await page.waitForFunction(() => location.hash === "#/p/memory-allocator" && location.pathname === "/");
+});
+
+for (const [name, context] of [["a laptop", {}], ["a phone", { ...devices["iPhone SE"], defaultBrowserType: undefined }]]) {
+  await check(`every plain project page has contact links and working previous and next links on ${name}`, async (page, errors) => {
+    const seen = new Set();
+    for (const id of await readdir(join(root, "p"))) {
+      await page.goto(`${base}p/${id}/`);
+      for (const q of ["resume.pdf", "mailto:", "linkedin.com", "github.com/vsntll"]) assert.ok(await page.locator(`footer a[href*="${q}"]`).isVisible(), `${id}: no ${q}`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${id} scrolls sideways`);
+      for (const u of await page.locator("a").evaluateAll((as) => as.map((a) => a.href.split("#")[0]))) if (u.startsWith(base)) seen.add(u);
+      assert.ok(await page.locator(".pp__step--next").isVisible(), `${id}: no next project`);
+    }
+    for (const u of seen) assert.equal((await page.request.get(u)).status(), 200, u);
+    if (context.isMobile) {
+      await page.locator(".menu-toggle").click();
+      assert.ok(await page.locator(".topbar a", { hasText: "Resume" }).isVisible(), "menu did not open");
+    }
+    assert.deepEqual(errors, []);
+  }, {}, context);
+}
+
+await check("a broken link at any depth shows the site's own 404 page, styled and with a way back", async (page) => {
+  const r = await page.goto(base + "p/no-such-project/deeper");
+  assert.equal(r.status(), 404);
+  assert.equal(await page.locator("h1").innerText(), "No station here");
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".topbar")).position), "sticky", "styles did not load");
+  await page.locator(".sign__links a").first().click();
+  await page.waitForSelector(".map");
 });
 
 await check("the page uses US spelling", async (page) => {
