@@ -18,9 +18,11 @@ def get(url):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
+LINK = "Link to the portfolio page"  # README-only commits that point at this site; not news, so they never move a project up the board
+
 def by_hand(c):
     subject = c["commit"]["message"]
-    return not (subject.startswith(("Merge ", "Auto refresh", "Auto-refresh")) or (c.get("author") or {}).get("type") == "Bot"
+    return not (subject.startswith(("Merge ", "Auto refresh", "Auto-refresh", LINK)) or (c.get("author") or {}).get("type") == "Bot"
                 or "[bot]" in c["commit"]["author"]["name"])
 
 def main():
@@ -33,6 +35,8 @@ def main():
             at = get(f"https://api.github.com/repos/{full}")["pushed_at"]
             commits = get(f"https://api.github.com/repos/{full}/commits?per_page=100")
             last = next((c["commit"] for c in commits if by_hand(c)), None)
+            if last and commits[0]["commit"]["message"].startswith(LINK):
+                at = last["committer"]["date"]
             subject = last["message"].splitlines()[0].strip() if last else ""
             pushes[f"https://github.com/{full}".lower()] = {"at": at, "msg": subject if len(subject) <= 120 else subject[:119].rstrip() + "…"}
             if last:
