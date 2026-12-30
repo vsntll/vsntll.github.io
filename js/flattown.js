@@ -5,7 +5,7 @@ import { planTown } from "./map3d/town.js";
 import { SLAB } from "./map3d/scatter.js";
 import { trainAt, cycleOf } from "./map3d/schedule.js";
 import { routePath, allLines } from "./network.js";
-import { paused } from "./motion.js";
+import { paused, lite, whileInView } from "./motion.js";
 
 // World units (3D) to map pixels: the inverse of layout.js toWorld.
 const X = (x) => x * 10 + 685, Y = (z) => z * 10 + 415;
@@ -53,9 +53,10 @@ export function drawTown() {
 // Same feel as the 3D trains, in map pixels (10 px to a world unit).
 const SPEED = { accel: 12, vmax: 40, dwell: 2 };
 const CAR = 22, GAP = 1;
+const STEP = 1000 / (lite ? 15 : 30); // every move redraws the map, and trains cover only 40 px a second
 const car = () => s("g", { class: "train__unit" }, s("rect", { class: "train__car", x: -CAR / 2, y: -6, width: CAR, height: 12, rx: 4 }), s("rect", { class: "train__band", x: -CAR / 2 + 3, y: -2, width: CAR - 6, height: 4, rx: 1 }));
 
-// Trains on every line: three on the software circle, one elsewhere. Runs only while the map is on screen and motion is on.
+// Trains on every line: three on the software circle, one elsewhere. Runs only while a good part of the map is on screen and motion is on.
 export function runTrains(svg) {
   const trains = allLines.flatMap(({ id }) => {
     const path = routePath(id), n = id === "software" ? 3 : 1;
@@ -73,12 +74,12 @@ export function runTrains(svg) {
   };
   let t = 0, last = 0, raf = 0, seen = false;
   const tick = (now) => {
-    t += Math.min(0.1, (now - (last || now)) / 1000); last = now;
-    place(t);
+    if (!last) last = now;
+    if (now - last >= STEP - 4) { t += Math.min(0.1, (now - last) / 1000); last = now; place(t); } // 4 ms of slack for uneven frames
     raf = seen && !paused() ? requestAnimationFrame(tick) : 0;
   };
   const sync = () => { if (seen && !paused() && !raf) { last = 0; raf = requestAnimationFrame(tick); } };
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(svg);
+  whileInView(svg, (v) => { seen = v; sync(); });
   new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); // Play motion
   place(0);
   return trains.map((tr) => tr.el);

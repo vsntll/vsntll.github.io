@@ -7,7 +7,7 @@ import { buildStations } from "./stations.js";
 import { buildTrains } from "./trains.js";
 import { buildDecor } from "./decor.js";
 import { cull } from "./labels.js";
-import { paused } from "../motion.js";
+import { paused, whileInView } from "../motion.js";
 
 const coarse = () => matchMedia("(pointer: coarse)").matches;
 
@@ -109,8 +109,7 @@ export async function mount(host, { onProgress = () => {}, onFail = () => {} } =
     if (!degraded && frames > 30) { slow = dt > 1 / 40 ? slow + 1 : 0; if (slow > 60) { setQuality(0); degraded = true; } }
   };
   const sync = () => { last = performance.now(); renderer.setAnimationLoop(on && seen ? loop : null); };
-  const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); });
-  io.observe(host);
+  const io = whileInView(host, (v) => { seen = v; sync(); });
   sync();
 
   renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); onFail(); });
