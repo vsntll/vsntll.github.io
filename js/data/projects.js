@@ -119,6 +119,9 @@ export const projects = [
     notes: "The replay window resets on reconnect; that limit is written down in the code.",
     stack: ["Java 21", "Spring Boot", "PostgreSQL", "Flyway", "REST", "Testcontainers", "Docker", "k3s", "Rancher", "Ansible", "AWS"],
     repo: "https://github.com/vsntll/ground-station-service",
+    images: [
+      { src: "assets/projects/ground-station-rancher.png", w: 1440, h: 760, alt: "Rancher dashboard for the ground-station namespace, showing every resource active and no warnings or errors.", caption: "The ground-station namespace in Rancher, running on AWS." },
+    ],
     map: { x: 1040, y: 390, label: [12, -18, "start"] },
   },
   {
