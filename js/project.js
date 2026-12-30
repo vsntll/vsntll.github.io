@@ -30,6 +30,14 @@ function neighbours(p) {
   return { prev: byId[order[i - 1]], next: byId[order[i + 1]] };
 }
 
+// Copies the address of the project's plain page (p/<id>/), which has its own link preview. If copying is blocked, opens it.
+function copyLink(id) {
+  const url = new URL(`p/${id}/`, document.baseURI).href;
+  const text = h("span", { "aria-live": "polite" }, "Copy link");
+  const copy = async () => { try { await navigator.clipboard.writeText(url); text.textContent = "Link copied"; } catch { location.href = url; } };
+  return h("button", { type: "button", class: "btn btn--on", onclick: copy }, icon("link"), text);
+}
+
 export function renderProject(host, id) {
   const p = byId[id];
   host.replaceChildren();
@@ -60,9 +68,10 @@ export function renderProject(host, id) {
         h("div", {}, h("dt", {}, "When"), h("dd", {}, p.when)),
         p.role ? h("div", {}, h("dt", {}, "Role"), h("dd", {}, p.role)) : null,
         p.team ? h("div", {}, h("dt", {}, "Team"), h("dd", {}, p.team)) : null),
-      (p.repo || p.site) ? h("div", { class: "sign__links" },
+      h("div", { class: "sign__links" },
         p.repo ? h("a", { class: "btn btn--on", href: p.repo, target: "_blank", rel: "noopener" }, icon("github"), h("span", {}, "Source on GitHub")) : null,
-        p.site ? h("a", { class: "btn btn--on", href: p.site, target: "_blank", rel: "noopener" }, icon("external"), h("span", {}, "Live site")) : null) : null),
+        p.site ? h("a", { class: "btn btn--on", href: p.site, target: "_blank", rel: "noopener" }, icon("external"), h("span", {}, "Live site")) : null,
+        copyLink(p.id))),
     h("div", { class: "sign__strip", "aria-hidden": "true" }, h("span", { class: "sign__train" })));
 
   const results = h("section", { class: "pp__results", "aria-labelledby": "pp-results" },
