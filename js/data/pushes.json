@@ -5,12 +5,12 @@
     "msgAt": "2026-05-06T22:53:27Z"
   },
   "https://github.com/vsntll/access-log-api": {
-    "at": "2026-09-15T01:16:14Z",
-    "msg": "Skip scope-down-scoping test when the tenant ignores requested scope",
-    "msgAt": "2026-09-15T01:15:49Z"
+    "at": "2026-12-30T23:30:21Z",
+    "msg": "Give CI placeholder Auth0 settings so the API starts without secrets",
+    "msgAt": "2026-12-30T23:30:18Z"
   },
   "https://github.com/vsntll/audiorip": {
-    "at": "2026-12-30T05:48:13Z",
+    "at": "2026-12-30T05:47:12Z",
     "msg": "Add README with setup, usage and known limits",
     "msgAt": "2026-12-30T05:47:12Z"
   },
@@ -25,17 +25,17 @@
     "msgAt": "2025-08-13T20:26:26Z"
   },
   "https://github.com/vsntll/embedded-telemetry-gateway": {
-    "at": "2026-12-06T19:21:28Z",
+    "at": "2026-12-06T19:21:06Z",
     "msg": "Add Linux build and k8s bridge notes and allow manual CI runs",
     "msgAt": "2026-12-06T19:21:06Z"
   },
   "https://github.com/vsntll/gas-turbine-speed-governor": {
-    "at": "2026-08-20T15:32:28Z",
+    "at": "2026-08-20T13:35:43Z",
     "msg": "Fix bugs and unused links within README",
     "msgAt": "2026-08-20T13:35:43Z"
   },
   "https://github.com/vsntll/ground-station-service": {
-    "at": "2026-12-06T19:21:30Z",
+    "at": "2026-12-06T19:21:19Z",
     "msg": "Allow starting CI by hand with workflow_dispatch",
     "msgAt": "2026-12-06T19:21:19Z"
   },
@@ -45,33 +45,33 @@
     "msgAt": "2025-11-07T04:14:50Z"
   },
   "https://github.com/vsntll/project-compression": {
-    "at": "2025-12-09T01:33:38Z",
+    "at": "2025-12-09T01:33:28Z",
     "msg": "README.md Update",
     "msgAt": "2025-12-09T01:33:28Z"
   },
   "https://github.com/vsntll/qt-embedded-camera-viewer": {
-    "at": "2026-08-20T22:24:25Z",
+    "at": "2026-07-17T01:24:32Z",
     "msg": "Fix countNonZero test: multi-channel comparison result needs reshape(1) first",
     "msgAt": "2026-07-17T01:24:32Z"
   },
   "https://github.com/vsntll/rtos-kernel-from-scratch": {
-    "at": "2026-09-06T22:27:35Z",
+    "at": "2026-07-22T22:44:58Z",
     "msg": "Add a distinct visual to each website Part tab (priority-inheritance bars, protocol stack, multi-board fan-in, percepti\u2026",
     "msgAt": "2026-07-22T22:44:58Z"
   },
   "https://github.com/vsntll/sdrlab": {
-    "at": "2026-09-10T23:05:05Z",
+    "at": "2026-09-10T20:48:33Z",
     "msg": "Update READMEs to match current flowgraphs, .grc, and selftest",
     "msgAt": "2026-09-10T20:48:33Z"
   },
   "https://github.com/vsntll/xsnap": {
-    "at": "2026-11-15T02:57:17Z",
+    "at": "2026-11-15T02:57:16Z",
     "msg": "Regenerate site with the roulette wheel startup",
     "msgAt": "2026-11-15T02:57:16Z"
   },
   "https://github.com/vsntll/xvalue": {
-    "at": "2026-12-29T15:51:23Z",
-    "msg": "Mark the weekly build release as Latest on every refresh",
-    "msgAt": "2026-12-07T22:44:10Z"
+    "at": "2026-12-31T15:13:54Z",
+    "msg": "Rebuild the page from the current template on every deploy",
+    "msgAt": "2026-12-30T23:51:38Z"
   }
 }
