@@ -714,6 +714,12 @@ export const projects = [
     overview: [
       "A course allocator (the CS:APP malloc lab) where my part is the allocator itself: 14 segregated free lists searched by size class, block splitting, and merging a freed block with its free neighbour, all at 16-byte alignment.",
     ],
+    flow: [
+      ["malloc(size)", "16-byte aligned"],
+      ["Size class", "14 free lists"],
+      ["Split block", "or extend the heap"],
+      ["free(ptr)", "merge with next free block"],
+    ],
     results: [{ value: "14", label: "size-class free lists" }],
     built: [
       "Segregated free lists with splitting and heap extension.",
@@ -739,6 +745,13 @@ export const projects = [
       "Heuristic design-space exploration of an out-of-order CPU on SimpleScalar benchmarks.",
     overview: [
       "Searches an 18-parameter out-of-order microarchitecture with SimpleScalar on five benchmarks, against four energy, delay and area objectives, using a heuristic proposal engine instead of random sampling.",
+    ],
+    flow: [
+      ["Proposal engine", "heuristic, not random"],
+      ["Validator", "cache and pipeline rules"],
+      ["SimpleScalar", "5 benchmarks"],
+      ["Score", "energy · delay · area"],
+      ["Next design", "up to 1,000 per goal"],
     ],
     results: [
       { value: "18", label: "microarchitecture parameters" },
@@ -767,6 +780,13 @@ export const projects = [
     summary: "A 5-stage pipelined MIPS-style datapath in Verilog.",
     overview: [
       "A five-stage MIPS-style datapath with a forwarding unit on both ALU inputs and a hazard unit that stalls on load-use.",
+    ],
+    flow: [
+      ["Fetch", "next instruction"],
+      ["Decode", "stall on load-use"],
+      ["Execute", "forwarding on both inputs"],
+      ["Memory", "loads and stores"],
+      ["Write back", "result to register"],
     ],
     results: [{ value: "5", label: "pipeline stages" }],
     built: ["Forwarding with 3:1 muxes on both ALU inputs.", "Load-use hazard detection and stall."],
