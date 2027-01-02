@@ -12,7 +12,7 @@ import { renderLine } from "./line.js";
 import { announce } from "./board.js";
 import { buildPlanner } from "./journey.js";
 import { buildPreview } from "./preview.js";
-import { byId, lineInfo } from "./network.js";
+import { byId, lineInfo, projectsUsing } from "./network.js";
 
 const $ = (slot) => document.querySelector(`[data-slot="${slot}"]`);
 const root = document.documentElement;
@@ -24,9 +24,21 @@ $("hint").textContent = "Point at a line to trace it. Every station opens its pr
 
 $("contact-footer").append(h("button", { type: "button", class: "btn print-btn", onclick: () => print() }, icon("print"), h("span", {}, "Print a pocket map")));
 
-$("toolbox").append(...toolbox.map((g) => h("div", { class: "strip", "data-line": g.line },
-  h("h4", { class: "strip__name" }, g.group),
-  h("ul", { class: "strip__items" }, g.items.map((t) => h("li", {}, h("span", {}, t)))))));
+// Pressing a tool lists the projects that use it under its strip; pressing it again closes the list.
+$("toolbox").append(...toolbox.map((g) => {
+  const proof = h("div", { class: "strip__proof", id: `proof-${g.line}`, role: "status", hidden: true });
+  const toggle = (e) => {
+    const btn = e.currentTarget, open = btn.getAttribute("aria-expanded") !== "true";
+    strip.querySelectorAll("button").forEach((b) => b.setAttribute("aria-expanded", String(b === btn && open)));
+    proof.hidden = !open;
+    proof.replaceChildren(h("span", {}, `${btn.textContent} is used in:`), ...projectsUsing(btn.textContent).map((p) => h("a", { href: `p/${p.id}/` }, p.name)));
+  };
+  const strip = h("div", { class: "strip", "data-line": g.line },
+    h("h4", { class: "strip__name" }, g.group),
+    h("ul", { class: "strip__items" }, g.items.map((t) => h("li", {}, h("button", { type: "button", "aria-expanded": "false", "aria-controls": proof.id, onclick: toggle }, t)))),
+    proof);
+  return strip;
+}));
 $("offmap").append(...offMap.map((o) => h("li", { class: "offmap__item" }, h("span", { class: "offmap__mark", "aria-hidden": "true" }), h("h4", {}, o.title), h("p", {}, o.text))));
 
 // ---------- Live parts ----------

@@ -9,7 +9,11 @@
 .strip__name { font-weight: 800; font-size: var(--fs-small); padding-top: 0.35rem; }
 .strip__items { display: flex; flex-wrap: wrap; row-gap: var(--s2); }
 .strip__items li { padding: 0 var(--s2); background: linear-gradient(var(--c), var(--c)) center / 100% 4px no-repeat; }
-.strip__items span { display: inline-block; background: var(--white); border: 2px solid var(--c); border-radius: var(--r-pill); padding: 0.2rem 0.7rem 0.1rem; font-weight: 700; font-size: var(--fs-label); }
+.strip__items button { display: inline-block; color: inherit; cursor: pointer; background: var(--white); border: 2px solid var(--c); border-radius: var(--r-pill); padding: 0.2rem 0.7rem 0.1rem; font-weight: 700; font-size: var(--fs-label); }
+.strip__items button:hover, .strip__items button[aria-expanded="true"] { background: var(--ink); color: var(--white); }
+.strip__proof { grid-column: -2; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--fs-label); }
+.strip__proof[hidden] { display: none; }
+.strip__proof a { font-weight: 700; }
 .offmap { display: grid; gap: var(--s5); }
 .offmap__item { display: grid; grid-template-columns: 1.5rem 1fr; column-gap: var(--s3); }
 .offmap__mark { grid-row: span 2; width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; border-radius: 50%; border: 3px dashed var(--ink-3); animation: spin 14s linear infinite; }

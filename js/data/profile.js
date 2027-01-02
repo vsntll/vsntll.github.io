@@ -52,6 +52,24 @@ export const toolbox = [ // line sets each strip's color
   { group: "Machine learning", line: "ml", items: ["scikit-learn", "PyTorch", "pandas"] },
 ];
 
+// Toolbox names that a project's stack doesn't list word for word: the projects that show them anyway.
+export const shownIn = {
+  C: ["gas-turbine-governor"],
+  "C++": ["hwstats"],
+  Java: ["ground-station"],
+  SQL: ["ground-station", "access-log-api", "xvalue", "gas-turbine-governor"],
+  "Cortex-M4": ["gas-turbine-governor"],
+  STM32: ["gas-turbine-governor"],
+  QEMU: ["gas-turbine-governor"],
+  "RTOS internals": ["rtos-kernel"],
+  "4-layer PCB": ["nittany-motorsports"],
+  "Power distribution": ["nittany-motorsports", "sorting-cell"],
+  "Hand soldering": ["sorting-cell"],
+  REST: ["access-log-api"],
+  Qt: ["qt-camera-viewer"],
+  PID: ["gas-turbine-governor"],
+};
+
 // The personal side. Short and true.
 export const offMap = [
   { title: "HackPSU", text: "Two years as Director of Entertainment for Penn State's hackathon, then on the logistics team." },
