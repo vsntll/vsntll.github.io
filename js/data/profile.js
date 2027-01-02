@@ -144,6 +144,32 @@ export const roles = [
     id: "software", line: "software", title: "Software",
     intro: "I build services, data pipelines and Linux apps: a Spring Boot ground station deployed to AWS, a football model that retrains and republishes itself, and a C++ camera viewer. At Outlier, my root-cause work cut flaky tests 30%.",
     projects: ["ground-station", "xvalue", "qt-camera-viewer"],
+    does: [
+      "Backend services in Java and Spring Boot: TCP ingest, PostgreSQL, and a documented REST API.",
+      "Data pipelines in Python: 14 steps and ten sources behind one schema, mirrored to SQLite.",
+      "Deployment: Docker images, Ansible playbooks, and a single-node k3s cluster on AWS managed by Rancher.",
+      "Tests and CI: JUnit 5 with a real PostgreSQL through Testcontainers, pytest, and GitHub Actions.",
+      "C++ on Linux: threaded video capture, OpenCV processing and a Qt interface.",
+    ],
+    jobs: {
+      "Outlier": [
+        "Developed and validated C/C++ and Python solutions for agentic engineering tasks used to train and evaluate LLMs; wrote unit tests and documentation, and reviewed peers' code.",
+        "Built GitHub Actions CI pipelines and Linux test harnesses for C, C++ and Python; root-cause work cut flaky tests 30% and triage time 25%.",
+        "Tracked defects in Jira.",
+      ],
+      "Nittany Motorsports (Penn State FSAE)": [
+        "Wrote C firmware for a two-node CAN network: one node read steering angle, wheel speed and brake pressure; the other computed vehicle dynamics and drove the dash and brake lights.",
+      ],
+    },
+    numbers: [["ground-station", 2], ["xvalue", 0], ["ground-station", 1]],
+    skills: {
+      "Languages": ["Java", "Python", "C++", "C", "SQL", "TypeScript", "Bash"],
+      "Backend": ["Spring Boot", "PostgreSQL", "Flyway", "REST", "Maven"],
+      "Deployment": ["Docker", "Kubernetes (k3s)", "Rancher", "Ansible", "AWS EC2", "GitHub Actions", "Linux"],
+      "Test and data": ["JUnit 5", "Testcontainers", "pytest", "Valgrind", "pandas", "scikit-learn"],
+    },
+    notes: "The ground station was deployed and demoed on AWS. xValue uses scikit-learn models, not neural networks.",
+    more: ["access-log-api", "xsnap", "hwstats", "image-compression"],
   },
 ];
 
