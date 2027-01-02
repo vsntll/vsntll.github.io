@@ -224,6 +224,7 @@ export const projects = [
     notes: "Priority scheduling runs in the host build; the M4 port does round-robin context switching. Runs in QEMU.",
     stack: ["C", "ARM assembly", "Cortex-M4", "QEMU", "ROS 2", "Micro XRCE-DDS", "Gazebo", "ASan / UBSan"],
     repo: "https://github.com/vsntll/RTOS-Kernel-From-Scratch",
+    site: "https://vsntll.github.io/RTOS-Kernel-From-Scratch/",
     map: { x: 790, y: 530, label: [16, 6, "start"] },
   },
   {

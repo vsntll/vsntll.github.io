@@ -104,8 +104,9 @@ await check("a one-finger swipe over the 3D view scrolls the page", async (page)
 await check("a station label opens its project", async (page) => {
   await page.goto(base + "?debug");
   await open3d(page);
+  await page.context().route("https://vsntll.github.io/**", (r) => r.fulfill({ contentType: "text/html", body: "live site" }));
   await page.locator(".map3d__label", { hasText: "RTOS" }).evaluate((a) => a.click());
-  await page.waitForURL(base + "p/rtos-kernel/");
+  await page.waitForURL("https://vsntll.github.io/RTOS-Kernel-From-Scratch/");
 });
 
 await check("on a phone the flat map fits the screen with every station name showing inside it", async (page) => {
@@ -200,7 +201,7 @@ await check("the name, bio and Person data are in the HTML without JavaScript", 
 await check("clicking a project opens its live site or its own page, and Back returns to the same spot", async (first) => {
   await first.context().route("https://vsntll.github.io/**", (r) => r.fulfill({ contentType: "text/html", body: "<title>live site</title>" }));
   for (const [q, to] of [
-    ['.chart a[href="p/rtos-kernel/"]', base + "p/rtos-kernel/"], [".chart__name a >> text=xValue", "https://vsntll.github.io/xValue/"],
+    ['.chart a[href="p/ground-station/"]', base + "p/ground-station/"], [".chart__name a >> text=RTOS", "https://vsntll.github.io/RTOS-Kernel-From-Scratch/"], [".chart__name a >> text=xValue", "https://vsntll.github.io/xValue/"],
     ['.stn[data-id="xvalue"]', "https://vsntll.github.io/xValue/"], ['.stn[data-id="sdrlab"]', base + "p/sdrlab/"],
     [".start__card >> nth=0", base + "p/sorting-cell/"], [".arr__link >> nth=0", null],
     [".trunk__link >> nth=0", "https://vsntll.github.io/Gas-Turbine-Speed-Governor/"], [".job__link", base + "p/nittany-motorsports/"],
