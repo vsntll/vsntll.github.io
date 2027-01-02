@@ -55,7 +55,7 @@
       <p>Suffield, CT · open to relocation · U.S. Citizen</p>
       <div class="sign__links"><a class="btn btn--on" href="../assets/resume-hardware.pdf" target="_blank" rel="noopener">Resume (PDF)</a><a class="btn btn--on" href="mailto:avasantlal@gmail.com">Email</a></div>
     </div><div class="sign__strip" aria-hidden="true"><span class="sign__train"></span></div></header>
-    <section class="start start--role" aria-labelledby="role-projects">
+    <section class="start" aria-labelledby="role-projects">
       <h2 id="role-projects" class="sub-title">Three projects to start with</h2>
       <ul class="start__list">
           <li><a class="start__card" href="../p/nittany-motorsports/" data-line="hardware"><span class="bullet" data-line="hardware" aria-hidden="true">H</span><b class="start__name">Nittany Motorsports FSAE</b><span class="start__summary">Embedded systems intern on Penn State's Formula SAE electrical team: control PCB, CAN firmware and power distribution for the car.</span></a></li>
@@ -63,6 +63,19 @@
           <li><a class="start__card" href="../p/pipelined-processor/" data-line="academic"><span class="bullet" data-line="academic" aria-hidden="true">A</span><b class="start__name">Pipelined Processor</b><span class="start__summary">A 5-stage pipelined MIPS-style datapath in Verilog.</span></a></li>
       </ul>
     </section>
+    <div class="pp"><div class="pp__main">
+      <section class="pp__list"><h2 class="pp__h">What I do</h2><ul><li>Schematic and PCB layout in KiCad and Altium: mixed-signal boards, isolated I/O and multi-rail DC-DC power.</li><li>Power design: budgets, SPICE models, and wire, fuse and connector sizing with derating and voltage drop.</li><li>Assembly: hand-soldered 0603 parts and ICs, SMD rework and crimped cabling.</li><li>Bring-up in stages: short checks with the power off, a current-limited supply, rails verified, then flash.</li><li>Paperwork others can build from: BOMs, harness and one-line diagrams, I/O lists, FMEA and test reports.</li></ul></section>
+      <section><h2 class="pp__h">Experience</h2><ul class="jobs__list">
+        <li class="job" data-line="embedded"><div class="job__head"><span class="bullet" data-line="embedded" aria-hidden="true">E</span><div><h3 class="job__role">Embedded Systems Engineer Intern</h3><p class="job__org">Nittany Motorsports (Penn State FSAE) · State College, PA</p></div><span class="job__when mono">Aug 2023 – May 2024</span></div><ul class="job__points"><li>Designed a 4-layer mixed-signal STM32 board in KiCad with high-voltage isolation, 24 V distribution and multi-rail DC-DC conversion; picked the power and isolation parts through trade studies.</li><li>Sized wire and fuses, and drew the one-line power distribution, grounding scheme and wiring harness.</li><li>Took boards through fabrication, hand assembly, bring-up, temperature testing and fitting to the car, which passed FSAE electrical tech inspection.</li></ul></li>
+      </ul></section>
+      <section class="pp__story"><h2 class="pp__h">Debugging the optocoupler failure</h2><dl><dt>Symptom</dt><dd>The optocoupler isolating the high-voltage side from the low-voltage side kept failing under load.</dd><dt>Ruled out</dt><dd>Bad parts: replacement optocouplers failed the same way. Wiring: continuity checks and a harness inspection found no faults.</dd><dt>Cause</dt><dd>The isolation design itself. It was a ground-reference problem: the isolated side had no supply of its own.</dd><dt>Fix</dt><dd>I added an isolated DC-DC converter to give that side its own supply, confirmed it with scope measurements, and recorded the failure in the FMEA.</dd></dl></section>
+      <section><h2 class="pp__h">Education</h2><p><b>B.S. Computer Engineering, minor in Computer Science</b><br>The Pennsylvania State University · Aug 2022 – May 2026</p></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl><div class="pp__result"><dt class="pp__value">4</dt><dd>layer mixed-signal control PCB<br><a href="../p/nittany-motorsports/">Nittany Motorsports FSAE</a></dd></div><div class="pp__result"><dt class="pp__value">7</dt><dd>optocouplers isolating the I/O<br><a href="../p/sorting-cell/">PLC Training Cell (Capstone)</a></dd></div><div class="pp__result"><dt class="pp__value">Pass</dt><dd>FSAE electrical tech inspection<br><a href="../p/nittany-motorsports/">Nittany Motorsports FSAE</a></dd></div></dl></section>
+      <section class="pp__stack"><h2 class="pp__h">Skills</h2><h3>Design</h3><ul><li>KiCad</li><li>Altium</li><li>SPICE</li><li>DC-DC power</li><li>HV/LV isolation</li><li>Component selection</li><li>BOMs</li></ul><h3>Bench</h3><ul><li>Oscilloscope</li><li>Logic analyzer</li><li>Spectrum analyzer</li><li>Bench supplies</li><li>SMD soldering</li><li>LabVIEW</li></ul><h3>Wiring and CAD</h3><ul><li>RapidHarness</li><li>SolidWorks</li><li>AutoCAD</li></ul><h3>Controls and digital</h3><ul><li>STM32</li><li>ESP32</li><li>CAN</li><li>CODESYS</li><li>Simulink</li><li>Verilog</li><li>VHDL</li></ul></section>
+      <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>The car and the training cell were team projects; I owned the electrical work described here. The processor was simulated and synthesized, not run on an FPGA.</p></section>
+      <section><h2 class="pp__h">More projects</h2><ul class="pp__more"><li><a href="../p/gas-turbine-governor/">Gas-Turbine Speed Governor</a></li><li><a href="../p/telemetry-gateway/">Embedded Telemetry Gateway</a></li></ul></section>
+    </aside></div>
   </main>
 
   <footer class="terminus">
