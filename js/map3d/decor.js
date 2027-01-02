@@ -1,7 +1,7 @@
 // Scenery: the town (streets, buildings, trees), drifting clouds, and a cloud parked on the AWS tower.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { planTown } from "./town.js";
+import { planTown, VENUES } from "./town.js";
 import { AWS } from "./layout.js";
 import { groundAt } from "./world.js";
 
@@ -26,6 +26,32 @@ function trees(spots) {
     spots.map((t) => ({ ...t, color: t.v > 0.86 ? BLOSSOM[Math.floor(t.v * 20) % 2] : GREENS[Math.floor(t.v * 40) % 4] })),
     (t) => { v.set(t.x, t.y + t.h * 0.5 + 0.45 * t.h, t.z); s3.setScalar(0.75 + t.h * 0.45); });
   return [trunks, crowns];
+}
+
+// Stadiums: a low stand with the field painted on top, level at the highest ground under it.
+function stadiums() {
+  return VENUES.map((f) => {
+    const cv = Object.assign(document.createElement("canvas"), { width: 428, height: 264 }), g = cv.getContext("2d");
+    g.fillStyle = "#c9ced3"; g.fillRect(0, 0, 428, 264);
+    ["#e0533d", "#3d6fe0", "#f2b84b", "#fbfbf8"].forEach((col, i) => { g.strokeStyle = col; g.lineWidth = 12; g.setLineDash([9, 39]); g.lineDashOffset = i * 12; g.strokeRect(14, 14, 400, 236); });
+    g.setLineDash([]); g.translate(28, 28);
+    for (let i = 0; i < 10; i++) { g.fillStyle = i % 2 ? "#5da14f" : "#67ad58"; g.fillRect(i * 37.2, 0, 37.2, 208); }
+    g.strokeStyle = "#fff"; g.lineWidth = 3;
+    if (f.kind === "football") {
+      g.fillStyle = "#d90f2e"; g.fillRect(0, 0, 34, 208); g.fillStyle = "#0b5fd7"; g.fillRect(338, 0, 34, 208);
+      for (let i = 0; i <= 10; i++) { g.beginPath(); g.moveTo(34 + i * 30.4, 0); g.lineTo(34 + i * 30.4, 208); g.stroke(); }
+    } else {
+      g.strokeRect(8, 8, 356, 192); g.strokeRect(8, 54, 52, 100); g.strokeRect(312, 54, 52, 100);
+      g.beginPath(); g.moveTo(186, 8); g.lineTo(186, 200); g.stroke(); g.beginPath(); g.arc(186, 104, 30, 0, 7); g.stroke();
+    }
+    const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+    const ys = [-0.5, 0, 0.5].flatMap((a) => [-0.5, 0, 0.5].map((b) => groundAt(f.x + a * f.w, f.z + b * f.d)));
+    const top = Math.max(...ys) + 0.35, h = top - Math.min(...ys);
+    const side = new THREE.MeshStandardMaterial({ color: "#aeb4ba", roughness: 0.9 }), face = new THREE.MeshStandardMaterial({ map, roughness: 0.95 });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(f.w, h, f.d), [side, side, face, side, side, side]);
+    m.position.set(f.x, top - h / 2, f.z); m.castShadow = m.receiveShadow = true;
+    return m;
+  });
 }
 
 // Streets: asphalt on a pale pavement strip, in short pieces that follow the hills.
@@ -113,7 +139,7 @@ function awsTower(st) {
 export function buildDecor(net) {
   const group = new THREE.Group(), sky = clouds();
   const town = planTown(net);
-  group.add(...streets(town.roads), ...buildings(town.buildings), ...trees(town.trees), sky);
+  group.add(...streets(town.roads), ...stadiums(), ...buildings(town.buildings), ...trees(town.trees), sky);
   const aws = net.stations.find((s) => s.id === AWS);
   if (aws) group.add(awsTower(aws));
   // Clouds drift slowly round the block.
