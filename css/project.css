@@ -64,6 +64,10 @@ main > .sign--missing { min-height: 60svh; } /* the 404 page: the footer reaches
 .pp__stack ul { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .pp__stack li { border: 2px solid var(--c); background: var(--c-tint); border-radius: var(--r-pill); padding: 0.2rem 0.7rem 0.1rem; font-weight: 700; font-size: var(--fs-label); }
 
+.pp__stack h3 { font-weight: 800; font-size: var(--fs-small); margin-bottom: var(--s2); }
+.pp__stack ul + h3 { margin-top: var(--s4); }
+.pp__more { display: grid; gap: var(--s2); font-weight: 700; }
+
 .pp__nav { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); border-top: 2px solid var(--ink); padding-top: var(--s5); }
 .pp__step { display: grid; gap: 0.3rem; padding: var(--s4); border-radius: var(--r-md); text-decoration: none; transition: background-color var(--t-fast) var(--ease); }
 .pp__step:hover { background: var(--c-tint); }

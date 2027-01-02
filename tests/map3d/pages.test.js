@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
 import { files } from "../../scripts/build-pages.mjs";
 import { projects } from "../../js/data/projects.js";
-import { startHere, roles, toolbox, shownIn } from "../../js/data/profile.js";
+import { startHere, roles, experience, toolbox, shownIn } from "../../js/data/profile.js";
 import { projectsUsing } from "../../js/network.js";
 
 const at = (path) => new URL(`../../${path}`, import.meta.url);
@@ -21,7 +21,10 @@ test("every role page has its own resume and names real projects", async () => {
   for (const r of roles) {
     await access(at(`assets/resume-${r.id}.pdf`));
     assert.ok(files[`${r.id}/index.html`].includes(`../assets/resume-${r.id}.pdf`) && !files[`${r.id}/index.html`].includes("assets/resume.pdf"), r.id);
-    for (const id of r.projects) assert.ok(projects.some((p) => p.id === id), id);
+    assert.deepEqual(Object.keys(r.jobs).filter((org) => !experience.some((e) => e.org === org)), [], r.id);
+    for (const [id, i] of r.numbers) assert.ok(projects.find((p) => p.id === id)?.results[i], `${r.id} ${id} ${i}`);
+    assert.ok(!r.more.some((id) => r.projects.includes(id)), `${r.id} lists a project twice`);
+    for (const id of [...r.projects, ...r.more]) assert.ok(projects.some((p) => p.id === id), id);
   }
 });
 

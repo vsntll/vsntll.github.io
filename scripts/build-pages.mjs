@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { projects } from "../js/data/projects.js";
-import { profile, lines, education, startHere, roles } from "../js/data/profile.js";
+import { profile, lines, education, experience, startHere, roles } from "../js/data/profile.js";
 import { byId, hrefOf, linesAt, lineInfo, lineLabel, neighbours } from "../js/network.js";
 import { ICONS } from "../js/dom.js";
 
@@ -13,6 +13,9 @@ const SITE = "https://vsntll.github.io/";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const list = (title, items) => items?.length ? `
       <section class="pp__list"><h2 class="pp__h">${title}</h2><ul>${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>` : "";
+
+const story = (s) => `
+      <section class="pp__story"><h2 class="pp__h">${esc(s.title)}</h2><dl>${s.steps.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>`;
 
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon--${name}">${ICONS[name].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
 const letter = (id) => lineInfo(id).letter;
@@ -89,8 +92,7 @@ ${head({ title: p.name, desc: p.summary, path: `p/${p.id}/`, type: "article", im
     <div class="pp"><div class="pp__main">${p.images ? `
       <div class="pp__shots">${p.images.map((i) => `<figure><img src="../../${i.src}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}"><figcaption>${esc(i.caption)}</figcaption></figure>`).join("")}</div>` : ""}
       <section class="pp__overview">${p.overview.map((t) => `<p>${esc(t)}</p>`).join("")}</section>${p.flow ? `
-      <section class="pp__flow"><h2 class="pp__h">How it flows</h2><ol class="flow" style="--n: ${p.flow.length}"><li class="flow__packet" aria-hidden="true"></li>${p.flow.map(([name, detail]) => `<li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>${esc(name)}</b><span>${esc(detail)}</span></li>`).join("")}</ol></section>` : ""}${p.story ? `
-      <section class="pp__story"><h2 class="pp__h">${esc(p.story.title)}</h2><dl>${p.story.steps.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>` : ""}${list("What I built", p.built)}${list("Under the hood", p.details)}
+      <section class="pp__flow"><h2 class="pp__h">How it flows</h2><ol class="flow" style="--n: ${p.flow.length}"><li class="flow__packet" aria-hidden="true"></li>${p.flow.map(([name, detail]) => `<li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>${esc(name)}</b><span>${esc(detail)}</span></li>`).join("")}</ol></section>` : ""}${p.story ? story(p.story) : ""}${list("What I built", p.built)}${list("Under the hood", p.details)}
     </div><aside class="pp__side">${p.results.length ? `
       <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl>${p.results.map((r) => `<div class="pp__result"><dt class="pp__value">${esc(r.value)}</dt><dd>${esc(r.label)}</dd></div>`).join("")}</dl></section>` : ""}${p.notes ? `
       <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>${esc(p.notes)}</p></section>` : ""}
@@ -110,7 +112,13 @@ ${head({ title: p.name, desc: p.summary, path: `p/${p.id}/`, type: "article", im
 };
 
 // A short page to link in applications for one kind of role. Every Resume button on it opens that role's resume.
+const job = (org, points) => {
+  const e = experience.find((x) => x.org === org);
+  return `
+        <li class="job" data-line="${e.line}"><div class="job__head"><span class="bullet" data-line="${e.line}" aria-hidden="true">${letter(e.line)}</span><div><h3 class="job__role">${esc(e.role)}</h3><p class="job__org">${esc(`${e.org} · ${e.where}`)}</p></div><span class="job__when mono">${esc(e.when)}</span></div><ul class="job__points">${points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></li>`;
+};
 const rolePage = (r) => {
+  const link = (id) => `<a href="../p/${id}/">${esc(byId[id].name)}</a>`;
   const pdf = `../assets/resume-${r.id}.pdf`;
   const { header, footer } = Object.fromEntries(Object.entries(frame("../")).map(([k, v]) => [k, v.replaceAll("../assets/resume.pdf", pdf)]));
   return `<!doctype html>
@@ -127,11 +135,21 @@ ${head({ title: r.title, desc: r.intro, path: `${r.id}/`, type: "website", img: 
       <p>${esc(profile.location)}</p>
       <div class="sign__links"><a class="btn btn--on" href="${pdf}" target="_blank" rel="noopener">Resume (PDF)</a><a class="btn btn--on" href="${mailto}">Email</a></div>
     </div><div class="sign__strip" aria-hidden="true"><span class="sign__train"></span></div></header>
-    <section class="start start--role" aria-labelledby="role-projects">
+    <section class="start" aria-labelledby="role-projects">
       <h2 id="role-projects" class="sub-title">Three projects to start with</h2>
       <ul class="start__list">${r.projects.map((id) => byId[id]).map((p) => card(p, `../p/${p.id}/`)).join("")}
       </ul>
     </section>
+    <div class="pp"><div class="pp__main">${list("What I do", r.does)}
+      <section><h2 class="pp__h">Experience</h2><ul class="jobs__list">${Object.entries(r.jobs).map(([org, points]) => job(org, points)).join("")}
+      </ul></section>${r.story ? story(byId[r.story].story) : ""}
+      <section><h2 class="pp__h">Education</h2><p><b>${esc(education.degree)}</b><br>${esc(`${education.school} · ${education.when}`)}</p></section>
+    </div><aside class="pp__side">
+      <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl>${r.numbers.map(([id, i]) => [id, byId[id].results[i]]).map(([id, n]) => `<div class="pp__result"><dt class="pp__value">${esc(n.value)}</dt><dd>${esc(n.label)}<br>${link(id)}</dd></div>`).join("")}</dl></section>
+      <section class="pp__stack"><h2 class="pp__h">Skills</h2>${Object.entries(r.skills).map(([group, names]) => `<h3>${esc(group)}</h3><ul>${names.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`).join("")}</section>
+      <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>${esc(r.notes)}</p></section>
+      <section><h2 class="pp__h">More projects</h2><ul class="pp__more">${r.more.map((id) => `<li>${link(id)}</li>`).join("")}</ul></section>
+    </aside></div>
   </main>
 
   ${footer}

@@ -254,4 +254,3 @@
 .arr__update-when { font-family: var(--mono); font-size: var(--fs-caption); color: var(--on-night-2); }
 .arr__update .bullet[data-line="trunk"] { --c: var(--on-night); --on: var(--night); }
 @media (max-width: 900px) { .arr__updates { grid-template-columns: 1fr; } }
-.start--role { padding-bottom: var(--s8); }
