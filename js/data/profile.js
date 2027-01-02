@@ -102,3 +102,6 @@ export const education = {
   start: "2022-08",
   end: "2026-05",
 };
+// The timetable row after graduation; end: null runs it to today.
+export const independent = { name: "Independent engineering projects", sub: "Turbine governor, telemetry gateway, ground station, xValue", when: "May 2026 – present", start: "2026-05", end: null, line: "embedded" };
+

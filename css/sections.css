@@ -99,7 +99,6 @@
 .tt { position: relative; --label: 17rem; --tt-gap: var(--s5); padding-bottom: var(--s6); }
 .tt__axis { position: relative; margin-left: calc(var(--label) + var(--tt-gap)); height: 2rem; border-bottom: 2px solid var(--ink); }
 .tt__year { position: absolute; bottom: 0.4rem; translate: -50% 0; font-weight: 600; font-size: var(--fs-label); color: var(--ink-3); }
-.tt__year:last-child { translate: -100% 0; }
 .tt__year:first-child { translate: 0 0; }
 .tt__row { display: grid; grid-template-columns: var(--label) 1fr; column-gap: var(--tt-gap); align-items: center; padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
 .tt__label { display: grid; }
@@ -118,6 +117,7 @@
 .tt__now-dot { position: absolute; top: 2rem; left: 1px; width: 12px; height: 12px; translate: -50% -50%; border-radius: 50%; background: var(--line-embedded); }
 .tt__now-dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--line-embedded); animation: ping 2s var(--ease) infinite; }
 @keyframes ping { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3); opacity: 0; } }
+.tt__row:nth-child(6) .tt__seg { transition-delay: 600ms; }
 .tt__now-label { position: absolute; bottom: calc(-1 * var(--s5)); right: 0; white-space: nowrap; font-weight: 700; font-size: var(--fs-caption); }
 
 .jobs { margin-top: var(--s8); }
