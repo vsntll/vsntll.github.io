@@ -71,11 +71,45 @@ export const shownIn = {
 };
 
 // Role pages to link in applications: /embedded/, /hardware/ and /software/, each with its own resume at assets/resume-<id>.pdf.
+// Keep them in step with that resume.
+//   does      what Avie does in this kind of role
+//   jobs      { org: points }: jobs from experience below, with the points that matter here
+//   story     optional project id whose debugging write-up to show
+//   numbers   [project id, which of its results]
+//   skills    { group: names }
+//   more      other projects worth a look
 export const roles = [
   {
     id: "embedded", line: "embedded", title: "Embedded and firmware",
     intro: "I write C for Cortex-M4 and STM32: bare-metal firmware, an RTOS kernel from scratch, and CAN nodes for a Formula SAE car. The car board is real hardware; the gateway and RTOS run in emulation.",
     projects: ["telemetry-gateway", "rtos-kernel", "nittany-motorsports"],
+    does: [
+      "Bare-metal C on the Cortex-M4: startup code, vector table, UART and SPI drivers, and a PendSV context switch in assembly.",
+      "Concurrency: a preemptive kernel with priority inheritance, semaphores and queues, and FreeRTOS tasks on an ESP32.",
+      "Protocols on the wire: CAN, UART, SPI and Modbus TCP, plus binary frames with CRC-16 and HMAC-SHA256.",
+      "Tests that run on every push: nine Robot Framework cases drive the gateway firmware in Renode.",
+      "Debugging with GDB, sanitizers, a logic analyzer and an oscilloscope.",
+    ],
+    jobs: {
+      "Nittany Motorsports (Penn State FSAE)": [
+        "Wrote C firmware for a two-node CAN network: one node read steering angle, wheel speed and brake pressure; the other computed vehicle dynamics and drove the dash and brake lights.",
+        "Checked the frames with a logic analyzer, and noise and grounding with a scope.",
+        "Designed the 4-layer STM32 board the firmware runs on.",
+      ],
+      "Outlier": [
+        "Built GitHub Actions CI pipelines and Linux test harnesses for C, C++ and Python; root-cause work cut flaky tests 30% and triage time 25%.",
+      ],
+    },
+    story: "nittany-motorsports",
+    numbers: [["telemetry-gateway", 0], ["rtos-kernel", 0], ["nittany-motorsports", 1]],
+    skills: {
+      "Languages": ["C", "C++", "ARM assembly", "Python", "Bash", "MATLAB"],
+      "Targets and tools": ["Cortex-M4", "STM32", "ESP32", "FreeRTOS", "Renode", "QEMU", "GDB", "Linux"],
+      "Protocols": ["CAN", "UART", "SPI", "Modbus TCP", "TCP/IP", "CCSDS", "ROS 2 / Micro XRCE-DDS"],
+      "Test": ["Robot Framework", "ASan / UBSan", "GitHub Actions", "Logic analyzer", "Oscilloscope"],
+    },
+    notes: "The car board and CAN nodes ran on real hardware. The gateway runs in Renode and the RTOS in QEMU; its priority scheduling is in the host build, and the Cortex-M4 port schedules round-robin.",
+    more: ["sorting-cell", "gas-turbine-governor", "qt-camera-viewer"],
   },
   {
     id: "hardware", line: "hardware", title: "Hardware and electrical",
