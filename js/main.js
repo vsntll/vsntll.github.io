@@ -1,4 +1,4 @@
-// Wires the data into the page and routes between the map and project pages.
+// Wires the data into the page and routes between the map and the line pages.
 import "./topbar.js";
 import { h, icon, bullet } from "./dom.js";
 import { reduced } from "./motion.js";
@@ -8,11 +8,11 @@ import { buildTrunk } from "./trunk.js";
 import { buildChart } from "./chart.js";
 import { buildArrivals } from "./arrivals.js";
 import { buildTimetable } from "./timetable.js";
-import { renderProject } from "./project.js";
 import { renderLine } from "./line.js";
 import { announce } from "./board.js";
 import { buildPlanner } from "./journey.js";
 import { buildPreview } from "./preview.js";
+import { byId, lineInfo } from "./network.js";
 
 const $ = (slot) => document.querySelector(`[data-slot="${slot}"]`);
 const root = document.documentElement;
@@ -63,7 +63,7 @@ $("legend").append(...legendItems.map((l) => h("li", {},
 const home = document.querySelector('[data-view="home"]');
 const page = document.querySelector('[data-view="project"]');
 let homeScroll = 0;
-let here = null; // the project being shown, or null for the map
+let here = null; // the line page being shown, or null for the map
 let arrived = false; // no board on the very first load
 let trip = 0; // only the latest click gets to change the page
 
@@ -80,19 +80,22 @@ function route() {
   const hash = location.hash || "#/";
   if (!hash.startsWith("#/")) return; // plain anchors like #main
   const [, kind, id] = hash.split("/");
-  const onProject = !page.hidden;
+  if (kind === "p" || (kind === "line" && !lineInfo(id))) { // projects used to open here; older links still point at #/p/<id>
+    location.replace(kind === "p" && byId[id] ? `p/${id}/` : "404.html");
+    return;
+  }
+  const onLine = !page.hidden;
   const quiet = !arrived;
   arrived = true;
 
-  if (kind === "p" || kind === "line") {
-    const target = decodeURIComponent(id || "");
-    const to = kind === "line" ? `line:${target}` : target;
+  if (kind === "line") {
+    const to = `line:${id}`;
     const ticket = ++trip;
     const flip = quiet ? Promise.resolve() : announce(here, to);
     here = to;
-    if (!onProject) homeScroll = scrollY;
+    if (!onLine) homeScroll = scrollY;
     flip.then(() => ticket === trip && swap(() => {
-      if (kind === "p" || !renderLine(page, target)) renderProject(page, kind === "p" ? target : "");
+      renderLine(page, id);
       home.hidden = true; page.hidden = false;
       scrollTo({ top: 0, behavior: "instant" }); // the page swap hides the jump; smooth would show it
       page.querySelector("h1")?.focus({ preventScroll: true });
@@ -105,9 +108,9 @@ function route() {
     page.hidden = true; home.hidden = false;
     document.title = homeTitle;
     // Coming back from a page: land where you left off (or on the section asked for) in one jump, inside the swap.
-    if (onProject) section ? section.scrollIntoView({ behavior: "instant" }) : scrollTo({ top: homeScroll, behavior: "instant" });
+    if (onLine) section ? section.scrollIntoView({ behavior: "instant" }) : scrollTo({ top: homeScroll, behavior: "instant" });
   };
-  if (onProject) {
+  if (onLine) {
     const ticket = ++trip;
     const flip = quiet ? Promise.resolve() : announce(here, null);
     here = null;
@@ -115,24 +118,31 @@ function route() {
     return;
   }
   show();
-  if (section) section.scrollIntoView({ behavior: reduced() || onProject ? "auto" : "smooth" });
-  else if (!onProject && kind === "") scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
+  if (section) section.scrollIntoView({ behavior: reduced() ? "auto" : "smooth" });
+  else if (kind === "" && !quiet) scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
 }
 
-// The page transition opens from wherever you clicked. Links to the plain pages (p/<id>/, there for search engines and new tabs) open on the map.
+// The page transition opens from wherever you clicked.
 document.addEventListener("click", (e) => {
-  const a = e.target.closest('a[href^="#/"], a[href^="p/"]');
-  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href^="#/"]');
+  if (!a) return;
   const r = a.getBoundingClientRect();
   const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
   root.style.setProperty("--vt-x", `${x}px`);
   root.style.setProperty("--vt-y", `${y}px`);
-  const href = a.getAttribute("href"), hash = href.replace(/^p\/(.+)\/$/, "#/p/$1");
-  if (hash !== href || hash === location.hash) { e.preventDefault(); go(hash); }
+  if (a.getAttribute("href") === location.hash) { e.preventDefault(); route(); }
 });
 
 addEventListener("hashchange", route);
 route();
+
+// Back from a project, or a reload: put the scroll back here. The browser's own restore can run late with a position from before the last scroll.
+try {
+  const y = Number(sessionStorage.getItem("homeY"));
+  history.scrollRestoration = "manual";
+  addEventListener("pagehide", () => { sessionStorage.setItem("homeY", scrollY); });
+  if (!here && ["back_forward", "reload"].includes(performance.getEntriesByType("navigation")[0]?.type)) scrollTo({ top: y, behavior: "instant" });
+} catch {} // storage blocked: the browser's own restore still applies
 
 // ---------- 3D view ----------
 // Off by default; three.js and the scene load only on the first press, and failures fall back to the flat map.

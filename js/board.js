@@ -1,13 +1,12 @@
-// The platform board: "Now leaving" flips to "Now approaching" whenever you change stations.
+// The platform board: "Now leaving" flips to "Now approaching" whenever you open or leave a line page.
 import { h, bullet } from "./dom.js";
 import { reduced } from "./motion.js";
-import { byId, lineInfo, lineLabel } from "./network.js";
+import { lineInfo, lineLabel } from "./network.js";
 
-// A stop is a project id, "line:<id>" for a line page, or null for the map itself.
+// A stop is "line:<id>" for a line page, or null for the map itself.
 const stop = (id) => {
-  if (id?.startsWith("line:")) { const l = lineInfo(id.slice(5)); return l && { line: l.id, letter: l.letter, name: lineLabel(l.id) }; }
-  const p = byId[id];
-  return p && { line: p.lines[0], letter: lineInfo(p.lines[0]).letter, name: p.name };
+  const l = id && lineInfo(id.slice(5));
+  return l && { line: l.id, letter: l.letter, name: lineLabel(l.id) };
 };
 
 const row = (label, id) => {
@@ -26,7 +25,7 @@ let timers = [];
 // Shows "Now leaving", then flips to "Now approaching". Resolves at the flip, which is when the page should change.
 export function announce(from, to) {
   timers.forEach(clearTimeout);
-  if (reduced() || from === to || (to && !stop(to))) return Promise.resolve(); // nothing to announce for a dead link
+  if (reduced() || from === to) return Promise.resolve();
   board.replaceChildren(h("div", { class: "board__stack" }, row("Now leaving", from), row("Now approaching", to)), h("span", { class: "board__train" }));
   board.classList.remove("is-on", "is-approaching");
   void board.offsetWidth; // restart the sequence on rapid clicks
