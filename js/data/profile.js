@@ -70,6 +70,25 @@ export const shownIn = {
   PID: ["gas-turbine-governor"],
 };
 
+// Role pages to link in applications: /embedded/, /hardware/ and /software/, each with its own resume at assets/resume-<id>.pdf.
+export const roles = [
+  {
+    id: "embedded", line: "embedded", title: "Embedded and firmware",
+    intro: "I write C for Cortex-M4 and STM32: bare-metal firmware, an RTOS kernel from scratch, and CAN nodes for a Formula SAE car. The car board is real hardware; the gateway and RTOS run in emulation.",
+    projects: ["telemetry-gateway", "rtos-kernel", "nittany-motorsports"],
+  },
+  {
+    id: "hardware", line: "hardware", title: "Hardware and electrical",
+    intro: "I design boards in KiCad and Altium, size the power behind them, solder them and bring them up on the bench. Two went into real machines: a Formula SAE car and a PLC training cell. The processor is a Verilog design, simulated and synthesized.",
+    projects: ["nittany-motorsports", "sorting-cell", "pipelined-processor"],
+  },
+  {
+    id: "software", line: "software", title: "Software",
+    intro: "I build services, data pipelines and Linux apps: a Spring Boot ground station deployed to AWS, a football model that retrains and republishes itself, and a C++ camera viewer. At Outlier, my root-cause work cut flaky tests 30%.",
+    projects: ["ground-station", "xvalue", "qt-camera-viewer"],
+  },
+];
+
 // The personal side. Short and true.
 export const offMap = [
   { title: "HackPSU", text: "Two years as Director of Entertainment for Penn State's hackathon, then on the logistics team." },
@@ -113,6 +132,9 @@ export const leadership = [
   { role: "Treasurer", org: "Everyday Benefitting THON", when: "May 2025 – May 2026", start: "2025-05", end: "2026-05" },
 ];
 
+// The timetable row after graduation; end: null runs it to today.
+export const independent = { name: "Independent engineering projects", sub: "Turbine governor, telemetry gateway, ground station, xValue", when: "May 2026 – present", start: "2026-05", end: null, line: "embedded" };
+
 export const education = {
   degree: "B.S. Computer Engineering, minor in Computer Science",
   school: "The Pennsylvania State University",
@@ -120,6 +142,3 @@ export const education = {
   start: "2022-08",
   end: "2026-05",
 };
-// The timetable row after graduation; end: null runs it to today.
-export const independent = { name: "Independent engineering projects", sub: "Turbine governor, telemetry gateway, ground station, xValue", when: "May 2026 – present", start: "2026-05", end: null, line: "embedded" };
-

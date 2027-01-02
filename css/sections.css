@@ -117,11 +117,11 @@
 .timetable--animate .tt__seg { clip-path: inset(-12px -12px -12px -12px); }
 .tt__row:nth-child(2) .tt__seg { transition-delay: 120ms; } .tt__row:nth-child(3) .tt__seg { transition-delay: 240ms; }
 .tt__row:nth-child(4) .tt__seg { transition-delay: 360ms; } .tt__row:nth-child(5) .tt__seg { transition-delay: 480ms; }
+.tt__row:nth-child(6) .tt__seg { transition-delay: 600ms; }
 .tt__now { position: absolute; top: 0; bottom: var(--s6); width: 2px; background: var(--ink); left: calc(var(--label) + var(--tt-gap) + (100% - var(--label) - var(--tt-gap)) * var(--k)); }
 .tt__now-dot { position: absolute; top: 2rem; left: 1px; width: 12px; height: 12px; translate: -50% -50%; border-radius: 50%; background: var(--line-embedded); }
 .tt__now-dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--line-embedded); animation: ping 2s var(--ease) infinite; }
 @keyframes ping { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3); opacity: 0; } }
-.tt__row:nth-child(6) .tt__seg { transition-delay: 600ms; }
 .tt__now-label { position: absolute; bottom: calc(-1 * var(--s5)); right: 0; white-space: nowrap; font-weight: 700; font-size: var(--fs-caption); }
 
 .jobs { margin-top: var(--s8); }
@@ -240,3 +240,4 @@
 .arr__update-when { font-family: var(--mono); font-size: var(--fs-caption); color: var(--on-night-2); }
 .arr__update .bullet[data-line="trunk"] { --c: var(--on-night); --on: var(--night); }
 @media (max-width: 900px) { .arr__updates { grid-template-columns: 1fr; } }
+.start--role { padding-bottom: var(--s8); }
