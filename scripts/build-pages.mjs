@@ -118,7 +118,7 @@ const job = (org, points) => {
         <li class="job" data-line="${e.line}"><div class="job__head"><span class="bullet" data-line="${e.line}" aria-hidden="true">${letter(e.line)}</span><div><h3 class="job__role">${esc(e.role)}</h3><p class="job__org">${esc(`${e.org} · ${e.where}`)}</p></div><span class="job__when mono">${esc(e.when)}</span></div><ul class="job__points">${points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></li>`;
 };
 const rolePage = (r) => {
-  const link = (id) => `<a href="../p/${id}/">${esc(byId[id].name)}</a>`;
+  const link = (id) => `<a href="${byId[id].site || `../p/${id}/`}">${esc(byId[id].name)}</a>`;
   const pdf = `../assets/resume-${r.id}.pdf`;
   const { header, footer } = Object.fromEntries(Object.entries(frame("../")).map(([k, v]) => [k, v.replaceAll("../assets/resume.pdf", pdf)]));
   return `<!doctype html>
