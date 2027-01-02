@@ -4,6 +4,7 @@ import { projects, trunk } from "./data/projects.js";
 import { lines } from "./data/profile.js";
 import { drawTown, runTrains } from "./flattown.js";
 import { hrefOf, routePath, rounded, stationKeys } from "./network.js";
+import { drawVenue, enterVenue, VENUE } from "./venue.js";
 import { placeLabels } from "./placelabels.js";
 
 const linesOf = (p) => (p.trunk ? [...p.lines, "trunk"] : p.lines);
@@ -31,7 +32,9 @@ export function buildMap(host) {
     const { x, y, label: [dx, dy, anchor] } = p.map;
     const ls = linesOf(p);
     const inter = ls.length > 1;
-    return s("a", { class: "stn", href: hrefOf(p), "data-id": p.id, "data-line": p.lines[0], "data-lines": ls.join(" "), style: { "--d": `${700 + i * 35}ms` }, "aria-label": `${p.name}. ${ls.map(nameOf).join(", ")} line${ls.length > 1 ? "s" : ""}.` },
+    const enter = (e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey && enterVenue(e.currentTarget, p)) e.preventDefault(); };
+    return s("a", { class: "stn", onclick: p.venue && enter, href: hrefOf(p), "data-id": p.id, "data-line": p.lines[0], "data-lines": ls.join(" "), style: { "--d": `${700 + i * 35}ms` }, "aria-label": `${p.name}. ${ls.map(nameOf).join(", ")} line${ls.length > 1 ? "s" : ""}.` },
+      p.venue && drawVenue(p.venue),
       s("circle", { class: "stn__hit", cx: x, cy: y, r: 22 }),
       s("circle", { class: "stn__pulse", cx: x, cy: y, r: 12 }),
       s("circle", { class: inter ? "stn__ring" : "stn__dot", cx: x, cy: y, r: inter ? 11 : 8 }),
@@ -96,6 +99,7 @@ function upright(svg, turn) {
     for (let d = 0; d <= p.length; d += 10) { const [x, y] = p.at(d); out.push({ x: -y - 6, y: x - 6, w: 12, h: 12 }); }
     return out;
   });
+  const venueBoxes = projects.filter((p) => p.venue).map(({ venue: v }) => ({ x: -v.y - VENUE.h / 2 - 4, y: v.x - VENUE.w / 2 - 4, w: VENUE.h + 8, h: VENUE.w + 8 }));
   const labels = [...svg.querySelectorAll(".stn__label")].map((el) => {
     const dot = el.parentNode.querySelector(".stn__dot, .stn__ring, .stn__end");
     const X = +(dot.getAttribute("cx") ?? +dot.getAttribute("x") + 9), Y = +(dot.getAttribute("cy") ?? +dot.getAttribute("y") + 22);
@@ -111,7 +115,7 @@ function upright(svg, turn) {
       return;
     }
     // rotate(90) sends (x, y) to (-y, x) on screen.
-    const spots = placeLabels(labels.map((l) => ({ x: -l.Y, y: l.X, w: l.el.getComputedTextLength() || l.el.textContent.length * 12 })), { height: 22, bounds: TALL, avoid: lineBoxes() });
+    const spots = placeLabels(labels.map((l) => ({ x: -l.Y, y: l.X, w: l.el.getComputedTextLength() || l.el.textContent.length * 12 })), { height: 22, bounds: TALL, avoid: [...lineBoxes(), ...venueBoxes] });
     labels.forEach((l, i) => {
       const p = spots[i];
       // The counter-turn keeps the text level; inside it, x/y offsets read as screen offsets.

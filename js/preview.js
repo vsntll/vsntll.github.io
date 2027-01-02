@@ -22,7 +22,7 @@ export function buildPreview(host, map) {
     const cx = dot.left + dot.width / 2 - box.left, cy = dot.top + dot.height / 2 - box.top;
     card.classList.add("is-on");
     const w = card.offsetWidth, ht = card.offsetHeight, gap = 26;
-    const left = cx + gap + w < box.width ? cx + gap : cx - gap - w;
+    const left = !p.venue && cx + gap + w < box.width ? /* a stadium stands to the right of its station */ cx + gap : cx - gap - w;
     const top = Math.min(Math.max(cy - ht / 2, 8), box.height - ht - 8);
     card.style.translate = `${Math.round(left)}px ${Math.round(top)}px`;
   };
