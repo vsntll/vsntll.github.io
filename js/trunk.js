@@ -11,7 +11,7 @@ export function buildTrunk(host) {
       h("span", { class: "trunk__rail" }),
       [0, 1, 2].map((i) => h("span", { class: "trunk__packet", style: { "--i": i } }))),
     h("ol", { class: "trunk__stops" },
-      stops.map((p) => h("li", { class: "trunk__stop" },
+      stops.map((p) => h("li", { class: "trunk__stop", "data-line": p.lines[0] },
         h("a", { href: hrefOf(p), class: "trunk__link" },
           h("span", { class: "trunk__ring", "aria-hidden": "true" }),
           h("span", { class: "trunk__name" }, p.name),

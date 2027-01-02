@@ -63,6 +63,7 @@
 .town__wash { fill: #f4f1ea; opacity: 0.5; }
 .town__ridge { fill: none; stroke: #000; stroke-opacity: 0.22; stroke-width: 1.5; }
 
+[data-line], .chart__row { --c-text: color-mix(in srgb, var(--c) 66%, var(--ink)); --c-tint: color-mix(in srgb, var(--c) 10%, var(--paper)); } /* the line colour for words on paper, and as a pale panel */
 [data-line="embedded"] { --c: var(--line-embedded); --on: var(--on-embedded); }
 [data-line="software"] { --c: var(--line-software); --on: var(--on-software); }
 [data-line="hardware"] { --c: var(--line-hardware); --on: var(--on-hardware); }
