@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildNetwork, sample } from "../../js/map3d/layout.js";
-import { planTown, BLOCK } from "../../js/map3d/town.js";
+import { planTown, BLOCK, VENUES } from "../../js/map3d/town.js";
 import { slabDist } from "../../js/map3d/scatter.js";
 import { heightAt } from "../../js/map3d/terrain.js";
 
@@ -26,6 +26,17 @@ test("no building stands on the track, off the block or on a station", () => {
     assert.ok(slabDist(x, z) < -1, `off the block at ${x},${z}`);
     for (const p of track) assert.ok(Math.hypot(x - p[0], z - p[2]) > 0.9, `${b.kind} on track at ${x.toFixed(1)},${z.toFixed(1)}`);
     assert.ok(nearest(x, z) > 2.8, "on a station");
+  }
+});
+
+test("stadium ground is clear of streets, buildings, trees and track", () => {
+  assert.equal(VENUES.length, 2);
+  for (const v of VENUES) {
+    const inside = (x, z) => Math.abs(x - v.x) < v.w / 2 && Math.abs(z - v.z) < v.d / 2;
+    for (const b of town.buildings) for (const [x, z] of corners(b)) assert.ok(!inside(x, z), "building on a field");
+    for (const t of town.trees) assert.ok(!inside(t.x, t.z), "tree on a field");
+    for (const p of track) assert.ok(!inside(p[0], p[2]), "track over a field");
+    for (const r of town.roads) for (let f = 0; f <= 1; f += 0.05) assert.ok(!inside(r.x0 + (r.x1 - r.x0) * f, r.z0 + (r.z1 - r.z0) * f), "street over a field");
   }
 });
 

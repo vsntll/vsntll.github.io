@@ -2,10 +2,16 @@
 import { sample } from "./layout.js";
 import { SLAB, slabDist, hash } from "./scatter.js";
 import { heightAt } from "./terrain.js";
+import { projects } from "../data/projects.js";
+import { toWorld } from "./layout.js";
 
 export const BLOCK = 9;       // street spacing
 const ROAD = 0.8;             // half a street plus pavement
 const CELL = 3;
+
+// Ground kept free for the stadiums (drawn by js/venue.js and decor.js).
+export const VENUES = projects.filter((p) => p.venue).map((p) => { const [x, z] = toWorld([p.venue.x, p.venue.y]); return { x, z, w: 10.7, d: 6.6, kind: p.venue.kind }; });
+const onVenue = (x, z, r) => VENUES.some((v) => Math.abs(x - v.x) < v.w / 2 + r && Math.abs(z - v.z) < v.d / 2 + r);
 
 // Track samples in a coarse grid, so "is this spot clear of the track" stays cheap.
 function trackIndex(net) {
@@ -39,7 +45,7 @@ export function planTown(net) {
   const roadOk = (ax, az, bx, bz) => {
     for (let f = 0; f <= 1.0001; f += 0.025) {
       const x = ax + (bx - ax) * f, z = az + (bz - az) * f;
-      if (slabDist(x, z) > -1.2 || !clear(x, z, 1.1, true)) return false;
+      if (slabDist(x, z) > -1.2 || onVenue(x, z, 0.9) || !clear(x, z, 1.1, true)) return false;
     }
     return true;
   };
@@ -54,12 +60,12 @@ export function planTown(net) {
     const c = Math.cos(b.rot), s = Math.sin(b.rot);
     for (const u of [-1, 0, 1]) for (const v of [-1, 0, 1]) {
       const x = b.x + (u * b.w / 2) * c - (v * b.d / 2) * s, z = b.z + (u * b.w / 2) * s + (v * b.d / 2) * c;
-      if (slabDist(x, z) > -1.2 || !clear(x, z, 1.1) || nearest(x, z) < 3.2) return false;
+      if (slabDist(x, z) > -1.2 || onVenue(x, z, 0.3) || !clear(x, z, 1.1) || nearest(x, z) < 3.2) return false;
     }
     return true;
   };
   const put = (b) => Math.min(b.w, b.d) >= 0.9 && fits(b) && buildings.push(b);
-  const tree = (x, z) => slabDist(x, z) < -1.2 && clear(x, z, 0.9) && nearest(x, z) > 3 && trees.push({ x, z, v: hash(x * 3.1, z * 1.7) });
+  const tree = (x, z) => slabDist(x, z) < -1.2 && !onVenue(x, z, 0.8) && clear(x, z, 0.9) && nearest(x, z) > 3 && trees.push({ x, z, v: hash(x * 3.1, z * 1.7) });
 
   const H = Math.PI / 2;
   for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {

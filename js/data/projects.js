@@ -274,6 +274,7 @@ export const projects = [
     repo: "https://github.com/vsntll/xValue",
     site: "https://vsntll.github.io/xValue/",
     map: { x: 600, y: 140, label: [0, -18, "middle"] },
+    venue: { kind: "soccer", x: 674, y: 198 },
   },
   {
     id: "xsnap",
@@ -318,6 +319,7 @@ export const projects = [
     repo: "https://github.com/vsntll/xSnap",
     site: "https://vsntll.github.io/xSnap/",
     map: { x: 600, y: 640, label: [0, 32, "middle"] },
+    venue: { kind: "football", x: 674, y: 584 },
   },
   {
     id: "sorting-cell",
