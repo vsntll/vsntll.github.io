@@ -20,6 +20,8 @@ Everything is in two data files:
 
 After editing either file, or the header or footer in `index.html`, run `npm run pages`. It rewrites `embedded/`, `hardware/` and `software/` (a page per kind of role, from `roles` in `profile.js`, each with its own `assets/resume-<id>.pdf`), `p/<id>/` (a plain page per project with its own link preview, used by "Copy link"), `404.html`, `sitemap.xml` (a page's date moves only when its HTML changes), and the parts of `index.html` that search engines should see without JavaScript: hero text, contact links, project links and Person data. `npm test` fails if they are out of date.
 
+Give a project `venue: { kind: "football" | "soccer", x, y }` and it gets a stadium on the map (`js/venue.js`); opening it from the flat map zooms into the field before its `site` loads. The site picks the move up from `sessionStorage.zoom`.
+
 Set `minor: true` on a project to move it from the route chart into "More projects".
 
 Resume slot: put the PDF at `assets/resume.pdf` and run `npm run pages`; the Resume buttons are written only when the file exists, so there is never a dead link. Set `links.resume` to `""` to turn them off. Empty links are hidden.

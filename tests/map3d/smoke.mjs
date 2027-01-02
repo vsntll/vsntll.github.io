@@ -101,6 +101,19 @@ await check("a one-finger swipe over the 3D view scrolls the page", async (page)
   assert.equal(await page.locator(".map3d__explore").getAttribute("aria-pressed"), "false");
 }, {}, { ...devices["iPhone 12"], defaultBrowserType: undefined });
 
+await check("opening a stadium zooms into its field, then opens the site; Back shows a clean map", async (page) => {
+  await page.goto(base);
+  await page.waitForTimeout(1500);
+  await page.context().route("https://vsntll.github.io/**", (r) => r.fulfill({ contentType: "text/html", body: "live site" }));
+  await page.locator('.stn[data-id="xsnap"] .stn__hit').click();
+  await page.waitForSelector(".dive__field");
+  await page.waitForURL("https://vsntll.github.io/xSnap/");
+  await page.goBack();
+  await page.waitForSelector(".map");
+  assert.equal(await page.locator(".dive").count(), 0);
+  assert.equal(await page.evaluate(() => document.documentElement.classList.contains("is-paused")), false);
+});
+
 await check("a station label opens its project", async (page) => {
   await page.goto(base + "?debug");
   await open3d(page);
