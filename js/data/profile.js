@@ -115,6 +115,30 @@ export const roles = [
     id: "hardware", line: "hardware", title: "Hardware and electrical",
     intro: "I design boards in KiCad and Altium, size the power behind them, solder them and bring them up on the bench. Two went into real machines: a Formula SAE car and a PLC training cell. The processor is a Verilog design, simulated and synthesized.",
     projects: ["nittany-motorsports", "sorting-cell", "pipelined-processor"],
+    does: [
+      "Schematic and PCB layout in KiCad and Altium: mixed-signal boards, isolated I/O and multi-rail DC-DC power.",
+      "Power design: budgets, SPICE models, and wire, fuse and connector sizing with derating and voltage drop.",
+      "Assembly: hand-soldered 0603 parts and ICs, SMD rework and crimped cabling.",
+      "Bring-up in stages: short checks with the power off, a current-limited supply, rails verified, then flash.",
+      "Paperwork others can build from: BOMs, harness and one-line diagrams, I/O lists, FMEA and test reports.",
+    ],
+    jobs: {
+      "Nittany Motorsports (Penn State FSAE)": [
+        "Designed a 4-layer mixed-signal STM32 board in KiCad with high-voltage isolation, 24 V distribution and multi-rail DC-DC conversion; picked the power and isolation parts through trade studies.",
+        "Sized wire and fuses, and drew the one-line power distribution, grounding scheme and wiring harness.",
+        "Took boards through fabrication, hand assembly, bring-up, temperature testing and fitting to the car, which passed FSAE electrical tech inspection.",
+      ],
+    },
+    story: "nittany-motorsports",
+    numbers: [["nittany-motorsports", 0], ["sorting-cell", 1], ["nittany-motorsports", 2]],
+    skills: {
+      "Design": ["KiCad", "Altium", "SPICE", "DC-DC power", "HV/LV isolation", "Component selection", "BOMs"],
+      "Bench": ["Oscilloscope", "Logic analyzer", "Spectrum analyzer", "Bench supplies", "SMD soldering", "LabVIEW"],
+      "Wiring and CAD": ["RapidHarness", "SolidWorks", "AutoCAD"],
+      "Controls and digital": ["STM32", "ESP32", "CAN", "CODESYS", "Simulink", "Verilog", "VHDL"],
+    },
+    notes: "The car and the training cell were team projects; I owned the electrical work described here. The processor was simulated and synthesized, not run on an FPGA.",
+    more: ["gas-turbine-governor", "telemetry-gateway"],
   },
   {
     id: "software", line: "software", title: "Software",
