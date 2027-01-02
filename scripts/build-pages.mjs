@@ -137,7 +137,7 @@ ${head({ title: r.title, desc: r.intro, path: `${r.id}/`, type: "website", img: 
     </div><div class="sign__strip" aria-hidden="true"><span class="sign__train"></span></div></header>
     <section class="start" aria-labelledby="role-projects">
       <h2 id="role-projects" class="sub-title">Three projects to start with</h2>
-      <ul class="start__list">${r.projects.map((id) => byId[id]).map((p) => card(p, `../p/${p.id}/`)).join("")}
+      <ul class="start__list">${r.projects.map((id) => byId[id]).map((p) => card(p, p.site || `../p/${p.id}/`)).join("")}
       </ul>
     </section>
     <div class="pp"><div class="pp__main">${list("What I do", r.does)}

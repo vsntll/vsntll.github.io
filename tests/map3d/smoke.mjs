@@ -407,6 +407,7 @@ for (const [name, context] of [["a laptop", {}], ["a phone", { ...devices["iPhon
       const urls = await page.locator("a").evaluateAll((as) => as.map((a) => a.href.split("#")[0]));
       assert.deepEqual([...new Set(urls.filter((u) => u.endsWith(".pdf")))], [`${base}assets/resume-${id}.pdf`]);
       assert.equal(await page.locator(".start__card").count(), 3);
+      if (id === "embedded") assert.equal(await page.locator(".start__card", { hasText: "RTOS" }).getAttribute("href"), "https://vsntll.github.io/RTOS-Kernel-From-Scratch/");
       for (const u of new Set(urls)) if (u.startsWith(base)) assert.equal((await page.request.get(u)).status(), 200, u);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${id} scrolls sideways`);
     }
