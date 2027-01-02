@@ -39,7 +39,7 @@ export const projects = [
     summary:
       "Bare-metal C firmware for an ARM Cortex-M4 that frames sensor data into authenticated binary telemetry and streams it to the ground.",
     overview: [
-      "The middle of the trunk line. The firmware runs on an emulated Cortex-M4 in Renode and speaks two serial ports: a human shell on USART1 and binary telemetry on USART2. Every frame carries a CCSDS primary header, a truncated HMAC-SHA256 tag and a CRC-16, so the ground side can tell a corrupted frame from a forged one.",
+      "The middle of the turbine-to-cloud system. The firmware runs on an emulated Cortex-M4 in Renode and speaks two serial ports: a human shell on USART1 and binary telemetry on USART2. Every frame carries a CCSDS primary header, a truncated HMAC-SHA256 tag and a CRC-16, so the ground side can tell a corrupted frame from a forged one.",
       "It also carries the gas-turbine governor model on board. The model steps every 100 ms and the gateway reports shaft speed, exhaust temperature, fuel valve position and fault flags once a second, which is what the ground station alarms on.",
     ],
     flow: [
@@ -88,7 +88,7 @@ export const projects = [
     summary:
       "A Spring Boot service that ingests the gateway's frames over TCP, verifies them, decodes them, raises limit alerts and serves it all over a REST API.",
     overview: [
-      "The ground end of the trunk line. One TCP connection to the gateway is one pass. Every frame is checked three ways (CRC, HMAC, replay) before anything is stored, and rejects are counted by reason so an attack shows up as a metric, not a mystery.",
+      "The ground end of the turbine-to-cloud system. One TCP connection to the gateway is one pass. Every frame is checked three ways (CRC, HMAC, replay) before anything is stored, and rejects are counted by reason so an attack shows up as a metric, not a mystery.",
       "Decoded SENSOR values run through a limit checker with a three-sample debounce, so an injected overspeed raises an alert within about five seconds and clears itself on recovery. The whole system comes up locally with docker compose, and it was deployed to AWS with Ansible, k3s and Rancher.",
     ],
     flow: [
@@ -141,7 +141,7 @@ export const projects = [
     summary:
       "Model-based design of a gas-turbine speed governor: requirements to Simulink to a C port, with a PID controller compared against a reinforcement-learning policy.",
     overview: [
-      "Where the trunk line starts. A deliberately simple plant (a fuel lag into rotor inertia) wrapped in full model-based-design discipline: five requirements, an architecture in System Composer, a tuned PID, and a verification suite that logs every run to a database.",
+      "Where the turbine-to-cloud system starts. A deliberately simple plant (a fuel lag into rotor inertia) wrapped in full model-based-design discipline: five requirements, an architecture in System Composer, a tuned PID, and a verification suite that logs every run to a database.",
       "Phase two rebuilt the model in Python, stress-tested it with Monte Carlo and parameter sweeps, trained a PPO policy that adds a residual on top of the PID, and hand-wrote the loop in C for an STM32F405 under QEMU, matching Python to within 0.0001.",
     ],
     flow: [

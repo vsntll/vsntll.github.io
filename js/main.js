@@ -59,7 +59,7 @@ buildArrivals($("arrivals"));
 buildChart($("chart"), $("filter"), $("more"));
 buildTimetable($("timetable"), $("jobs"));
 
-const legendItems = [...lines, { id: "trunk", letter: "T", name: "Trunk: turbine to cloud" }];
+const legendItems = [...lines, { id: "trunk", letter: "T", name: "Turbine to cloud" }];
 $("legend").append(...legendItems.map((l) => h("li", {},
   h("button", {
     type: "button", class: "legend__line", "data-line": l.id,

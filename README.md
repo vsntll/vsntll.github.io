@@ -1,6 +1,6 @@
 # Avie Vasantlal: portfolio
 
-A static site (HTML, CSS, vanilla ES modules, no build step) for GitHub Pages. The work is drawn as one transit network: disciplines are lines, projects are stations, and the turbine-to-cloud chain is the trunk line.
+A static site (HTML, CSS, vanilla ES modules, no build step) for GitHub Pages. The work is drawn as one transit network: disciplines are lines, projects are stations, and the three projects that form one system are the "Turbine to cloud" line (`trunk` in the code and links).
 
 ## Run locally
 

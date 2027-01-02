@@ -17,7 +17,7 @@ export function renderLine(host, id) {
   const y0 = Math.min(...stops.map((p) => Number(p.start.slice(0, 4)))), y1 = Math.max(...stops.map(endYear));
   const others = allLines.filter((o) => o.id !== id && stops.some((p) => linesAt(p.id).includes(o.id)));
   const summary = (isCircle(id) ? "A circle line. " : "") + `${stops.length} projects, ${y0 === y1 ? y0 : `${y0} to ${y1}`}.` +
-    (others.length ? ` Change for the ${list(others.map((o) => o.id === "trunk" ? "Trunk" : o.name))} line${others.length > 1 ? "s" : ""}.` : "") +
+    (others.length ? ` Change for the ${list(others.map((o) => o.name))} line${others.length > 1 ? "s" : ""}.` : "") +
     (id === "trunk" ? ` Ends at ${trunk.terminus.name}.` : "");
 
   const sign = h("header", { class: "sign", "data-line": id },

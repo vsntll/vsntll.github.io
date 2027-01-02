@@ -7,9 +7,9 @@ export const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 export const hrefOf = (p) => p.site || `p/${p.id}/`;
 // The projects behind a toolbox name.
 export const projectsUsing = (tool) => projects.filter((p) => p.stack.includes(tool) || shownIn[tool]?.includes(p.id));
-export const allLines = [...lines, { id: "trunk", letter: "T", name: "Trunk" }];
+export const allLines = [...lines, { id: "trunk", letter: "T", name: "Turbine to cloud" }];
 export const lineInfo = (id) => allLines.find((l) => l.id === id);
-export const lineLabel = (id) => (id === "trunk" ? "Trunk line" : `${lineInfo(id).name} line`);
+export const lineLabel = (id) => (id === "trunk" ? "Turbine to cloud line" : `${lineInfo(id).name} line`);
 
 // Each line's route: station ids in order, with [x, y] bends between them.
 export const seqs = { ...routes, trunk: trunk.stops };

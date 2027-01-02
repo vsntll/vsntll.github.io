@@ -7,7 +7,7 @@ import { hrefOf, routePath, rounded, stationKeys } from "./network.js";
 import { placeLabels } from "./placelabels.js";
 
 const linesOf = (p) => (p.trunk ? [...p.lines, "trunk"] : p.lines);
-const nameOf = (id) => (id === "trunk" ? "Trunk" : lines.find((l) => l.id === id).name);
+const nameOf = (id) => (id === "trunk" ? "Turbine to cloud" : lines.find((l) => l.id === id).name);
 
 // Drawn from the same rounded paths the trains run on.
 const dOf = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
