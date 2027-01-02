@@ -78,7 +78,8 @@ const page = (p) => {
     <div class="pp"><div class="pp__main">${p.images ? `
       <div class="pp__shots">${p.images.map((i) => `<figure><img src="../../${i.src}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}"><figcaption>${esc(i.caption)}</figcaption></figure>`).join("")}</div>` : ""}
       <section class="pp__overview">${p.overview.map((t) => `<p>${esc(t)}</p>`).join("")}</section>${p.flow ? `
-      <section class="pp__flow"><h2 class="pp__h">How it flows</h2><ol class="flow" style="--n: ${p.flow.length}"><li class="flow__packet" aria-hidden="true"></li>${p.flow.map(([name, detail]) => `<li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>${esc(name)}</b><span>${esc(detail)}</span></li>`).join("")}</ol></section>` : ""}${list("What I built", p.built)}${list("Under the hood", p.details)}
+      <section class="pp__flow"><h2 class="pp__h">How it flows</h2><ol class="flow" style="--n: ${p.flow.length}"><li class="flow__packet" aria-hidden="true"></li>${p.flow.map(([name, detail]) => `<li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>${esc(name)}</b><span>${esc(detail)}</span></li>`).join("")}</ol></section>` : ""}${p.story ? `
+      <section class="pp__story"><h2 class="pp__h">${esc(p.story.title)}</h2><dl>${p.story.steps.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></section>` : ""}${list("What I built", p.built)}${list("Under the hood", p.details)}
     </div><aside class="pp__side">${p.results.length ? `
       <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl>${p.results.map((r) => `<div class="pp__result"><dt class="pp__value">${esc(r.value)}</dt><dd>${esc(r.label)}</dd></div>`).join("")}</dl></section>` : ""}${p.notes ? `
       <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>${esc(p.notes)}</p></section>` : ""}

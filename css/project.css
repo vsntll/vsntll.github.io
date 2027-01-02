@@ -49,6 +49,8 @@ main > .sign--missing { min-height: 60svh; } /* the 404 page: the footer reaches
 .flow.is-v .flow__packet { left: 2px; top: calc(var(--p) * (100% - 22px)); width: 14px; height: 22px; }
 @keyframes flow-ride { 0%, 10% { --p: 0; } 90%, 100% { --p: 1; } }
 
+.pp__story dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s3) var(--s5); max-width: 65ch; }
+.pp__story dt { font-weight: 800; }
 .pp__list ul { display: grid; gap: var(--s3); max-width: 65ch; }
 .pp__list li { position: relative; padding-left: 1.75rem; }
 .pp__list li::before { content: ""; position: absolute; left: 0; top: 0.4rem; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 3px solid var(--c); z-index: 1; }

@@ -13,6 +13,7 @@
 //   summary   one or two plain sentences
 //   overview  paragraphs for the project page
 //   flow      optional stops for the "how it flows" diagram: [name, detail]
+//   story     optional debugging write-up: { title, steps: [[label, text]] }
 //   results   real numbers: { value, label }
 //   built     what was built
 //   details   under the hood
@@ -386,7 +387,7 @@ export const projects = [
       "Embedded systems intern on Penn State's Formula SAE electrical team: control PCB, CAN firmware and power distribution for the car.",
     overview: [
       "The first station on the map. I designed a 4-layer mixed-signal control board around an STM32 for the team's car, wrote the firmware for a two-node CAN network, and did the power distribution and harness design that the board plugs into.",
-      "The best lesson was a failure: optocouplers kept dying, and the cause was the isolation design itself. Adding an isolated DC-DC converter for the high-voltage side fixed it, and the car passed FSAE electrical tech inspection.",
+      "The car passed FSAE electrical tech inspection. The best lesson was a failure along the way: an optocoupler that kept dying, written up below.",
     ],
     flow: [
       ["24 V bus", "fused, derated"],
@@ -395,6 +396,15 @@ export const projects = [
       ["CAN bus", "2 nodes, 120 Ω ends"],
       ["Car", "steering · wheel speed · brakes"],
     ],
+    story: {
+      title: "Debugging the optocoupler failure",
+      steps: [
+        ["Symptom", "The optocoupler isolating the high-voltage side from the low-voltage side kept failing under load."],
+        ["Ruled out", "Bad parts: replacement optocouplers failed the same way. Wiring: continuity checks and a harness inspection found no faults."],
+        ["Cause", "The isolation design itself. It was a ground-reference problem: the isolated side had no supply of its own."],
+        ["Fix", "I added an isolated DC-DC converter to give that side its own supply, confirmed it with scope measurements, and recorded the failure in the FMEA."],
+      ],
+    },
     results: [
       { value: "4", label: "layer mixed-signal control PCB" },
       { value: "2", label: "node CAN network, firmware in C" },
