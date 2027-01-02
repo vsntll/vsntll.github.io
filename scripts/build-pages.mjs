@@ -206,13 +206,28 @@ const home = [
               <li data-line="${p.lines[0]}" data-lines="${p.lines.join(" ")}"><a href="${hrefOf(p)}">${esc(p.name)}</a> <span>${esc(p.when)}</span><p>${esc(p.summary)}</p></li>`).join("") + "\n            ", "</ul>"],
 ].reduce((html, part) => fill(html, ...part), (await readFile(new URL("../index.html", import.meta.url), "utf8")).replace(/\r\n/g, "\n"));
 
-export const files = {
+const pages = {
   "index.html": home,
-  "404.html": notFound(),
+  ...Object.fromEntries(roles.map((r) => [`${r.id}/index.html`, rolePage(r)])),
   ...Object.fromEntries(projects.map((p) => [`p/${p.id}/index.html`, page(p)])),
+};
+
+// A page keeps its sitemap date until its HTML changes, so an unchanged rebuild leaves the sitemap alone.
+// shortcut: a hand edit to index.html outside the filled slots doesn't move its date; set it in sitemap.xml by hand if that matters.
+const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8").then((s) => s.replace(/\r\n/g, "\n"), () => "");
+const oldMap = await read("sitemap.xml"), today = new Date().toISOString().slice(0, 10);
+const urls = await Promise.all(Object.entries(pages).map(async ([path, body]) => {
+  const loc = SITE + path.replace("index.html", "");
+  const was = oldMap.split(`<loc>${loc}</loc><lastmod>`)[1]?.slice(0, 10);
+  return `  <url><loc>${loc}</loc><lastmod>${was && (await read(path)) === body ? was : today}</lastmod></url>`;
+}));
+
+export const files = {
+  ...pages,
+  "404.html": notFound(),
   "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", ...projects.map((p) => `p/${p.id}/`)].map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
+${urls.join("\n")}
 </urlset>
 `,
 };
