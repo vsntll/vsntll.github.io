@@ -286,7 +286,7 @@ export const projects = [
     when: "Nov 2026",
     start: "2026-11",
     role: "Solo project",
-    stat: { value: "0.626", label: "log-loss vs Elo 0.636" },
+    stat: { value: "0.625", label: "log-loss vs Elo 0.635" },
     summary:
       "NFL game-outcome model built on team Elo, recent EPA form and the starting quarterback, scored against the closing line.",
     overview: [
@@ -300,8 +300,8 @@ export const projects = [
       ["Ledger + gate", "forward test"],
     ],
     results: [
-      { value: "0.626", label: "log-loss over 3,164 test games (Elo baseline 0.636, market 0.613)" },
-      { value: "0.637", label: "on 692 games with a quarterback change (Elo 0.657)" },
+      { value: "0.625", label: "log-loss over 3,268 test games (Elo baseline 0.635, market 0.612)" },
+      { value: "0.637", label: "on 712 games with a quarterback change (Elo 0.656)" },
       { value: "11", label: "test files in CI" },
     ],
     built: [
@@ -312,7 +312,7 @@ export const projects = [
     ],
     details: [
       "Elo baseline tuned to k = 20 with 55 points of home advantage.",
-      "Brier 0.218 and margin MAE 10.05 against the market's 0.212 and 9.79.",
+      "Brier 0.217 and margin MAE 10.02 against the market's 0.211 and 9.76.",
       "One command updates data, retrains, runs tests and publishes after nflverse's nightly refresh.",
     ],
     stack: ["Python", "scikit-learn", "nflverse", "GitHub Actions", "GitHub Pages"],
