@@ -37,29 +37,40 @@ const styles = (base, script = "topbar") => `<link rel="icon" href="${base}asset
   ${["fonts", "tokens", "base", "map", "sections", "project"].map((c) => `<link rel="stylesheet" href="${base}css/${c}.css">`).join("\n  ")}
   <script type="module" src="${base}js/${script}.js"></script>`;
 
+const ld = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+const head = ({ title, desc, path, type, img, base, script, extra = "" }) => `<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)} · Avie Vasantlal</title>
+  <meta name="description" content="${esc(desc)}">
+  <link rel="canonical" href="${SITE}${path}">
+  <meta property="og:type" content="${type}">
+  <meta property="og:url" content="${SITE}${path}">
+  <meta property="og:title" content="${esc(title)} · Avie Vasantlal">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:image" content="${SITE}${img.src}">
+  <meta property="og:image:alt" content="${esc(img.alt)}">
+  <meta name="twitter:card" content="summary_large_image">${extra}
+  ${styles(base, script)}
+</head>`;
+const cover = { src: "assets/og.png", alt: "Avie Vasantlal's projects drawn as a transit map over a small town." };
+
+// What the project is, for search engines. Team projects list Avie as a contributor, not the author.
+const work = (p) => ({
+  "@context": "https://schema.org", "@type": p.repo ? "SoftwareSourceCode" : "CreativeWork",
+  name: p.name, description: p.summary, url: `${SITE}p/${p.id}/`, dateCreated: p.start, keywords: p.stack.join(", "),
+  [p.team ? "contributor" : "author"]: { "@type": "Person", name: profile.name, url: SITE },
+  ...(p.repo && { codeRepository: p.repo }), ...(p.site && { sameAs: p.site }), ...(p.images && { image: p.images.map((i) => SITE + i.src) }),
+});
+
 const page = (p) => {
   const { header, footer } = frame("../../");
   const { prev, next = projects[(projects.indexOf(p) + 1) % projects.length] } = neighbours(p); // the last stop on a line leads on to another project
   const line = lines.find((l) => l.id === p.lines[0]);
-  const img = p.images?.[0] ?? { src: "assets/og.png", alt: "Avie Vasantlal's projects drawn as a transit map over a small town." };
   const meta = [["Station", p.code], ["When", p.when], ["Role", p.role], ["Team", p.team]].filter(([, v]) => v);
   return `<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(p.name)} · Avie Vasantlal</title>
-  <meta name="description" content="${esc(p.summary)}">
-  <link rel="canonical" href="${SITE}p/${p.id}/">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="${SITE}p/${p.id}/">
-  <meta property="og:title" content="${esc(p.name)} · Avie Vasantlal">
-  <meta property="og:description" content="${esc(p.summary)}">
-  <meta property="og:image" content="${SITE}${img.src}">
-  <meta property="og:image:alt" content="${esc(img.alt)}">
-  <meta name="twitter:card" content="summary_large_image">
-  ${styles("../../", "project")}
-</head>
+${head({ title: p.name, desc: p.summary, path: `p/${p.id}/`, type: "article", img: p.images?.[0] ?? cover, base: "../../", script: "project", extra: `\n  ${ld(work(p))}` })}
 <body>
   ${header}
 
