@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="../../css/map.css">
   <link rel="stylesheet" href="../../css/sections.css">
   <link rel="stylesheet" href="../../css/project.css">
-  <script type="module" src="../../js/topbar.js"></script>
+  <script type="module" src="../../js/project.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -49,18 +49,19 @@
 
   <main id="main" tabindex="-1" data-line="ml">
     <header class="sign" data-line="ml"><div class="sign__inner">
-      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <a class="sign__back" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon--back"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>Back to the map</a>
+      <div class="sign__lines"><a class="sign__chip" href="../../#/line/software"><span class="bullet" data-line="software" aria-hidden="true">S</span>Software line</a><a class="sign__chip" href="../../#/line/ml"><span class="bullet" data-line="ml" aria-hidden="true">M</span>Machine learning line</a></div>
       <h1 class="sign__name">xValue</h1>
       <p class="sign__summary">Machine-learning pipeline for football: player market values and match outcomes, refreshed automatically and published as a live site.</p>
-      <dl class="sign__meta"><div><dt>When</dt><dd>Sep – Dec 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <dl class="sign__meta"><div><dt>Station</dt><dd>XVL</dd></div><div><dt>When</dt><dd>Sep – Dec 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
       <div class="sign__links">
-        <a class="btn btn--on" href="../../#/p/xvalue">Open on the map</a>
         <a class="btn btn--on" href="https://github.com/vsntll/xValue">Source on GitHub</a>
         <a class="btn btn--on" href="https://vsntll.github.io/xValue/">Live site</a>
       </div>
-    </div></header>
+    </div><div class="sign__strip" aria-hidden="true"><span class="sign__train"></span></div></header>
     <div class="pp"><div class="pp__main">
       <section class="pp__overview"><p>A football (soccer) model for the big five European leagues, built like a product rather than a notebook. Data comes from eight sources, gets name-matched across them, and feeds three models: player market value, pre-match outcome, and a player Elo that never sees market value.</p><p>It refreshes itself. GitHub Actions pulls new data every other day and hourly on matchdays, retrains, gates on a metrics regression check, and republishes the site. An append-only ledger records every prediction before the match so the track record is honest.</p></section>
+      <section class="pp__flow"><h2 class="pp__h">How it flows</h2><ol class="flow" style="--n: 5"><li class="flow__packet" aria-hidden="true"></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>8 data sources</b><span>results · xG · values</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Name resolution</b><span>~95% cross-source</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Models</b><span>value · outcome · Elo</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Regression gate</b><span>metrics must hold</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Live site</b><span>GitHub Pages</span></li></ol></section>
       <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Outcome model: Poisson-Skellam on Elo, form and expected goals, plus live in-play win probability.</li><li>Value model: stacked tree regressors capped at the Transfermarkt ceiling, for outfield players and keepers.</li><li>Player Elo weighted by role (attack, defence, passing) and adjusted for opponent, for clubs and internationals.</li><li>A 14-step pipeline from pulls to the published page, with a SQLite mirror of every table.</li></ul></section>
       <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>Sources: football-data.co.uk, FBref, Understat (gap-filled from FotMob), FotMob, ESPN, Transfermarkt, Sofascore, international results.</li><li>FotMob rows carry agree / conflict / fotmob_only flags; disagreements are flagged, never dropped.</li><li>Three review rounds fixed a train/serve mismatch, a look-ahead leak and stale league probabilities.</li><li>Scheduled within 1,000 GitHub Actions minutes a month; 37 tests run before every commit.</li></ul></section>
     </div><aside class="pp__side">

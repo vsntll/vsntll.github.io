@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="../../css/map.css">
   <link rel="stylesheet" href="../../css/sections.css">
   <link rel="stylesheet" href="../../css/project.css">
-  <script type="module" src="../../js/topbar.js"></script>
+  <script type="module" src="../../js/project.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -49,17 +49,18 @@
 
   <main id="main" tabindex="-1" data-line="embedded">
     <header class="sign" data-line="embedded"><div class="sign__inner">
-      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <a class="sign__back" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon--back"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>Back to the map</a>
+      <div class="sign__lines"><a class="sign__chip" href="../../#/line/embedded"><span class="bullet" data-line="embedded" aria-hidden="true">E</span>Embedded line</a></div>
       <h1 class="sign__name">RTOS Kernel From Scratch</h1>
       <p class="sign__summary">A preemptive RTOS kernel written from scratch: priority-based in the host build, with the context-switch core ported to Cortex-M4 assembly and a ROS 2 client layer on top.</p>
-      <dl class="sign__meta"><div><dt>When</dt><dd>Feb – Jul 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <dl class="sign__meta"><div><dt>Station</dt><dd>RTK</dd></div><div><dt>When</dt><dd>Feb – Jul 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
       <div class="sign__links">
-        <a class="btn btn--on" href="../../#/p/rtos-kernel">Open on the map</a>
         <a class="btn btn--on" href="https://github.com/vsntll/RTOS-Kernel-From-Scratch">Source on GitHub</a>
       </div>
-    </div></header>
+    </div><div class="sign__strip" aria-hidden="true"><span class="sign__train"></span></div></header>
     <div class="pp"><div class="pp__main">
       <section class="pp__overview"><p>Most embedded engineers use an RTOS without writing a scheduler. This one starts from nothing: tasks, stacks, a timer-driven preemptive scheduler, mutexes with optional priority inheritance, semaphores and queues, all tested under AddressSanitizer and UBSan.</p><p>The context switch was then ported to Cortex-M4 assembly, and a Micro XRCE-DDS client was written from scratch on top, so the kernel can talk to an unmodified ROS 2 agent: publish, subscribe, services and actions, over a reliable stream that survives heavy packet loss.</p></section>
+      <section class="pp__flow"><h2 class="pp__h">How it flows</h2><ol class="flow" style="--n: 5"><li class="flow__packet" aria-hidden="true"></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Scheduler</b><span>highest READY wins</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>PendSV switch</b><span>r4–r11 on the PSP</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>XRCE-DDS client</b><span>CDR · session · streams</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>ROS 2 agent</b><span>unmodified</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Gazebo + YOLOv8</b><span>drive and detect</span></li></ol></section>
       <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Host kernel on ucontext with SIGALRM preemption; the signal is blocked around voluntary switches to close a reentrancy window.</li><li>Mutexes with switchable priority inheritance, so one test shows the inversion and the fix.</li><li>Stack canaries checked on every dispatch and a poison pattern for high-water marks.</li><li>Cortex-M4 port: startup code, vector table, PendSV context switch, SysTick by direct register writes.</li><li>Micro XRCE-DDS client: CDR serialization, sessions, reliable streams, HMAC-SHA256 link with replay protection.</li></ul></section>
       <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>Seven regression programs: fairness, preemption, priority inversion with tick bounds, stress, producer/consumer and sleep timing.</li><li>Three QEMU boards on one agent with no cross-node leakage; link-kill, bit-flip and crash faults surface on /rtos/diagnostics.</li><li>CDR output verified byte-exact against rclpy.</li><li>A published Twist drives a Gazebo diff-drive robot; a YOLOv8n node publishes live detections.</li><li>About 11,550 lines across the kernel, the ARM port, the XRCE client and the host tooling.</li></ul></section>
     </div><aside class="pp__side">

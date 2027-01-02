@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="../../css/map.css">
   <link rel="stylesheet" href="../../css/sections.css">
   <link rel="stylesheet" href="../../css/project.css">
-  <script type="module" src="../../js/topbar.js"></script>
+  <script type="module" src="../../js/project.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -49,17 +49,18 @@
 
   <main id="main" tabindex="-1" data-line="software">
     <header class="sign" data-line="software"><div class="sign__inner">
-      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <a class="sign__back" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon--back"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>Back to the map</a>
+      <div class="sign__lines"><a class="sign__chip" href="../../#/line/software"><span class="bullet" data-line="software" aria-hidden="true">S</span>Software line</a></div>
       <h1 class="sign__name">Image Compression Pipeline</h1>
       <p class="sign__summary">Wavelet and fractal image codecs with the math implemented by hand, measured on standard image sets and accelerated on the GPU.</p>
-      <dl class="sign__meta"><div><dt>When</dt><dd>Nov – Dec 2025</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <dl class="sign__meta"><div><dt>Station</dt><dd>IMG</dd></div><div><dt>When</dt><dd>Nov – Dec 2025</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
       <div class="sign__links">
-        <a class="btn btn--on" href="../../#/p/image-compression">Open on the map</a>
         <a class="btn btn--on" href="https://github.com/vsntll/Project-Compression">Source on GitHub</a>
       </div>
-    </div></header>
+    </div><div class="sign__strip" aria-hidden="true"><span class="sign__train"></span></div></header>
     <div class="pp"><div class="pp__main">
       <section class="pp__overview"><p>Two classical codecs side by side: wavelet compression (multi-resolution decomposition with quantization) and fractal compression (encoding an image by its own self-similarity). Fractal encoding is brutally slow, which made it the interesting thing to accelerate.</p><p>The fractal encoder runs on a hybrid pipeline: every CPU core and several GPU workers pull from one task queue, idle GPU workers steal work from busy CPU workers, and the largest images go to the GPU first.</p></section>
+      <section class="pp__flow"><h2 class="pp__h">How it flows</h2><ol class="flow" style="--n: 4"><li class="flow__packet" aria-hidden="true"></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Datasets</b><span>Kodak · CLIC · standard</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Codecs</b><span>wavelet · fractal</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Task queue</b><span>CPU + GPU work-stealing</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Metrics</b><span>PSNR · SSIM · bitrate</span></li></ol></section>
       <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Wavelet and fractal codecs with full compress and decompress paths.</li><li>CUDA fractal codec through CuPy, plus a CPU implementation to compare against.</li><li>Hybrid scheduler with GPU work-stealing and size-based GPU priority.</li><li>PSNR, SSIM and bitrate exported to CSV, with reconstructed images saved for inspection.</li></ul></section>
       <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>Kodak PhotoCD (24 images, 768 × 512), a CLIC subset and the classic standard test images.</li></ul></section>
     </div><aside class="pp__side">

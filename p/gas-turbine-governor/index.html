@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="../../css/map.css">
   <link rel="stylesheet" href="../../css/sections.css">
   <link rel="stylesheet" href="../../css/project.css">
-  <script type="module" src="../../js/topbar.js"></script>
+  <script type="module" src="../../js/project.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -49,17 +49,19 @@
 
   <main id="main" tabindex="-1" data-line="controls">
     <header class="sign" data-line="controls"><div class="sign__inner">
-      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <a class="sign__back" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon--back"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>Back to the map</a>
+      <div class="sign__lines"><a class="sign__chip" href="../../#/line/controls"><span class="bullet" data-line="controls" aria-hidden="true">C</span>Controls line</a><a class="sign__chip" href="../../#/line/ml"><span class="bullet" data-line="ml" aria-hidden="true">M</span>Machine learning line</a><a class="sign__chip" href="../../#/line/trunk"><span class="bullet" data-line="trunk" aria-hidden="true">T</span>Trunk line</a></div>
       <h1 class="sign__name">Gas-Turbine Speed Governor</h1>
       <p class="sign__summary">Model-based design of a gas-turbine speed governor: requirements to Simulink to a C port, with a PID controller compared against a reinforcement-learning policy.</p>
-      <dl class="sign__meta"><div><dt>When</dt><dd>Jul – Aug 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
+      <dl class="sign__meta"><div><dt>Station</dt><dd>GOV</dd></div><div><dt>When</dt><dd>Jul – Aug 2026</dd></div><div><dt>Role</dt><dd>Solo project</dd></div></dl>
       <div class="sign__links">
-        <a class="btn btn--on" href="../../#/p/gas-turbine-governor">Open on the map</a>
         <a class="btn btn--on" href="https://github.com/vsntll/Gas-Turbine-Speed-Governor">Source on GitHub</a>
+        <a class="btn btn--on" href="https://vsntll.github.io/Gas-Turbine-Speed-Governor/">Live site</a>
       </div>
-    </div></header>
+    </div><div class="sign__strip" aria-hidden="true"><span class="sign__train"></span></div></header>
     <div class="pp"><div class="pp__main">
       <section class="pp__overview"><p>Where the trunk line starts. A deliberately simple plant (a fuel lag into rotor inertia) wrapped in full model-based-design discipline: five requirements, an architecture in System Composer, a tuned PID, and a verification suite that logs every run to a database.</p><p>Phase two rebuilt the model in Python, stress-tested it with Monte Carlo and parameter sweeps, trained a PPO policy that adds a residual on top of the PID, and hand-wrote the loop in C for an STM32F405 under QEMU, matching Python to within 0.0001.</p></section>
+      <section class="pp__flow"><h2 class="pp__h">How it flows</h2><ol class="flow" style="--n: 5"><li class="flow__packet" aria-hidden="true"></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Requirements</b><span>REQ-1 to REQ-5</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>System Composer</b><span>plant · sensor · governor</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Simulink + PID</b><span>Kp 4.22 · Ki 1.04 · Kd 2.00</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>Python twin</b><span>RK4, Monte Carlo, PPO</span></li><li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>C on STM32F405</b><span>QEMU, ±0.0001</span></li></ol></section>
       <section class="pp__list"><h2 class="pp__h">What I built</h2><ul><li>Requirements in Simulink Requirements Toolbox, allocated to components in a System Composer architecture.</li><li>Bandwidth-sweep PID tuning; a verification suite that logs every run to SQLite.</li><li>A Python twin (RK4) that matches MATLAB to four significant figures, with Monte Carlo, robustness sweeps, gain scheduling and a compressor-map plant with surge and choke lines.</li><li>A Gymnasium environment and a PPO policy (Stable-Baselines3 on PyTorch) in residual mode over the fixed PID.</li><li>The PID loop in hand-written C on an emulated STM32F405, cross-checked against Python.</li></ul></section>
       <section class="pp__list"><h2 class="pp__h">Under the hood</h2><ul><li>Plant: P(s) = 1 / [(0.4s + 1)(5s + 0.5)], per unit; a 10% load step settles with 0.0028 steady-state error.</li><li>A test proves a zero residual action reproduces the PID's fuel command exactly.</li><li>Isolation Forest and streaming anomaly detection; fault injection exposed an actuator-bias blind spot.</li><li>A Streamlit dashboard merges the MATLAB and Python run databases (MATLAB writes UTF-16 SQLite, so they are joined in pandas).</li><li>PPO alone failed on the linear plant; residual RL won on the nonlinear one after twelve attempts.</li></ul></section>
     </div><aside class="pp__side">
