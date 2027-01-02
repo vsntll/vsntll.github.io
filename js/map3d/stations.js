@@ -1,7 +1,7 @@
 // Platforms beside each line's track, with a canopy in the line's color, posts, name board and stairs.
 import * as THREE from "three";
 import { CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
-import { byId } from "../network.js";
+import { byId, hrefOf } from "../network.js";
 import { trunk } from "../data/projects.js";
 import { sample, AWS } from "./layout.js";
 import { groundAt } from "./world.js";
@@ -70,7 +70,7 @@ export function buildStations(net) {
     const el = document.createElement(st.id === AWS ? "span" : "a");
     el.className = "map3d__label";
     el.textContent = nameOf(st.id);
-    if (st.id !== AWS) el.href = `#/p/${st.id}`;
+    if (st.id !== AWS) el.href = hrefOf(byId[st.id]);
     const obj = new CSS2DObject(el);
     obj.position.set(st.pos[0], top + 0.6, st.pos[2]);
     group.add(obj);

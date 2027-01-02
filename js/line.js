@@ -1,7 +1,7 @@
 // A line page: the diagram above a train door. Every station in order, where to change, the tools used.
 import { h, icon, bullet } from "./dom.js";
 import { trunk } from "./data/projects.js";
-import { byId, allLines, lineInfo, lineLabel, stationsOn, linesAt, isCircle } from "./network.js";
+import { byId, hrefOf, allLines, lineInfo, lineLabel, stationsOn, linesAt, isCircle } from "./network.js";
 
 const endYear = (p) => Number(p.when.match(/(\d{4})\s*$/)?.[1] || p.start.slice(0, 4));
 const list = (names) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
@@ -34,7 +34,7 @@ export function renderLine(host, id) {
       const transfers = linesAt(p.id).filter((o) => o !== id);
       return h("li", { class: `ld__stop${transfers.length ? " is-inter" : ""}`, style: { "--i": i } },
         h("span", { class: "ld__dot", "aria-hidden": "true" }),
-        h("a", { class: "ld__name", href: `#/p/${p.id}` }, p.short),
+        h("a", { class: "ld__name", href: hrefOf(p) }, p.short),
         h("span", { class: "ld__meta" }, h("span", { class: "mono" }, p.code), ` · ${p.when}`),
         transfers.length ? h("span", { class: "ld__change" },
           h("span", { class: "ld__change-k" }, "Change for"),

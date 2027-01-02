@@ -4,6 +4,7 @@ import { h, bullet } from "./dom.js";
 import { onEnter, paused } from "./motion.js";
 import { projects } from "./data/projects.js";
 import { lines } from "./data/profile.js";
+import { hrefOf } from "./network.js";
 
 const MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const FLAPS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -47,7 +48,7 @@ const cell = (text, cls = "") => h("span", { class: `arr__cell ${cls}` },
 const rowEl = ({ p, time, here }) => {
   const line = lines.find((l) => l.id === p.lines[0]);
   return h("li", { class: "arr__row" },
-    h("a", { class: "arr__link", href: `#/p/${p.id}` },
+    h("a", { class: "arr__link", href: hrefOf(p) },
       cell(time, "arr__time"),
       h("span", { class: "arr__cell arr__line" }, bullet(line.id, line.letter, `${line.name} line`)),
       cell(p.name.toUpperCase(), "arr__dest"),

@@ -1,4 +1,4 @@
-// Every project on the site. Each one is a station on the map and has its own page (#/p/<id>).
+// Every project on the site. Each one is a station on the map and has its own page (p/<id>/).
 // Fields:
 //   id        url slug
 //   code      three-letter station code
@@ -18,7 +18,7 @@
 //   details   under the hood
 //   notes     honest scope notes (emulation, team work, status)
 //   stack     tools and languages
-//   repo/site links; leave out when there is none
+//   repo/site links; leave out when there is none. Clicking a project opens site when it has one, else its page here
 //   images    optional pictures: { src, w, h, alt, caption }; the first is also the link preview
 //   map       { x, y, label: [dx, dy, anchor] } position on the network map (viewBox 1240 x 760)
 
@@ -173,6 +173,7 @@ export const projects = [
     notes: "The C port runs under QEMU emulation. The governor model is the one the gateway carries on board.",
     stack: ["MATLAB", "Simulink", "System Composer", "Python", "Stable-Baselines3", "PyTorch", "Gymnasium", "C", "Streamlit", "SQLite"],
     repo: "https://github.com/vsntll/Gas-Turbine-Speed-Governor",
+    site: "https://vsntll.github.io/Gas-Turbine-Speed-Governor/",
     map: { x: 600, y: 390, label: [12, 24, "start"] },
   },
   {

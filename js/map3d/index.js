@@ -8,6 +8,7 @@ import { buildTrains } from "./trains.js";
 import { buildDecor } from "./decor.js";
 import { cull } from "./labels.js";
 import { paused, whileInView } from "../motion.js";
+import { byId, hrefOf } from "../network.js";
 
 const coarse = () => matchMedia("(pointer: coarse)").matches;
 
@@ -64,7 +65,7 @@ export async function mount(host, { onProgress = () => {}, onFail = () => {} } =
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     const hit = ray.intersectObjects(st.pickables)[0];
-    if (hit) location.hash = `#/p/${hit.object.userData.id}`;
+    if (hit) location.href = hrefOf(byId[hit.object.userData.id]);
   });
   let moved = false;
   controls.addEventListener("start", () => { controls.autoRotate = false; moved = true; });

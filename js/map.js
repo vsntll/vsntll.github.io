@@ -3,7 +3,7 @@ import { s, h } from "./dom.js";
 import { projects, trunk } from "./data/projects.js";
 import { lines } from "./data/profile.js";
 import { drawTown, runTrains } from "./flattown.js";
-import { routePath, rounded, stationKeys } from "./network.js";
+import { hrefOf, routePath, rounded, stationKeys } from "./network.js";
 import { placeLabels } from "./placelabels.js";
 
 const linesOf = (p) => (p.trunk ? [...p.lines, "trunk"] : p.lines);
@@ -31,7 +31,7 @@ export function buildMap(host) {
     const { x, y, label: [dx, dy, anchor] } = p.map;
     const ls = linesOf(p);
     const inter = ls.length > 1;
-    return s("a", { class: "stn", href: `#/p/${p.id}`, "data-id": p.id, "data-line": p.lines[0], "data-lines": ls.join(" "), style: { "--d": `${700 + i * 35}ms` }, "aria-label": `${p.name}. ${ls.map(nameOf).join(", ")} line${ls.length > 1 ? "s" : ""}.` },
+    return s("a", { class: "stn", href: hrefOf(p), "data-id": p.id, "data-line": p.lines[0], "data-lines": ls.join(" "), style: { "--d": `${700 + i * 35}ms` }, "aria-label": `${p.name}. ${ls.map(nameOf).join(", ")} line${ls.length > 1 ? "s" : ""}.` },
       s("circle", { class: "stn__hit", cx: x, cy: y, r: 22 }),
       s("circle", { class: "stn__pulse", cx: x, cy: y, r: 12 }),
       s("circle", { class: inter ? "stn__ring" : "stn__dot", cx: x, cy: y, r: inter ? 11 : 8 }),

@@ -3,6 +3,8 @@ import { projects, trunk } from "./data/projects.js";
 import { lines, routes } from "./data/profile.js";
 
 export const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+// Where clicking a project goes: its own live site if it has one, otherwise its page here.
+export const hrefOf = (p) => p.site || `p/${p.id}/`;
 export const allLines = [...lines, { id: "trunk", letter: "T", name: "Trunk" }];
 export const lineInfo = (id) => allLines.find((l) => l.id === id);
 export const lineLabel = (id) => (id === "trunk" ? "Trunk line" : `${lineInfo(id).name} line`);

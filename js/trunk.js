@@ -1,8 +1,8 @@
 // The trunk band: governor -> gateway -> ground station -> AWS, with packets riding the line.
 import { h } from "./dom.js";
-import { projects, trunk } from "./data/projects.js";
+import { trunk } from "./data/projects.js";
+import { byId, hrefOf } from "./network.js";
 
-const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 
 export function buildTrunk(host) {
   const stops = trunk.stops.map((id) => byId[id]);
@@ -12,7 +12,7 @@ export function buildTrunk(host) {
       [0, 1, 2].map((i) => h("span", { class: "trunk__packet", style: { "--i": i } }))),
     h("ol", { class: "trunk__stops" },
       stops.map((p) => h("li", { class: "trunk__stop" },
-        h("a", { href: `#/p/${p.id}`, class: "trunk__link" },
+        h("a", { href: hrefOf(p), class: "trunk__link" },
           h("span", { class: "trunk__ring", "aria-hidden": "true" }),
           h("span", { class: "trunk__name" }, p.name),
           h("span", { class: "trunk__code mono" }, p.code),

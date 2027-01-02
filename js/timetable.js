@@ -2,6 +2,7 @@
 import { h, icon } from "./dom.js";
 import { onEnter } from "./motion.js";
 import { experience, leadership, education } from "./data/profile.js";
+import { byId, hrefOf } from "./network.js";
 
 const months = (ym) => { const [y, m] = ym.split("-").map(Number); return y * 12 + m - 1; };
 
@@ -53,5 +54,5 @@ export function buildTimetable(host, jobsHost) {
           h("p", { class: "job__org" }, `${e.org} · ${e.where}`)),
         h("span", { class: "job__when mono" }, e.when)),
       h("ul", { class: "job__points" }, e.points.map((pt) => h("li", {}, pt))),
-      e.project ? h("a", { class: "job__link", href: `#/p/${e.project}` }, "Open the project page", icon("arrow")) : null))));
+      e.project ? h("a", { class: "job__link", href: hrefOf(byId[e.project]) }, "Open the project page", icon("arrow")) : null))));
 }

@@ -8,7 +8,7 @@ A static site (HTML, CSS, vanilla ES modules, no build step) for GitHub Pages. T
 python -m http.server 8765
 ```
 
-Then open http://localhost:8765. Project pages live at `#/p/<id>`.
+Then open http://localhost:8765. Project pages live at `p/<id>/`. Clicking a project opens its own live site when it has one (`site` in `projects.js`), otherwise its project page.
 
 ## Edit content
 
@@ -37,7 +37,7 @@ Resume slot: put the PDF at `assets/resume.pdf` and run `npm run pages`; the Res
 
 - `css/tokens.css`: colours (night, paper, six line colours), spacing, motion.
 - `css/map.css`: first screen and network map; `css/sections.css`: the rest of the home page; `css/project.css`: project pages.
-- `js/map.js` map and backdrop, `js/chart.js` project chart, `js/trunk.js`, `js/timetable.js`, `js/project.js`, `js/main.js` (routing).
+- `js/map.js` map and backdrop, `js/chart.js` project chart, `js/trunk.js`, `js/timetable.js`, `js/project.js` (project pages), `js/main.js` (routing).
 
 Motion can be paused with the button in the top bar, and it is off when the system asks for reduced motion.
 
