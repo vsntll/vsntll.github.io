@@ -202,7 +202,7 @@ await check("clicking a project opens its live site or its own page, and Back re
   for (const [q, to] of [
     ['.chart a[href="p/rtos-kernel/"]', base + "p/rtos-kernel/"], [".chart__name a >> text=xValue", "https://vsntll.github.io/xValue/"],
     ['.stn[data-id="xvalue"]', "https://vsntll.github.io/xValue/"], ['.stn[data-id="sdrlab"]', base + "p/sdrlab/"],
-    [".start__card >> nth=0", base + "p/sorting-cell/"], [".arr__link >> text=XSNAP", "https://vsntll.github.io/xSnap/"],
+    [".start__card >> nth=0", base + "p/sorting-cell/"], [".arr__link >> nth=0", null],
     [".trunk__link >> nth=0", "https://vsntll.github.io/Gas-Turbine-Speed-Governor/"], [".job__link", base + "p/nittany-motorsports/"],
   ]) {
     const page = await first.context().newPage(); // a tab each, so no scroll position carries over
@@ -211,8 +211,9 @@ await check("clicking a project opens its live site or its own page, and Back re
     const link = page.locator(q).first();
     await link.scrollIntoViewIfNeeded();
     const y = await page.evaluate(() => scrollY);
+    const url = to ?? await link.evaluate((a) => a.href); // the board order changes with every refresh
     await link.click();
-    await page.waitForURL(to);
+    await page.waitForURL(url);
     await page.goBack();
     await page.waitForSelector(".chart__row");
     await page.waitForTimeout(1200); // a late jump to the top would show by now
@@ -361,6 +362,41 @@ await check("without a GPU the page drops the scrolling backdrop and endless dec
   const names = await page.evaluate(() => [".backdrop svg", ".offmap__mark"].map((q) => getComputedStyle(document.querySelector(q)).animationName));
   assert.deepEqual(names, ["none", "none"]);
 }, { args: ["--disable-gpu"] });
+
+await check("pressing a toolbox name lists the projects that use it, and pressing again closes the list", async (page, errors) => {
+  await page.goto(base);
+  const btn = page.locator(".strip__items button", { hasText: /^CAN$/ }), proof = page.locator("#proof-embedded");
+  await btn.click();
+  assert.deepEqual(await proof.locator("a").allInnerTexts(), ["Nittany Motorsports FSAE"]);
+  await btn.click();
+  assert.equal(await proof.isVisible(), false);
+  assert.deepEqual(errors, []);
+});
+
+await check("the timetable ends a few months after today and runs the last row up to it", async (page) => {
+  await page.goto(base);
+  await page.waitForSelector(".tt__now");
+  const r = await page.evaluate(() => {
+    const box = (q) => [...document.querySelectorAll(q)].at(-1).getBoundingClientRect();
+    return { now: box(".tt__now").left, track: box(".tt__track").toJSON(), end: box(".tt__seg").right };
+  });
+  assert.ok((r.track.right - r.now) / r.track.width < 0.1, "empty space after Today");
+  assert.ok(Math.abs(r.end - r.now) < 3, "the last row does not reach Today");
+});
+
+for (const [name, context] of [["a laptop", {}], ["a phone", { ...devices["iPhone SE"], defaultBrowserType: undefined }]]) {
+  await check(`each role page opens its own resume and working project links on ${name}`, async (page, errors) => {
+    for (const id of ["embedded", "hardware", "software"]) {
+      await page.goto(`${base}${id}/`);
+      const urls = await page.locator("a").evaluateAll((as) => as.map((a) => a.href.split("#")[0]));
+      assert.deepEqual([...new Set(urls.filter((u) => u.endsWith(".pdf")))], [`${base}assets/resume-${id}.pdf`]);
+      assert.equal(await page.locator(".start__card").count(), 3);
+      for (const u of new Set(urls)) if (u.startsWith(base)) assert.equal((await page.request.get(u)).status(), 200, u);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${id} scrolls sideways`);
+    }
+    assert.deepEqual(errors, []);
+  }, {}, context);
+}
 
 server.close();
 for (const r of results) console.log(r.join("  "));
