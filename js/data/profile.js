@@ -8,7 +8,7 @@ export const profile = {
     "B.S. Computer Engineering, minor in Computer Science, Penn State (2026). My projects tend to connect: a gas-turbine governor model runs inside Cortex-M4 firmware, which streams authenticated frames to a ground station deployed on AWS.",
     "On real hardware: a 4-layer STM32 board for a Formula SAE car that passed electrical tech, and the electronics for a PLC training cell. The RTOS, gateway and governor run in emulation.",
   ],
-  location: "Suffield, CT · open to relocation",
+  location: "Suffield, CT · open to relocation · U.S. Citizen",
   seeking: "Looking for embedded, hardware and software roles",
   links: {
     github: "https://github.com/vsntll",
