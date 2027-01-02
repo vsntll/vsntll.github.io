@@ -60,14 +60,14 @@ await check("toggling 4 times leaves one canvas at most and the 2D map showing",
   assert.equal(await toggle(page).getAttribute("aria-pressed"), "false");
 });
 
-await check("opening a project page stops rendering, coming back resumes", async (page) => {
+await check("opening a line page stops rendering, coming back resumes", async (page) => {
   await page.goto(base + "?debug");
   await open3d(page);
-  await page.evaluate(() => { location.hash = "#/p/xsnap"; });
+  await page.evaluate(() => { location.hash = "#/line/ml"; });
   // The page transition takes a moment; rendering must stop within 5 s and stay stopped.
   let f1 = -1, f2 = -2;
   for (let i = 0; i < 10 && f1 !== f2; i++) { f1 = await page.evaluate(() => window.__map3d.frame()); await page.waitForTimeout(500); f2 = await page.evaluate(() => window.__map3d.frame()); }
-  assert.equal(f2, f1, "still rendering on the project page");
+  assert.equal(f2, f1, "still rendering on the line page");
   await page.evaluate(() => { location.hash = "#/"; });
   await page.waitForTimeout(1500);
   assert.ok((await page.evaluate(() => window.__map3d.frame())) > f1);
@@ -104,8 +104,8 @@ await check("a one-finger swipe over the 3D view scrolls the page", async (page)
 await check("a station label opens its project", async (page) => {
   await page.goto(base + "?debug");
   await open3d(page);
-  await page.locator(".map3d__label", { hasText: "xSnap" }).evaluate((a) => a.click());
-  await page.waitForFunction(() => location.hash === "#/p/xsnap");
+  await page.locator(".map3d__label", { hasText: "RTOS" }).evaluate((a) => a.click());
+  await page.waitForURL(base + "p/rtos-kernel/");
 });
 
 await check("on a phone the flat map fits the screen with every station name showing inside it", async (page) => {
@@ -192,17 +192,41 @@ await check("the name, bio and Person data are in the HTML without JavaScript", 
   const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   assert.equal(person["@type"], "Person");
   assert.equal(person.sameAs.length, 2);
-  const linked = await page.locator('main a[href^="p/"]').evaluateAll((as) => new Set(as.map((a) => a.getAttribute("href"))).size);
-  assert.equal(linked, (await readdir(join(root, "p"))).length, "a project has no link in the plain HTML");
+  const { projects } = await import("../../js/data/projects.js");
+  const linked = await page.locator("main a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  for (const p of projects) assert.ok(linked.includes(p.site || `p/${p.id}/`), `${p.id} has no link in the plain HTML`);
 }, {}, { javaScriptEnabled: false });
 
-await check("the project list links to the plain pages, and a click opens the project on the map", async (page) => {
-  await page.goto(base);
-  const link = page.locator('.chart a[href="p/rtos-kernel/"]');
-  assert.equal((await page.request.get(base + (await link.getAttribute("href")))).status(), 200);
-  await link.click();
-  await page.waitForFunction(() => location.hash === "#/p/rtos-kernel" && location.pathname === "/");
-  await page.waitForSelector('[data-view="project"]:not([hidden]) h1');
+await check("clicking a project opens its live site or its own page, and Back returns to the same spot", async (first) => {
+  await first.context().route("https://vsntll.github.io/**", (r) => r.fulfill({ contentType: "text/html", body: "<title>live site</title>" }));
+  for (const [q, to] of [
+    ['.chart a[href="p/rtos-kernel/"]', base + "p/rtos-kernel/"], [".chart__name a >> text=xValue", "https://vsntll.github.io/xValue/"],
+    ['.stn[data-id="xvalue"]', "https://vsntll.github.io/xValue/"], ['.stn[data-id="sdrlab"]', base + "p/sdrlab/"],
+    [".start__card >> nth=0", base + "p/sorting-cell/"], [".arr__link >> text=XSNAP", "https://vsntll.github.io/xSnap/"],
+    [".trunk__link >> nth=0", "https://vsntll.github.io/Gas-Turbine-Speed-Governor/"], [".job__link", base + "p/nittany-motorsports/"],
+  ]) {
+    const page = await first.context().newPage(); // a tab each, so no scroll position carries over
+    await page.goto(base);
+    await page.waitForSelector(".chart__row");
+    const link = page.locator(q).first();
+    await link.scrollIntoViewIfNeeded();
+    const y = await page.evaluate(() => scrollY);
+    await link.click();
+    await page.waitForURL(to);
+    await page.goBack();
+    await page.waitForSelector(".chart__row");
+    await page.waitForTimeout(1200); // a late jump to the top would show by now
+    const back = await page.evaluate(() => scrollY);
+    assert.ok(Math.abs(back - y) < 150, `${q}: left at ${y}px, Back landed at ${back}px`);
+    await page.close();
+  }
+});
+
+await check("old #/p/ links land on the project page, and unknown ones on the 404 page", async (page) => {
+  await page.goto(base + "#/p/xvalue");
+  await page.waitForURL(base + "p/xvalue/");
+  await page.goto(base + "#/p/nope");
+  await page.waitForURL(base + "404.html");
 });
 
 await check("on a phone Resume and Email show under the availability line without opening the menu", async (page) => {
@@ -222,7 +246,7 @@ await check("Start here comes right after the first screen, and the small projec
   assert.ok(await page.locator('.more__list a[href="p/memory-allocator/"]').isVisible(), "a filter match stayed hidden in More");
   assert.match(await page.locator(".linefilter__status").innerText(), /^3 projects/);
   await page.locator('.more__list a[href="p/memory-allocator/"]').click();
-  await page.waitForFunction(() => location.hash === "#/p/memory-allocator" && location.pathname === "/");
+  await page.waitForURL(base + "p/memory-allocator/");
 });
 
 for (const [name, context] of [["a laptop", {}], ["a phone", { ...devices["iPhone SE"], defaultBrowserType: undefined }]]) {
@@ -307,8 +331,8 @@ await check("on a short laptop the whole line list shows without scrolling", asy
   assert.ok(bottom <= 768, `list ends at ${bottom}px`);
 });
 
-await check("project pictures load on the project page and on its shareable page", async (page, errors) => {
-  for (const path of ["#/p/sorting-cell", "#/p/nittany-motorsports", "p/sorting-cell/", "p/nittany-motorsports/", "p/ground-station/"]) {
+await check("project pictures load on their project pages", async (page, errors) => {
+  for (const path of ["p/sorting-cell/", "p/nittany-motorsports/", "p/ground-station/"]) {
     await page.goto(base + path);
     await page.waitForSelector(".pp__shots img");
     await page.waitForFunction(() => [...document.querySelectorAll(".pp__shots img")].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 5000 });
