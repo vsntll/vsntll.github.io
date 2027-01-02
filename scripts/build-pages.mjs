@@ -1,12 +1,12 @@
 // Writes p/<id>/index.html for every project, 404.html, sitemap.xml, and the parts of index.html search engines should see without JavaScript.
-// The plain pages carry their own title, description and image (links to #/p/<id> all share the home page's preview card)
+// The plain pages carry their own title, description and image
 // and borrow the header and footer from index.html. Run after editing projects.js, profile.js or index.html: npm run pages
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { projects } from "../js/data/projects.js";
 import { profile, lines, education, startHere } from "../js/data/profile.js";
-import { byId, neighbours } from "../js/network.js";
+import { byId, hrefOf, linesAt, lineInfo, lineLabel, neighbours } from "../js/network.js";
 import { ICONS } from "../js/dom.js";
 
 const SITE = "https://vsntll.github.io/";
@@ -15,7 +15,7 @@ const list = (title, items) => items?.length ? `
       <section class="pp__list"><h2 class="pp__h">${title}</h2><ul>${items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>` : "";
 
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icon icon--${name}">${ICONS[name].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
-const letter = (id) => lines.find((l) => l.id === id).letter;
+const letter = (id) => lineInfo(id).letter;
 
 const { github, email, linkedin } = profile.links;
 // The Resume buttons appear only once the PDF is actually there, so the link is never dead.
@@ -33,16 +33,16 @@ const frame = (base) => {
     .replace(/href="#\/"/g, `href="${base}"`).replace(/href="#\//g, `href="${base}#/`).replace(/href="assets\//g, `href="${base}assets/`);
   return { header: cut('<a class="skip"', "</header>"), footer: cut("<footer", "</footer>") };
 };
-const styles = (base) => `<link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
+const styles = (base, script = "topbar") => `<link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
   ${["fonts", "tokens", "base", "map", "sections", "project"].map((c) => `<link rel="stylesheet" href="${base}css/${c}.css">`).join("\n  ")}
-  <script type="module" src="${base}js/topbar.js"></script>`;
+  <script type="module" src="${base}js/${script}.js"></script>`;
 
 const page = (p) => {
   const { header, footer } = frame("../../");
   const { prev, next = projects[(projects.indexOf(p) + 1) % projects.length] } = neighbours(p); // the last stop on a line leads on to another project
   const line = lines.find((l) => l.id === p.lines[0]);
   const img = p.images?.[0] ?? { src: "assets/og.png", alt: "Avie Vasantlal's projects drawn as a transit map over a small town." };
-  const meta = [["When", p.when], ["Role", p.role], ["Team", p.team]].filter(([, v]) => v);
+  const meta = [["Station", p.code], ["When", p.when], ["Role", p.role], ["Team", p.team]].filter(([, v]) => v);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -58,26 +58,27 @@ const page = (p) => {
   <meta property="og:image" content="${SITE}${img.src}">
   <meta property="og:image:alt" content="${esc(img.alt)}">
   <meta name="twitter:card" content="summary_large_image">
-  ${styles("../../")}
+  ${styles("../../", "project")}
 </head>
 <body>
   ${header}
 
   <main id="main" tabindex="-1" data-line="${line.id}">
     <header class="sign" data-line="${line.id}"><div class="sign__inner">
-      <a class="sign__back" href="../../">Avie Vasantlal: all projects</a>
+      <a class="sign__back" href="../../">${icon("back")}Back to the map</a>
+      <div class="sign__lines">${linesAt(p.id).map((l) => `<a class="sign__chip" href="../../#/line/${l}"><span class="bullet" data-line="${l}" aria-hidden="true">${letter(l)}</span>${lineLabel(l)}</a>`).join("")}</div>
       <h1 class="sign__name">${esc(p.name)}</h1>
       <p class="sign__summary">${esc(p.summary)}</p>
       <dl class="sign__meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      <div class="sign__links">
-        <a class="btn btn--on" href="../../#/p/${p.id}">Open on the map</a>${p.repo ? `
+      <div class="sign__links">${p.repo ? `
         <a class="btn btn--on" href="${p.repo}">Source on GitHub</a>` : ""}${p.site ? `
         <a class="btn btn--on" href="${p.site}">Live site</a>` : ""}
       </div>
-    </div></header>
+    </div><div class="sign__strip" aria-hidden="true"><span class="sign__train"></span></div></header>
     <div class="pp"><div class="pp__main">${p.images ? `
       <div class="pp__shots">${p.images.map((i) => `<figure><img src="../../${i.src}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}"><figcaption>${esc(i.caption)}</figcaption></figure>`).join("")}</div>` : ""}
-      <section class="pp__overview">${p.overview.map((t) => `<p>${esc(t)}</p>`).join("")}</section>${list("What I built", p.built)}${list("Under the hood", p.details)}
+      <section class="pp__overview">${p.overview.map((t) => `<p>${esc(t)}</p>`).join("")}</section>${p.flow ? `
+      <section class="pp__flow"><h2 class="pp__h">How it flows</h2><ol class="flow" style="--n: ${p.flow.length}"><li class="flow__packet" aria-hidden="true"></li>${p.flow.map(([name, detail]) => `<li class="flow__stop"><span class="flow__dot" aria-hidden="true"></span><b>${esc(name)}</b><span>${esc(detail)}</span></li>`).join("")}</ol></section>` : ""}${list("What I built", p.built)}${list("Under the hood", p.details)}
     </div><aside class="pp__side">${p.results.length ? `
       <section class="pp__results"><h2 class="pp__h">By the numbers</h2><dl>${p.results.map((r) => `<div class="pp__result"><dt class="pp__value">${esc(r.value)}</dt><dd>${esc(r.label)}</dd></div>`).join("")}</dl></section>` : ""}${p.notes ? `
       <section class="pp__notes"><h2 class="pp__h">Scope notes</h2><p>${esc(p.notes)}</p></section>` : ""}
@@ -152,13 +153,13 @@ const home = [
   ['data-slot="contact-footer">', contact(true), "</div>"],
   ['data-slot="meta">', esc(profile.location), "</p>"],
   ['data-slot="start">', startHere.map((id) => byId[id]).map((p) => `
-          <li><a class="start__card" href="p/${p.id}/" data-line="${p.lines[0]}"><span class="bullet" data-line="${p.lines[0]}" aria-hidden="true">${letter(p.lines[0])}</span><b class="start__name">${esc(p.name)}</b><span class="start__summary">${esc(p.summary)}</span></a></li>`).join("") + "\n        ", "</ul>"],
+          <li><a class="start__card" href="${hrefOf(p)}" data-line="${p.lines[0]}"><span class="bullet" data-line="${p.lines[0]}" aria-hidden="true">${letter(p.lines[0])}</span><b class="start__name">${esc(p.name)}</b><span class="start__summary">${esc(p.summary)}</span></a></li>`).join("") + "\n        ", "</ul>"],
   // js/chart.js draws the route chart over this list.
   ['data-slot="chart">', `<ul>${projects.filter((p) => !p.minor).map((p) => `
-            <li><a href="p/${p.id}/">${esc(p.name)}</a></li>`).join("")}
+            <li><a href="${hrefOf(p)}">${esc(p.name)}</a></li>`).join("")}
           </ul>`, "</div>"],
   ['data-slot="more-list">', projects.filter((p) => p.minor).map((p) => `
-              <li data-line="${p.lines[0]}" data-lines="${p.lines.join(" ")}"><a href="p/${p.id}/">${esc(p.name)}</a> <span>${esc(p.when)}</span><p>${esc(p.summary)}</p></li>`).join("") + "\n            ", "</ul>"],
+              <li data-line="${p.lines[0]}" data-lines="${p.lines.join(" ")}"><a href="${hrefOf(p)}">${esc(p.name)}</a> <span>${esc(p.when)}</span><p>${esc(p.summary)}</p></li>`).join("") + "\n            ", "</ul>"],
 ].reduce((html, part) => fill(html, ...part), (await readFile(new URL("../index.html", import.meta.url), "utf8")).replace(/\r\n/g, "\n"));
 
 export const files = {
