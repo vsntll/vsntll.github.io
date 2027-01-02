@@ -21,6 +21,6 @@ export function buildTrunk(host) {
         h("span", { class: "trunk__ring trunk__ring--end", "aria-hidden": "true" }),
         h("span", { class: "trunk__name" }, trunk.terminus.name),
         h("span", { class: "trunk__code mono" }, "Terminus"),
-        h("span", { class: "trunk__stat" }, "Where the ground station runs"))),
+        h("span", { class: "trunk__stat" }, "Ground station deployed and demoed on AWS"))),
   );
 }
