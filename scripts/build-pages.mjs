@@ -1,11 +1,11 @@
-// Writes p/<id>/index.html for every project, 404.html, sitemap.xml, and the parts of index.html search engines should see without JavaScript.
+// Writes p/<id>/index.html for every project, a page per role (/embedded/, /hardware/, /software/), 404.html, sitemap.xml, and the parts of index.html search engines should see without JavaScript.
 // The plain pages carry their own title, description and image
 // and borrow the header and footer from index.html. Run after editing projects.js, profile.js or index.html: npm run pages
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { projects } from "../js/data/projects.js";
-import { profile, lines, education, startHere } from "../js/data/profile.js";
+import { profile, lines, education, startHere, roles } from "../js/data/profile.js";
 import { byId, hrefOf, linesAt, lineInfo, lineLabel, neighbours } from "../js/network.js";
 import { ICONS } from "../js/dom.js";
 
@@ -109,6 +109,37 @@ ${head({ title: p.name, desc: p.summary, path: `p/${p.id}/`, type: "article", im
 `;
 };
 
+// A short page to link in applications for one kind of role. Every Resume button on it opens that role's resume.
+const rolePage = (r) => {
+  const pdf = `../assets/resume-${r.id}.pdf`;
+  const { header, footer } = Object.fromEntries(Object.entries(frame("../")).map(([k, v]) => [k, v.replaceAll("../assets/resume.pdf", pdf)]));
+  return `<!doctype html>
+<html lang="en">
+${head({ title: r.title, desc: r.intro, path: `${r.id}/`, type: "website", img: cover, base: "../", script: "topbar" })}
+<body>
+  ${header}
+
+  <main id="main" tabindex="-1" data-line="${r.line}">
+    <header class="sign" data-line="${r.line}"><div class="sign__inner">
+      <a class="sign__back" href="../">${icon("back")}See every project on the map</a>
+      <h1 class="sign__name">${esc(r.title)}</h1>
+      <p class="sign__summary">${esc(r.intro)}</p>
+      <p>${esc(profile.location)}</p>
+      <div class="sign__links"><a class="btn btn--on" href="${pdf}" target="_blank" rel="noopener">Resume (PDF)</a><a class="btn btn--on" href="${mailto}">Email</a></div>
+    </div><div class="sign__strip" aria-hidden="true"><span class="sign__train"></span></div></header>
+    <section class="start start--role" aria-labelledby="role-projects">
+      <h2 id="role-projects" class="sub-title">Three projects to start with</h2>
+      <ul class="start__list">${r.projects.map((id) => byId[id]).map((p) => card(p, `../p/${p.id}/`)).join("")}
+      </ul>
+    </section>
+  </main>
+
+  ${footer}
+</body>
+</html>
+`;
+};
+
 // GitHub Pages serves this for any broken link, at any depth, so its links start from the site root.
 const notFound = () => {
   const { header, footer } = frame("/");
@@ -153,6 +184,8 @@ const fill = (html, open, body, close) => {
   if (a < open.length || b < 0) throw new Error(`index.html has no ${open}`);
   return html.slice(0, a) + body + html.slice(b);
 };
+const card = (p, href) => `
+          <li><a class="start__card" href="${href}" data-line="${p.lines[0]}"><span class="bullet" data-line="${p.lines[0]}" aria-hidden="true">${letter(p.lines[0])}</span><b class="start__name">${esc(p.name)}</b><span class="start__summary">${esc(p.summary)}</span></a></li>`;
 const home = [
   ['<script type="application/ld+json">', JSON.stringify(person).replace(/</g, "\\u003c"), "</script>"],
   ['data-slot="name">', profile.name.split(" ").map((w) => `<span>${esc(w)}</span>`).join(" "), "</h1>"],
@@ -164,8 +197,7 @@ const home = [
   ['data-slot="closing">', resume ? "End of the line. Want the full spec sheet?" : "End of the line. Get in touch.", "</p>"],
   ['data-slot="contact-footer">', contact(true), "</div>"],
   ['data-slot="meta">', esc(profile.location), "</p>"],
-  ['data-slot="start">', startHere.map((id) => byId[id]).map((p) => `
-          <li><a class="start__card" href="${hrefOf(p)}" data-line="${p.lines[0]}"><span class="bullet" data-line="${p.lines[0]}" aria-hidden="true">${letter(p.lines[0])}</span><b class="start__name">${esc(p.name)}</b><span class="start__summary">${esc(p.summary)}</span></a></li>`).join("") + "\n        ", "</ul>"],
+  ['data-slot="start">', startHere.map((id) => byId[id]).map((p) => card(p, hrefOf(p))).join("") + "\n        ", "</ul>"],
   // js/chart.js draws the route chart over this list.
   ['data-slot="chart">', `<ul>${projects.filter((p) => !p.minor).map((p) => `
             <li><a href="${hrefOf(p)}">${esc(p.name)}</a></li>`).join("")}
