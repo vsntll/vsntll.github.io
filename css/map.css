@@ -244,3 +244,11 @@
   .peek { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .peek { transition: none; } .plan__swap:active { transform: none; } }
+
+/* ---------- Diving into a stadium (js/venue.js) ---------- */
+.venue { transition: filter var(--t-fast) var(--ease); }
+.stn:is(:hover, :focus-visible) .venue { filter: brightness(1.12); }
+.is-diving .peek { display: none; }
+.dive { position: fixed; inset: 0; z-index: 60; overflow: hidden; }
+.dive__field { position: absolute; left: 50%; top: 50%; max-width: none; }
+.dive__cover { position: absolute; inset: 0; background: #5da14f; opacity: 0; }

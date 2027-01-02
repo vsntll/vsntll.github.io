@@ -1,5 +1,7 @@
-// Stadiums on the map: a project with a `venue` gets a small field by its station.
-import { s } from "./dom.js";
+// Stadiums on the map: a project with a `venue` gets a small field by its station, and opening it dives into that field.
+// The project's own site reads sessionStorage "zoom" and starts from the same turf, so the two pages read as one move.
+import { s, h } from "./dom.js";
+import { paused } from "./motion.js";
 
 const TURF = "#67ad58", TURF_2 = "#5da14f", W = 100, H = 56;
 
@@ -28,3 +30,39 @@ export function drawVenue({ kind, x, y }) {
     crowd, turf(kind));
 }
 
+let busy = false;
+
+// Dive into the stadium, then open the site. Returns false when it should open as a plain link instead.
+export function enterVenue(stn, project) {
+  if (busy) return true;
+  const field = stn.querySelector(".venue__turf"), scene = document.querySelector(".hero");
+  if (paused() || !scene.animate) return false;
+  busy = true;
+  document.head.append(h("link", { rel: "prefetch", href: project.site }));
+  const r = field.getBoundingClientRect(), hero = scene.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = innerWidth / 2 - cx, dy = innerHeight / 2 - cy;
+  const k = Math.max(innerWidth / r.width, innerHeight / r.height) * 1.05;
+  // On phones the map stands on its side, and the field with it.
+  const tall = r.height > r.width;
+  const big = s("svg", { class: "dive__field", viewBox: tall ? `0 0 ${H} ${W}` : `0 0 ${W} ${H}`, preserveAspectRatio: "none",
+    style: { width: `${r.width * k}px`, height: `${r.height * k}px` } }, s("g", tall ? { transform: `translate(${H} 0) rotate(90)` } : {}, turf(project.venue.kind)));
+  const cover = h("div", { class: "dive__cover" }), dive = h("div", { class: "dive", "aria-hidden": "true" }, big, cover);
+  document.body.append(dive);
+  const root = document.documentElement;
+  root.classList.add("is-paused", "is-diving"); // trains redraw the map, which the zoom can't afford
+  const t = { duration: 950, easing: "cubic-bezier(0.6, 0, 0.75, 0.3)", fill: "forwards" };
+  scene.style.transformOrigin = `${cx - hero.left}px ${cy - hero.top}px`;
+  // Same path and easing for both, so the sharp field stays locked to the one on the map.
+  const moves = [
+    scene.animate([{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }], t),
+    big.animate([{ transform: `translate(-50%, -50%) translate(${-dx}px, ${-dy}px) scale(${1 / k})` }, { transform: "translate(-50%, -50%) translate(0px, 0px) scale(1)" }], t),
+    cover.animate([{ opacity: 0 }, { opacity: 0, offset: 0.75 }, { opacity: 1 }], t),
+  ];
+  const reset = () => { moves.forEach((m) => m.cancel()); dive.remove(); scene.style.transformOrigin = ""; root.classList.remove("is-paused", "is-diving"); busy = false; };
+  addEventListener("pageshow", (e) => { if (e.persisted) reset(); }, { once: true }); // Back can restore this page as it was left
+  moves[1].finished.then(() => {
+    try { sessionStorage.setItem("zoom", project.id); } catch {} // storage blocked: the site plays its normal startup
+    location.href = project.site;
+  }, () => {});
+  return true;
+}
