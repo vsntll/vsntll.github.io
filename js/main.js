@@ -12,7 +12,7 @@ import { renderLine } from "./line.js";
 import { announce } from "./board.js";
 import { buildPlanner } from "./journey.js";
 import { buildPreview } from "./preview.js";
-import { byId, lineInfo, projectsUsing } from "./network.js";
+import { hrefOf, byId, lineInfo, projectsUsing } from "./network.js";
 
 const $ = (slot) => document.querySelector(`[data-slot="${slot}"]`);
 const root = document.documentElement;
@@ -31,7 +31,7 @@ $("toolbox").append(...toolbox.map((g) => {
     const btn = e.currentTarget, open = btn.getAttribute("aria-expanded") !== "true";
     strip.querySelectorAll("button").forEach((b) => b.setAttribute("aria-expanded", String(b === btn && open)));
     proof.hidden = !open;
-    proof.replaceChildren(h("span", {}, `${btn.textContent} is used in:`), ...projectsUsing(btn.textContent).map((p) => h("a", { href: `p/${p.id}/` }, p.name)));
+    proof.replaceChildren(h("span", {}, `${btn.textContent} is used in:`), ...projectsUsing(btn.textContent).map((p) => h("a", { href: hrefOf(p) }, p.name)));
   };
   const strip = h("div", { class: "strip", "data-line": g.line },
     h("h4", { class: "strip__name" }, g.group),

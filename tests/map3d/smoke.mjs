@@ -384,6 +384,8 @@ await check("pressing a toolbox name lists the projects that use it, and pressin
   assert.deepEqual(await proof.locator("a").allInnerTexts(), ["Nittany Motorsports FSAE"]);
   await btn.click();
   assert.equal(await proof.isVisible(), false);
+  await page.locator(".strip__items button", { hasText: /^RTOS internals$/ }).click();
+  assert.equal(await proof.locator("a").getAttribute("href"), "https://vsntll.github.io/RTOS-Kernel-From-Scratch/");
   assert.deepEqual(errors, []);
 });
 
